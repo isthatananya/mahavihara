@@ -1,10 +1,26 @@
+import {binding,bookCover} from './editions.js'
 import * as T from 'three'
 import {makeBundle} from './holding-model.js'
 
 // Instances share geometry, but each shelf position can be picked and vacated independently.
 const V=(...args)=>new T.Vector3(...args)
 const groupMatrix=(x,y,z,w,h,d)=>new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z)
-export function shelfInventory(scene,images){
+export function shelfInventory(scene,images,collection){
+ const {positions,records}=collection
+ const byId=new Map(records.map(r=>[r.id,r]))
+ const cursor={left:0,right:0,gallery:0}
+ const covers=new Map()
+ function cover(row){
+  if(row.kind==='pair')return photo(1464,1)
+  if(!covers.has(row.id)){
+   if(covers.size>=6){
+    const id=[...covers.keys()].find(key=>key!==positions.desk)
+    covers.get(id).dispose();covers.delete(id)
+   }
+   covers.set(row.id,bookCover(row))
+  }
+  return covers.get(row.id)
+ }
  const slots=[],parts=[],maps=new Map()
  let invalidate=()=>{}
  const unit=new T.BoxGeometry(), plane=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2)
@@ -23,7 +39,9 @@ export function shelfInventory(scene,images){
   parent.updateWorldMatrix(true,false)
   const basis=new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeRotationY(yaw))
   basis.premultiply(parent.matrixWorld)
-  const slot={book,ms:book?1643:1464,place,basis,below,width,height,depth,
+  const row=byId.get(book)
+  if(!row)throw new Error('Missing catalogue entry for '+book)
+  const slot={book,row,tone:binding(row),place,basis,below,width,height,depth,
    position:V().setFromMatrixPosition(basis),normal:V(0,0,1).transformDirection(basis),
    orientation:new T.Quaternion().setFromRotationMatrix(basis),index:slots.length}
   slot.matrix=local=>basis.clone().multiply(groupMatrix(0,local?.drop||0,local?.slide||0,width,height,depth))
@@ -35,12 +53,13 @@ export function shelfInventory(scene,images){
   for(let k=0;k<5;k++)for(let sign of [-1,1]){
    const center=x+sign*(w-.12)/4
    let y=.293+k*.556
-   const n=k===2||random()>.33?2:1
+   const n=k===2||main&&k===3?2:1
    let below=null
    for(let j=0;j<n;j++){
     const width=w*(.387+.039*random()),height=.153+random()*.042
     const side=V(center,y,z).applyMatrix4(parent.matrixWorld).x
-    const book=main?(side>0?4:0):((k+sign+2)%2?4:0)
+    const area=main?(side>0?'right':'left'):'gallery'
+    const book=positions[area][cursor[area]++]
     below=register(parent,book,center+(random()-.5)*.08,y,z+.075+random()*.045,
       width,height,.285,(random()-.5)*.058,'shelf',below)
     y+=height+.004
@@ -48,12 +67,14 @@ export function shelfInventory(scene,images){
   }
  }
  function desk(parent,book,x,y,z,width,height,depth){
-  register(parent,book,x,y,z,width,height,depth,0,'desk')
+  register(parent,book?positions.desk:positions.entrance,x,y,z,width,height,depth,0,'desk')
  }
  function material(color,map=null,lit=true){
   return lit?new T.MeshLambertMaterial({color,map}):new T.MeshBasicMaterial({color,map})
  }
  function build(){
+  if(slots.length!==records.length||new Set(slots.map(s=>s.book)).size!==records.length)
+   throw new Error('Every work must have one physical shelf or desk position')
   function instances(geo,mat,local,filter=()=>true,tint=null){
    const mesh=new T.InstancedMesh(geo,mat,slots.length)
    mesh.frustumCulled=false
@@ -81,17 +102,18 @@ export function shelfInventory(scene,images){
   }
   const edges=new T.CanvasTexture(c);edges.colorSpace=T.SRGBColorSpace
   instances(unit,material(0xffffff,edges),groupMatrix(0,.5,0,.984,.78,.964),undefined,s=>s.index%2?0xffe4ad:0xfff6da)
-  for(let y of [.075,.925])instances(unit,material(0xffffff),groupMatrix(0,y,0,1,.15,1),undefined,s=>s.book?0x50241a:0x3e2018)
-  for(const ms of [1464,1643])instances(plane,material(0xffe8d7,photo(ms,1)),groupMatrix(0,1.004,0,1,1,1),s=>s.ms===ms)
+  for(let y of [.075,.925])instances(unit,material(0xffffff),groupMatrix(0,y,0,1,.15,1),undefined,s=>Number('0x'+s.tone[2].slice(1)))
+  instances(plane,material(0xffffff),groupMatrix(0,1.004,0,1,1,1),undefined,s=>Number('0x'+s.tone[2].slice(1)))
+  for(const side of [-1,1])instances(unit,material(0xf5cc78),groupMatrix(side*.43,1.009,0,.004,.014,.71))
   for(let sign of [-1,1]){
-   instances(unit,material(0xffffff),groupMatrix(.18*sign,.504,0,.024,1.032,1.047),undefined,s=>s.book?0xe5a143:0xbf4622)
+   instances(unit,material(0xffffff),groupMatrix(.18*sign,.504,0,.024,1.032,1.047),undefined,s=>s.tone[0])
    instances(unit,material(0xedb05f),groupMatrix(.18*sign,.505,.527,.003,1.024,.008))
    instances(unit,material(0x916039),groupMatrix(.18*sign,.54,0,.042,1.092,.27))
   }
   for(let i=0;i<2;i++)instances(unit,material(0xffcf76),groupMatrix(0,.40+.19*i,.49,.021,.17,.032))
   // The foreground reading desk is close enough to see the individual strands.
   for(const s of slots.filter(s=>s.place==='desk')){
-   s.model=makeBundle(photo(s.ms,1),s.book).root
+   s.model=makeBundle(cover(s.row),0,s.row.kind==='pair'?null:s.tone).root
    s.model.matrixAutoUpdate=false
    scene.add(s.model)
   }
@@ -147,7 +169,7 @@ export function shelfInventory(scene,images){
   occlusion.ray.copy(sight);occlusion.far=Math.max(.001,reach-.045)
   return occlusion.intersectObjects(solid,false).length?null:best
  }
- const nearest=(book,pos)=>slots.filter(s=>s.book===book).reduce((a,b)=>a.position.distanceToSquared(pos)<b.position.distanceToSquared(pos)?a:b)
- return {section,desk,slots,build,focus,remove,pick,nearest,photo,
-  onChange:fn=>{invalidate=fn},get hovered(){return hover},get deskBook(){return slots.find(s=>s.place==='desk'&&!s.book)}}
+ const lookup=id=>slots.find(s=>s.book===id)
+ return {section,desk,slots,build,focus,remove,pick,lookup,photo,cover,images,
+  onChange:fn=>{invalidate=fn},get hovered(){return hover},get deskBook(){return lookup(positions.entrance)}}
 }

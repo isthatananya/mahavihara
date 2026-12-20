@@ -12,8 +12,8 @@ export const stops=[
  {pos:[0,1.17,-4.94],view:[0,-.94],yaw:0},
  {pos:[4.72,1.94,1.45],view:[3.15,4.1],yaw:.42}
 ]
-export function buildWorld(scene,renderer,images) {
- const library=shelfInventory(scene,images)
+export function buildWorld(scene,renderer,images,collection) {
+ const library=shelfInventory(scene,images,collection)
  let seed=74325
  const r=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
  const PI=Math.PI, tau=PI*2
@@ -142,17 +142,14 @@ export function buildWorld(scene,renderer,images) {
   geo.computeVertexNormals();put(geo,rugs[style],x,top-h/2,z);box(x,top,z,w+.2,.06,.06,gold)
   for(let i=-1;i<=1;i++)cyl(x+i*w*.4,top-h+.14*Math.abs(i)-.08,z+.09,.012,.044,.17,gold,7)
  }
- const covers=[rust,red,ochre,teal,wood,dark,honey,patina]
- function bundle(x,y,z,w,d,h,angle=0){
-  const m=covers[Math.floor(r()*covers.length)],leaf=r()<.45?sandstone:cream
-  at(x,y,z,angle,()=>{
-   box(0,h/2,0,w*.985,h*.87,d,leaf)
-   for(let f of [.035,.965])box(0,f*h,0,w,h*.15,d+.017,m)
-   for(let f of [-.28,.28])box(w*f,h*.5,0,.017,h*1.16,d+.023,r()>.33?gold:trim)
-   if(h>.11)box(0,h*.48,d/2,w*.973,.006,.003,patina)
-  })
+ // Keep every book interactive. The remaining desk props are writing tools.
+ function inkpot(x,y,z){
+  cyl(x,y+.018,z,.145,.135,.036,patina,24)
+  cyl(x,y+.071,z,.137,.083,.09,teal,24)
+  cyl(x,y+.132,z,.08,.137,.05,teal,24)
+  cyl(x,y+.166,z,.087,.08,.02,gold,24)
+  cyl(x,y+.178,z,.067,.07,.007,deep,24)
  }
- function stack(x,y,z,scale=1,n=4){for(let i=0;i<n;i++){let h=(.1+r()*.058)*scale;bundle(x+(r()-.5)*.065,y,z,(.64+r()*.19)*scale,.25*scale,h,(r()-.5)*.24);y+=h+.01}}
  function bookcase(x,z,w=3.5){
   box(x,1.63,z-.22,w,3.2,.095,deep)
   for(let si of [-1,0,1])box(x+si*(w/2-.06),1.6,z,.115,3.16,.56,wood)
@@ -261,7 +258,7 @@ export function buildWorld(scene,renderer,images) {
    box(0,.81,0,2.46,.15,.99,honey);box(0,.71,0,2.35,.06,.96,gold)
    for(let s of [-1,1])for(let v of [-1,1])box(s*1.03,.35,v*.33,.16,.72,.16,wood)
    box(0,.894,0,.88,.018,1,rugs[style])
-   stack(-.73,.895,.04,.88,4);stack(.77,.895,-.23,.76,2)
+   inkpot(-.76,.895,.12);inkpot(.73,.895,-.24)
    library.desk(parent,4,0,.911,.14,.74,.102,.19)
    cyl(.95,.918,.29,.083,.104,.099,patina)
    lamp(.95,1.091,.29,.85)
@@ -279,7 +276,7 @@ export function buildWorld(scene,renderer,images) {
   box(0,.952,0,2.01,.013,1.08,rugs[0])
   face(0,.966,0,2.01,1.12,rugs[0])
   library.desk(parent,0,0,.974,0,1.82,.226,.29)
-  stack(-1.33,.95,-.04,.84,3)
+  inkpot(-1.33,.95,-.13)
   for(let k=0;k<3;k++)plank(V(-1.41+k*.03,.96,.28),V(-.83+.13*k,.96,.4),.014,patina)
   cyl(1.312,.974,-.23,.16,.21,.092,patina,26);cyl(1.312,1.14,-.23,.073,.119,.28,gold,20)
   lamp(1.312,1.31,-.23,1.05)

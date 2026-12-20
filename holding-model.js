@@ -45,7 +45,7 @@ function weave(dye,highlight){
  many(root,color,main);many(root,braid,thread)
  return root
 }
-export function makeBundle(cover,variant){
+export function makeBundle(cover,variant,dye){
  const root=group(),lid=group(),block=group(),bottom=group(),cords=[]
  const umber=surface(0x45221a),brass=surface(0xb88447,{metalness:.46,roughness:.48}),leaf=surface(0xc5834f)
  const edge=surface(0xe8b377)
@@ -71,7 +71,7 @@ export function makeBundle(cover,variant){
  }
  many(block,leaf,leaves);many(block,edge,edges)
  root.add(block)
- const cord=variant===4?weave(0xc97a25,0xffc96a):weave(0x9e2510,0xe87739)
+ const cord=dye?weave(dye[0],dye[1]):variant===4?weave(0xc97a25,0xffc96a):weave(0x9e2510,0xe87739)
  for(const sign of [-1,1]){
   const knot=sign<0?cord:cord.clone()
   knot.position.x=.326*sign
@@ -81,7 +81,7 @@ export function makeBundle(cover,variant){
  const spent=block.clone(),backing=bottom.clone()
  spent.visible=backing.visible=false
  root.add(spent,backing)
- return {root,lid,block,bottom,cords,spent,backing}
+ return {root,lid,block,bottom,cords,spent,backing,front}
 }
 
 // Each photographed face is a distinct texture. Spin around X to reveal the verso.
