@@ -1,16 +1,18 @@
 import * as T from 'three'
+import {makeBundle} from './holding-model.js'
 
 // Instances share geometry, but each shelf position can be picked and vacated independently.
 const V=(...args)=>new T.Vector3(...args)
 const groupMatrix=(x,y,z,w,h,d)=>new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z)
 export function shelfInventory(scene,images){
  const slots=[],parts=[],maps=new Map()
+ let invalidate=()=>{}
  const unit=new T.BoxGeometry(), plane=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2)
  const key=(ms,n)=>'leaf-'+ms+'-'+n+'.webp'
  function photo(ms,n){
   const file=key(ms,n)
   if(!maps.has(file)){
-   const texture=new T.TextureLoader().load(images['assets/'+file])
+   const texture=new T.TextureLoader().load(images['assets/'+file],()=>invalidate())
    texture.colorSpace=T.SRGBColorSpace
    texture.anisotropy=8
    maps.set(file,texture)
@@ -87,15 +89,29 @@ export function shelfInventory(scene,images){
    instances(unit,material(0x916039),groupMatrix(.18*sign,.54,0,.042,1.092,.27))
   }
   for(let i=0;i<2;i++)instances(unit,material(0xffcf76),groupMatrix(0,.40+.19*i,.49,.021,.17,.032))
+  // The foreground reading desk is close enough to see the individual strands.
+  for(const s of slots.filter(s=>s.place==='desk')){
+   s.model=makeBundle(photo(s.ms,1),s.book).root
+   s.model.matrixAutoUpdate=false
+   scene.add(s.model)
+  }
   for(const s of slots)s.box=new T.Box3(V(-s.width*.5,0,-s.depth*.53),V(s.width*.5,s.height*1.04,s.depth*.57))
   for(const s of slots){s.inv=s.basis.clone().invert();repaint(s)}
  }
  let hover=null,removed=null
  function offset(s){
-  return {slide:hover===s ? .105 : 0,drop:removed&&removed===s.below?-removed.height-.004:0}
+  return {slide:hover===s&&s.place==='shelf' ? .085 : 0,drop:removed&&removed===s.below?-removed.height-.004:0}
  }
  function repaint(s){
   const base=s===removed?null:s.matrix(offset(s))
+  if(s.model){
+   s.model.visible=!!base
+   if(base){
+    s.model.matrix.copy(base).multiply(new T.Matrix4().makeScale(1/1.8,1/.118,1/.215))
+    s.model.matrixWorldNeedsUpdate=true
+   }
+   return
+  }
   for(const part of parts){
    part.paint(s,base,hover===s)
    part.mesh.instanceMatrix.needsUpdate=true
@@ -134,6 +150,5 @@ export function shelfInventory(scene,images){
  }
  const nearest=(book,pos)=>slots.filter(s=>s.book===book).reduce((a,b)=>a.position.distanceToSquared(pos)<b.position.distanceToSquared(pos)?a:b)
  return {section,desk,slots,build,focus,remove,pick,nearest,photo,
-  get hovered(){return hover},get deskBook(){return slots.find(s=>s.place==='desk'&&!s.book)}}
+  onChange:fn=>{invalidate=fn},get hovered(){return hover},get deskBook(){return slots.find(s=>s.place==='desk'&&!s.book)}}
 }
-
