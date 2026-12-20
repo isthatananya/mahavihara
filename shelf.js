@@ -110,10 +110,9 @@ export function shelfInventory(scene,images){
     s.model.matrix.copy(base).multiply(new T.Matrix4().makeScale(1/1.8,1/.118,1/.215))
     s.model.matrixWorldNeedsUpdate=true
    }
-   return
   }
   for(const part of parts){
-   part.paint(s,base,hover===s)
+   part.paint(s,s.model?null:base,hover===s)
    part.mesh.instanceMatrix.needsUpdate=true
    if(part.mesh.instanceColor)part.mesh.instanceColor.needsUpdate=true
   }
