@@ -12,6 +12,6 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "node test-quest.cjs && node checkstudy.cjs"
+    "test": "node test-play.cjs && node test-quest.cjs && node checkstudy.cjs"
   }
 }

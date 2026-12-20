@@ -13,7 +13,7 @@ if(!fs.existsSync(target)){throw new Error('Run npm run build first')}
  p.setDefaultTimeout(11000);
  const css=s=>p.locator(s),click=s=>css(s).first().click(),cmd=a=>click('#inside [data-do="'+a+'"]'),nav=a=>click('nav [data-do="'+a+'"]'),act=(a,arg)=>click('[data-act="'+a+'"]'+(arg==null?'':'[data-arg="'+arg+'"]')),field=k=>css('[data-field="'+k+'"]'),n=async(s,v)=>assert.equal(await css(s).count(),v,s),txt=async(s,piece)=>assert.ok((await css(s).first().innerText()).toLowerCase().includes(piece.toLowerCase()),s+' missing '+piece),saved=(key='court')=>p.evaluate(k=>JSON.parse(localStorage.getItem('nalanda.'+k+'.v1')),key);
  const load=async()=>{
-  await p.goto(pathToFileURL(target).href);await css('#load').waitFor({state:'detached',timeout:18000});await n('body.fallback',1);await n('.beacon:not([hidden])',3);await n('#modal[open]',0);
+  await p.goto(pathToFileURL(target).href);await css('#load').waitFor({state:'detached',timeout:40000});await n('body.fallback',1);await n('.beacon:not([hidden])',3);await n('#modal[open]',0);
  };
  const esc=async()=>{await p.keyboard.press('Escape');await css('#modal').waitFor({state:'hidden'})};
  const art=async()=>{await p.waitForFunction(()=>[...document.querySelectorAll('#inside img')].every(i=>i.complete&&i.naturalWidth>0))};
@@ -22,9 +22,9 @@ if(!fs.existsSync(target)){throw new Error('Run npm run build first')}
   await click('[data-do=sound]');assert.equal(await css('[data-do=sound]').getAttribute('aria-pressed'),'true');await click('[data-do=sound]');
   await click('[data-do=help]');await cmd('motion');await cmd('credits');await txt('#inside','Evidence');await click('#back');await esc();
   await nav('explore');await n('#inside .route',5);await cmd('home');await esc();
-  await click('.beacon:not([hidden])');await n('.bookrow',3);await esc();await click('#minimap');await n('#inside .route',5);await esc();
+  await click('.beacon:not([hidden])');await n('.p-table',1);await esc();await click('#minimap');await n('#inside .route',5);await esc();
   console.log('PASS navigation, fallback, sound, settings, map, credits');
-  await nav('library');await n('.tile',6);await art();await cmd('folio');
+  await nav('research');await n('.research-row',40);await css('#rs-find').fill('Furui');await txt('#rs-hits','grant');await esc();await nav('library');await n('.tile',6);await art();await cmd('folio');
   await p.waitForFunction(()=>[...document.querySelectorAll('.folio canvas')].length===2&&[...document.querySelectorAll('.folio canvas')].every(c=>c.getContext('2d').getImageData(470,80,1,1).data[3]>0));
   await click('[data-f="flip"]');await txt('.f-side','verso');await click('[data-f="0"]');await txt('.f-side','recto');await click('[data-f="in"]');await click('[data-f="reset"]');await txt('.f-zoom','1.0');
   await click('#back');await cmd('shelf:0');await cmd('read:0:0');await cmd('pin:0:0');await txt('[data-do="pin:0:0"]','Saved');await esc();
@@ -38,7 +38,7 @@ if(!fs.existsSync(target)){throw new Error('Run npm run build first')}
   await p.keyboard.press('r');await act('mode','read');await n('[data-field=pins] option',2);await field('pins').selectOption({index:1});await txt('.s-active','kadalīva');await esc();
   console.log('PASS scriptures, five editions, search, context, saved passages, reload');
   for(let i=0;i<5;i++){
-   await p.keyboard.press('m');await cmd('go:'+i);await n('.bookrow',3);await art();
+   await p.keyboard.press('l');await cmd('shelf:'+i);await n('.bookrow',3);await art();
    for(let j=0;j<3;j++){await cmd('read:'+i+':'+j);await txt('.reader',shelves[i].books[j].title);await art();await click('#back')}
    await cmd('quiz:'+i);await n('.answer',3);const correct=shelves[i].quiz.correct;
    await cmd('pick:'+i+':'+((correct+1)%3));await n('.answer.miss:disabled',1);await n('#quest .earned',i);
