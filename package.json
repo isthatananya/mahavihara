@@ -13,6 +13,7 @@
   "scripts": {
     "build": "node build.cjs",
     "test": "node test-play.cjs && node test-quest.cjs && node checkstudy.cjs",
-    "test:3d": "node test-shelves.cjs"
+    "test:3d": "node test-shelves.cjs",
+    "test:catalogue": "node test-catalogue.cjs"
   }
 }
