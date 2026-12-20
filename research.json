@@ -1,0 +1,402 @@
+[
+  {
+    "title": "Temple 3 in a laser scan",
+    "organization": "Indian Institute of Remote Sensing, ISRO",
+    "date": "20 November 2025",
+    "type": "Published survey",
+    "url": "https://science.iirs.gov.in/laser-scanning-and-photogrammetry-for-comprehensive-documentation-of-built-heritage-conserving-the-past-to-enrich-the-future/",
+    "evidence": "Figures 1 and 2 place a ground photograph of Temple 3 beside a dense laser scan, a digital model and a blueprint.",
+    "application": "Compare the stair flights and setbacks in each view before drawing an elevation.",
+    "limit": "The article illustrates survey results. It offers no raw point cloud for download."
+  },
+  {
+    "title": "The excavation albums",
+    "organization": "Government of India · UNESCO World Heritage Centre",
+    "date": "1 December 2022",
+    "type": "Conservation report",
+    "url": "https://whc.unesco.org/document/197299#page=2",
+    "evidence": "India reported 1,470 archival photographs in 31 albums covering 1916–1938. The museum had begun digitization and a separate project was surveying the complex in 3D.",
+    "application": "Match the same stretch of wall across dated photographs to identify repairs and changes in height.",
+    "limit": "The report records work in progress in 2022. Public access to the full albums and survey remains unverified."
+  },
+  {
+    "title": "Monasteries 7 and 10",
+    "organization": "Archaeological Survey of India · Patna Circle",
+    "date": "2026–27",
+    "type": "Approved conservation work",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2297463&lang=2&reg=48",
+    "evidence": "The annual programme for Bihar lists separate conservation works for the two monasteries and annual maintenance for the wider excavated site.",
+    "application": "Record survey dates on models of these buildings and compare later masonry against earlier photographs.",
+    "limit": "An approved allocation does not establish which repairs have been carried out."
+  },
+  {
+    "title": "The landscape between Nālandā and Rājgir",
+    "organization": "Sharmistha Chatterjee · Indian National Science Academy",
+    "date": "2023–24 report",
+    "type": "Field research",
+    "url": "https://www.insaindia.res.in/pdf/Ann_Rep_2024-ENGLISH.pdf#page=292",
+    "evidence": "A project begun in 2022 studied the landscape, recording medicinal plants and investigating water management. The report discusses ring wells, reservoirs and the monastic water clock.",
+    "application": "Follow water from its storage in the landscape to the timekeeper’s bowl, with each claim tied to its own source.",
+    "limit": "Regional evidence cannot locate an individual well or a clock inside a particular court."
+  },
+  {
+    "title": "Nālandā on a leaf from Nepal",
+    "organization": "Jinah Kim · Harvard University",
+    "date": "July 2025",
+    "type": "Manuscript study",
+    "url": "https://www.mdpi.com/2077-1444/16/7/900",
+    "evidence": "Table A1 identifies an image of Candragomin’s Lokanātha at Nālandā on folio 157v of Cambridge Add.1643. The painting sits at the end of chapter 19.",
+    "application": "Read the right panel against the image of Tārā at Vaiśālī on the left. Plot the two places separately from the copying site.",
+    "limit": "This 1015 manuscript was made in the Kathmandu Valley. A depiction of Nālandā cannot establish ownership by its monastery."
+  },
+  {
+    "title": "Bihar’s manuscript cluster centre",
+    "organization": "Nava Nalanda Mahavihara · Gyan Bharatam",
+    "date": "9 December 2025",
+    "type": "Digitization programme",
+    "url": "https://culture.gov.in/files/annual_reports_document/MOC_Annual_Report_English_25_26_0.pdf#page=132",
+    "evidence": "India’s Ministry of Culture reports in section 4.1j that the centre opened and began digitizing manuscripts and rare texts.",
+    "application": "Use catalogue identifiers to connect new witnesses with existing editions. Record repository, date, script and copying place separately.",
+    "limit": "An item digitized at this modern institution needs independent evidence for any connection to ancient Nālandā."
+  },
+  {
+    "title": "Nālandā Museum on a phone",
+    "organization": "Archaeological Survey of India",
+    "date": "3 August 2026",
+    "type": "Launched museum tour",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2293811&lang=1&reg=3",
+    "evidence": "A Ministry of Culture statement confirms the launch of mobile applications offering virtual tours and digital access to objects in the Nālandā and Hampi museums.",
+    "application": "Let visitors inspect objects by gallery, then return to the exact spot in the courtyard where their inquiry began.",
+    "limit": "Availability in a museum tour does not establish permission to reuse the object models."
+  },
+  {
+    "title": "The new library at Rajgir",
+    "organization": "Nalanda University",
+    "date": "9 January 2026",
+    "type": "Procurement notice",
+    "url": "https://nalandauniv.edu.in/wp-content/uploads/2026/01/Library-Final_NIT.pdf#page=3",
+    "evidence": "Tender NU/Engg/2025-26/EPCC-02 specifies augmented reality, virtual reality and audiovisual installations for the university’s modern library.",
+    "application": "Plan an experience that also works at a library desk, with short self-contained visits and optional deeper reading.",
+    "limit": "The tender describes intended work. It supplies neither proof of completion nor a historical plan of the ancient library."
+  },
+  {
+    "title": "A first-person visit to Nālandā",
+    "organization": "The Lotus Project",
+    "date": "September 2026 roadmap",
+    "type": "VR project in development",
+    "url": "https://lotusproject.co/index.html",
+    "evidence": "The team describes a virtual journey through Nālandā with rooms devoted to aspects of South Asian intellectual history. It identifies the web museum as under construction.",
+    "application": "Make each room teach through a distinct activity, such as keeping time by hand or identifying a caption on a leaf.",
+    "limit": "The project’s roadmap is self-reported. It provides no independently surveyed floor plan."
+  },
+  {
+    "title": "Eight buildings in a browser",
+    "organization": "Independent project · get_right95",
+    "date": "15 December 2026",
+    "type": "Developer demonstration",
+    "url": "https://www.reddit.com/r/bihar/comments/1yle4av/im_from_bihar_so_i_built_a_version_of_nalanda_you/",
+    "evidence": "The developer describes a walkthrough that switches from modeled ruins to an occupied reconstruction without changing the visitor’s position in front of Temple 3.",
+    "application": "Keep the camera still while comparing a documented view with a proposed elevation. Label visible assumptions where they occur.",
+    "limit": "The creator combines periods. Both views are models, and the live demo could not be independently tested."
+  },
+  {
+    "title": "Monastery 1 and 1A · plan and section",
+    "organization": "Archaeological Survey of India",
+    "date": "2014",
+    "type": "Measured drawing",
+    "url": "https://whc.unesco.org/uploads/nominations/1502.pdf#page=257",
+    "evidence": "Appendix 2, plate 02 shows a west entrance, a well and two vaulted chambers on the north side.",
+    "application": "The 96-foot scale bar gives a rough courtyard footprint of 38 by 28 metres.",
+    "limit": "This estimate comes from a reproduced drawing of multiple phases."
+  },
+  {
+    "title": "Site 1 · plan at level 1",
+    "organization": "Archaeological Survey of India",
+    "date": "2015",
+    "type": "Measured drawing",
+    "url": "https://whc.unesco.org/uploads/nominations/1502.pdf#page=301",
+    "evidence": "Sheet 01 marks the northwest well, northeast drain and southwest stair in the surviving fabric.",
+    "application": "Orient the visitor east from the entrance and trace the water route to the far left.",
+    "limit": "The sheet shows an excavation level and the graphic scale needs checking against the earlier plate."
+  },
+  {
+    "title": "Site 1 · rooms, water and worship",
+    "organization": "Archaeological Survey of India",
+    "date": "2015",
+    "type": "Site description",
+    "url": "https://whc.unesco.org/uploads/nominations/1502.pdf#page=62",
+    "evidence": "Printed pages 43–45 distinguish three courtyard drains, an eastern brick platform, lime on the shrine and charred rice in the paired chambers.",
+    "application": "Use the drains to explain successive floors and the rice to ask what the chambers held.",
+    "limit": "The granary interpretation is tentative and the nine layers in one test pit describe occupation."
+  },
+  {
+    "title": "West of the monastery · Site 3",
+    "organization": "Archaeological Survey of India via Pramāṇa",
+    "date": "1917–18",
+    "type": "Excavation report",
+    "url": "https://indike.org/pramana/inp.archaeology.asi-ar.1917-18.c2.s3",
+    "evidence": "Section c2.s3.2 locates metal images and small seals at Site 1 while c2.s3.3 places the great mound west of it.",
+    "application": "Move the large monument beyond the gate on a campus map and distinguish the smaller courtyard shrine.",
+    "limit": "The excavators revised their count of building phases as digging progressed."
+  },
+  {
+    "title": "Monsoon damage and repair at Site 1",
+    "organization": "Archaeological Survey of India via Pramāṇa",
+    "date": "1918–19",
+    "type": "Conservation report",
+    "url": "https://indike.org/pramana/inp.archaeology.asi-ar.1918-19.c1.47",
+    "evidence": "Section c1.47 records major rebuilding of the north, east and south verandah walls after the 1918 rains.",
+    "application": "Distinguish repaired brickwork from ancient fabric in any comparison with photographs.",
+    "limit": "The written record cannot identify the age of every brick in a modern photograph."
+  },
+  {
+    "title": "Which floor does a visitor see?",
+    "organization": "J. A. Page · Archaeological Survey of India via Pramāṇa",
+    "date": "1928–29",
+    "type": "Excavation report",
+    "url": "https://indike.org/pramana/inp.archaeology.asi-ar.1928-29.c20",
+    "evidence": "In c20.t1.3 Page explains why excavators displayed an early courtyard at Site 1 and the latest one at Site 4.",
+    "application": "Let visitors compare what excavators chose to expose in the two courts.",
+    "limit": "The season report describes a display decision that may have changed since."
+  },
+  {
+    "title": "Monastery 9 · the octagonal well",
+    "organization": "M. H. Kuraishi and G. C. Chandra · Archaeological Survey of India",
+    "date": "1932–33",
+    "type": "Excavation report",
+    "url": "https://ignca.gov.in/Asi_data/21777.pdf#page=178",
+    "evidence": "Printed page 135 records 37 cells, three pairs of hearths and a seven-foot-wide octagonal brick well.",
+    "application": "Give Site 9 a distinct well with alternating brick orientations and compare it with the circular Site 1 plan.",
+    "limit": "Those measurements belong to Site 9 alone."
+  },
+  {
+    "title": "Yijing on the west gate and upper rooms",
+    "organization": "CBETA · Taishō 51, no. 2066",
+    "date": "7th century",
+    "type": "Traveller’s account",
+    "url": "https://cbetaonline.dila.edu.tw/zh/T2066_001",
+    "evidence": "Lines 0005b22–0005c17 describe flat brick roofing on beams, single-leaf doors, four gate posts and burnished red surfaces.",
+    "application": "Try a low roofline and mark the red finish as a reconstruction from a written account.",
+    "limit": "Yijing gives a general account of Nālandā monasteries without identifying excavated Site 1."
+  },
+  {
+    "title": "A bowl that kept time",
+    "organization": "Yijing · CBETA · Taishō 54, no. 2125",
+    "date": "7th century",
+    "type": "Traveller’s account",
+    "url": "https://cbetaonline.dila.edu.tw/zh/T2125_003",
+    "evidence": "Lines 0225c24–0226a09 describe a perforated copper bowl sinking in a basin, drum counts and two conch calls after four sinkings.",
+    "application": "Sound one, two, three and four beats as a clock demonstration advances.",
+    "limit": "No particular Site 1 clock position or surviving instrument is specified."
+  },
+  {
+    "title": "Evening recitation across the courts",
+    "organization": "Yijing · CBETA · Taishō 54, no. 2125",
+    "date": "7th century",
+    "type": "Traveller’s account",
+    "url": "https://cbetaonline.dila.edu.tw/zh/T2125_004",
+    "evidence": "Lines 0227a25–0227b03 describe a cantor moving among courtyards and halls at dusk behind bearers of flowers and incense.",
+    "application": "Connect a dusk visit to a short reading and a trail between courtyards.",
+    "limit": "The account gives no fixed route through the excavated ruins."
+  },
+  {
+    "title": "Two brick inscriptions from Nālandā",
+    "organization": "N. P. Chakravarti · Archaeological Survey of India",
+    "date": "1931–32",
+    "type": "Excavation record",
+    "url": "https://commons.wikimedia.org/wiki/File:Epigraphia_Indica_Vol_21.pdf?page=262",
+    "evidence": "Epigraphia Indica XXI, pp. 193–194 and 197, describes two Sanskrit inscriptions found in small votive stūpas in 1924.",
+    "application": "Compare the plate of Brick B on scan 262 with lines 3–4 on scan 260.",
+    "limit": "The image reproduces a printed plate. Folds in the paper do not establish cracks in the brick."
+  },
+  {
+    "title": "A new reading of Brick B",
+    "organization": "Jin-il Chung · International Journal of Buddhist Thought and Culture",
+    "date": "2017",
+    "type": "Critical edition",
+    "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002242820",
+    "evidence": "Chung re-examines the original photograph of the Pratītyasamutpādavibhaṅga-sūtra and compares Chinese and Tibetan parallels.",
+    "application": "Allow players to distinguish visible characters, a scholarly reading and a proposed restoration.",
+    "limit": "The abstract establishes the method. Individual revised readings require checking the complete article."
+  },
+  {
+    "title": "緣起經 · Xuanzang’s Chinese translation",
+    "organization": "CBETA · Taishō 2, no. 124",
+    "date": "Digital edition",
+    "type": "Parallel text",
+    "url": "https://github.com/cbeta-org/xml-p5/blob/master/T/T02/T02n0124.xml#L92-L96",
+    "evidence": "Lines 0547b17–21 preserve the chain of dependent arising, including the two occurrences of 受 at 0547b19.",
+    "application": "Trace the link from contact through feeling to craving by matching the repeated character.",
+    "limit": "This is a Chinese parallel. The excavated text is Sanskrit."
+  },
+  {
+    "title": "The twelve factors of dependent arising · Toh 211",
+    "organization": "Annie Bien · 84000",
+    "date": "Published translation",
+    "type": "Reading edition",
+    "url": "https://84000.co/translation/toh211.pdf",
+    "evidence": "Section 1.4 lists all twelve factors. Sections 1.11–1.13 explain contact, feeling and craving.",
+    "application": "Open the definitions beside the Chinese sequence to clarify the repeated word.",
+    "limit": "The English translation follows the Tibetan tradition. It is independent of the historical plate."
+  },
+  {
+    "title": "A colophon at Nālandā · Asia Society 1987.1",
+    "organization": "Rubin Museum · Project Himalayan Art",
+    "date": "Dates proposed for 1073 and 1151",
+    "type": "Manuscript study",
+    "url": "https://rubinmuseum.org/projecthimalayanart/essays/illuminated-pages-of-the-prajnaparamita-sutra-manuscript/",
+    "evidence": "The authors interpret the Sanskrit and Tibetan colophons in figure 10 as recording production at Nālandā and later rededication.",
+    "application": "Let readers separate the initial commission from the later work on the manuscript.",
+    "limit": "The dating is an interpretation. A production site alone cannot place a manuscript in a specific building."
+  },
+  {
+    "title": "The Wellcome Epsilon 1 problem",
+    "organization": "Wellcome Collection",
+    "date": "2022",
+    "type": "Material evidence",
+    "url": "https://wellcomecollection.org/stories/stories-of-asian-palm-leaf-manuscripts",
+    "evidence": "The scribe identifies himself with Nālandā, yet the handwriting resembles the Bhujimol script associated with Nepal.",
+    "application": "Compare the claims a colophon and a letterform can each support.",
+    "limit": "The scribe’s stated affiliation cannot independently establish where this copy was made."
+  },
+  {
+    "title": "The Written Works of Śāntideva",
+    "organization": "Tsadra Foundation · Bodhicitta Project and Loden Foundation",
+    "date": "2026",
+    "type": "Published edition",
+    "url": "https://bodhicitta.tsadra.org/index.php/Texts/RKTST_3281",
+    "evidence": "The project describes comparing four Tengyur editions and Dunhuang manuscripts in preparing a volume that includes the Śikṣāsamuccaya.",
+    "application": "Pair a passage from Śāntideva’s training anthology with a passage from his Bodhicaryāvatāra.",
+    "limit": "The editorial volume is modern. Verify individual variants in its apparatus."
+  },
+  {
+    "title": "Himalayan Sūtra Collections",
+    "organization": "Tibetan Manuscript Project Vienna · University of Vienna",
+    "date": "2022–2026",
+    "type": "Research programme",
+    "url": "https://tmpv.univie.ac.at/current-project",
+    "evidence": "Teams document collections in Mustang and Dolpo to study forms of the Tibetan canon that predate its consolidation.",
+    "application": "Let readers compare the position of a sūtra in two collections and follow the catalogues to their images.",
+    "limit": "The project describes phased digitisation. Check availability separately for each shelfmark."
+  },
+  {
+    "title": "Preserving Tibetan manuscripts and block prints",
+    "organization": "Buddhist Digital Resource Center",
+    "date": "Ongoing programme",
+    "type": "Digitisation",
+    "url": "https://www.bdrc.io/programs/",
+    "evidence": "BDRC describes active digitisation of vulnerable manuscripts and printed books in India and China.",
+    "application": "Connect each text to its identified print or manuscript and its page images.",
+    "limit": "Verify access and reproduction terms for each object before embedding images."
+  },
+  {
+    "title": "Jinendrabuddhi on exclusion · The Apoha chapter",
+    "organization": "Austrian Academy of Sciences · IKGA",
+    "date": "2021–2025",
+    "type": "Completed project period",
+    "url": "https://www.oeaw.ac.at/en/ikga/research/buddhist-studies/third-party-funded/pst5-edition",
+    "evidence": "A late twelfth-century manuscript photocopy provided the starting point for a Sanskrit edition of an important commentary on Buddhist logic.",
+    "application": "Compare a literal transcription with editorial decisions informed by Tibetan and Sanskrit sources.",
+    "limit": "The project describes editorial aims. The page does not grant access to the underlying manuscript images."
+  },
+  {
+    "title": "The grant that paid for copying",
+    "organization": "Ryosuke Furui & Arlo Griffiths · DHARMA",
+    "date": "14 September 2026 revision",
+    "type": "Digital epigraphy",
+    "url": "https://dharmalekha.info/texts/INSBengalCharters00104",
+    "evidence": "In the Sanskrit edition of the Nālandā plate of Devapāla, lines 38–40 describe monastic support, copying and repairs. Line 42 reads regnal year 35.",
+    "application": "Open the physical line view. Compare line 42 with National Museum record 47.51, which gives year 39. Preserve both readings and the edition date.",
+    "limit": "The disagreement needs a legible image of the numeral and review of earlier readings. The charter gives no list of books."
+  },
+  {
+    "title": "The royal seal of Dharmapāla",
+    "organization": "Amandine Wattelier-Bricout · DHARMA",
+    "date": "9 September 2026 revision",
+    "type": "Digital epigraphy",
+    "url": "https://dharmalekha.info/texts/INSBengalCharters00095",
+    "evidence": "Bengal Charters 00095 distinguishes the short Sanskrit seal legend from the royal grant. The edition leaves the regnal year open.",
+    "application": "Follow the ruler’s name from the seal to lines 4–5 of the plate. Compare this king with the monk known by the same name.",
+    "limit": "A secure reading of a name does not settle a missing date. Keep restorations visibly marked."
+  },
+  {
+    "title": "Three lines on the seal of Īśānavarman",
+    "organization": "Dániel Balogh · SIDDHAM and DHARMA",
+    "date": "16 September 2026 revision",
+    "type": "Provisional edition",
+    "url": "https://dharmalekha.info/texts/INSSiddham00143",
+    "evidence": "Record 00143 marks a gap in line 1 and partial readings in lines 2–3. The supporting bibliography identifies the first transcript as no. 18 on pages 88–89 of a 1931 report.",
+    "application": "Compare the three encoded lines with the report. Retain the brackets when displaying damaged passages.",
+    "limit": "The repository labels this XML provisional. Digital encoding alone cannot establish the missing letters."
+  },
+  {
+    "title": "那爛陀寺 · Names of the monastery",
+    "organization": "Dharma Drum Institute of Liberal Arts · Taiwan",
+    "date": "Undated directory",
+    "type": "Place authority",
+    "url": "https://authority.dila.edu.tw/place/search.php?code=PL000000048272",
+    "evidence": "Record PL000000048272 connects 那爛陀僧伽藍, 施無厭寺 and other names with text locations including T51n2066_p0006a24 and T51n2087_p0923b13.",
+    "application": "Search each Chinese form individually, inspect its context and link verified mentions to the same place identifier.",
+    "limit": "The coordinate denotes the site broadly. The entry’s general library estimates require separate corroboration."
+  },
+  {
+    "title": "護法 · Dharmapāla, the teacher",
+    "organization": "Dharma Drum Institute of Liberal Arts · Taiwan",
+    "date": "Undated directory",
+    "type": "Person authority",
+    "url": "https://authority.dila.edu.tw/person/search.php?aid=A001963",
+    "evidence": "Record A001963 identifies the scholar as 護法 or 達磨波羅. It connects him with 戒賢 and lists editions including T1585 and T1625.",
+    "application": "Use separate identifiers for the scholar and the Pāla king. Review the passage at T31n1585_p0001a05 before assigning a role.",
+    "limit": "The authority entry groups works and relationships. Cataloguing a title under a scholar does not give sole authorship."
+  },
+  {
+    "title": "玄奘三蔵はるかなる旅 · Xuanzang’s journey",
+    "organization": "Makoto Yoshimura · J-STAGE",
+    "date": "2016 · online 4 December 2024",
+    "type": "Japanese lecture",
+    "url": "https://www.jstage.jst.go.jp/article/todaibusseibunka/55/0/55_22_2/_html/-char/ja",
+    "evidence": "Section two follows Xuanzang to ナーランダー and discusses his study of the Yogācārabhūmi with Śīlabhadra, named 戒賢.",
+    "application": "Trace a learner, a teacher and a text through the Chinese biography and this modern Japanese explanation.",
+    "limit": "This retelling also includes a dream narrative. Separate the literary episode from claims about the curriculum."
+  },
+  {
+    "title": "An audit of the Nālandā shelf",
+    "organization": "Source Library · Embassy of the Free Mind",
+    "date": "October 2026",
+    "type": "Public project log",
+    "url": "https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/issues/5494",
+    "evidence": "Issue 5494 records image checks of Sanskrit editions. A reviewer found translation content absent from the scanned Lotus Sūtra page and genuine repetition in the Eight Thousand Lines.",
+    "application": "Use page 57 of the reported Lotus Sūtra example as a warning. Check the image, the extracted text and each proposed translation separately.",
+    "limit": "The team reports spot checks. This log cannot validate whole editions or settle the provenance of medieval manuscripts."
+  },
+  {
+    "title": "Yigdzin 1 · Tibetan text recognition",
+    "organization": "Buddhist Digital Resource Center",
+    "date": "2026",
+    "type": "Model and benchmark",
+    "url": "https://huggingface.co/BDRC/tibetan-ocr",
+    "evidence": "BDRC documents a model for Tibetan manuscripts, woodblocks and modern print, assessed against 1,070 hand-transcribed pages.",
+    "application": "Test on authorized crops of known lines and record errors separately for each script and edition. Keep the scan beside the proposed reading.",
+    "limit": "The published benchmark cannot predict the result for a particular folio. The model does not locate page regions or transcribe Sanskrit scripts."
+  },
+  {
+    "title": "One Tibetan stack, four encodings",
+    "organization": "Élie Roux · Buddhist Digital Resource Center",
+    "date": "16 September 2025",
+    "type": "Engineering note",
+    "url": "https://buda-base.github.io/blog/posts/tibetan-unicode-normalization/",
+    "evidence": "An example from the digital Degé Tengyur shows four character sequences for a single Tibetan stack. The note explains how transcription software encounters these forms.",
+    "application": "Index normalized text for discovery while retaining the source characters. Test that every search highlight still lands on the original sequence.",
+    "limit": "A match in the search index can conceal a difference in encoding. Preserve both forms in a critical apparatus."
+  },
+  {
+    "title": "How the first hours sounded",
+    "organization": "Yijing · translation by J. Takakusu",
+    "date": "1896 translation",
+    "type": "Primary text in translation",
+    "url": "https://www.rarebooksocietyofindia.org/book_archive/196174216674_10154058887746675.pdf#page=215",
+    "evidence": "In chapter 30 Yijing describes an increasing drum count across four sinkings of a copper bowl. Two conch calls and a last beat conclude the first division.",
+    "application": "Compare the next signal at noon and the alternate counts used at other monasteries. Check both against the Chinese text T2125.",
+    "limit": "An ancient time division need not equal sixty minutes. The passage leaves the exact room and appearance of the instruments open."
+  }
+]

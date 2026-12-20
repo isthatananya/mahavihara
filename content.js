@@ -184,7 +184,7 @@ export const shelves = [
         "sections": [
           {
             "heading": "A king across the sea",
-            "body": "The story of this monastery reaches from Bihar to Sumatra. A ruler named Bālaputra founded a monastery at Nālandā. The ninth-century Indian king Devapāla granted the revenue of five villages to help sustain it. A large copper plate discovered at Nālandā records the arrangement in the thirty-ninth year of his reign."
+            "body": "The story of this monastery reaches from Bihar to Sumatra. A ruler named Bālaputra founded a monastery at Nālandā. The ninth-century Indian king Devapāla granted the revenue of five villages to help sustain it. A copper plate found at Nālandā records the arrangement. The National Museum gives regnal year 39. Furui and Griffiths read 35 in line 42 and list 39 as a variant."
           },
           {
             "heading": "Follow the money",
@@ -192,7 +192,7 @@ export const shelves = [
           },
           {
             "heading": "A different kind of catalogue",
-            "body": "The museum records a plate measuring 76.3 by 42.8 centimetres. The translation in Nālandā and Its Epigraphic Material, page 101, lets you inspect lines 37–42 of the charter. They establish support for the work of copying. The titles of the books these scribes produced remain an open question."
+            "body": "The museum reports dimensions of 76.3 by 42.8 centimetres. The translation in Nālandā and Its Epigraphic Material, page 101, lets you inspect lines 37–42 of the charter. They establish support for the work of copying. The titles of the books these scribes produced remain an open question."
           }
         ],
         "source": "https://museumsofindia.gov.in/repository/record/nat_del-47-51-22228",
