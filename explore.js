@@ -1,0 +1,131 @@
+import * as T from 'three'
+import {buildWorld,stops} from './world.js'
+import {playCue} from './sound.js'
+export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
+ const canvas=document.querySelector('#world'),pins=[...document.querySelectorAll('.beacon')]
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.065,102)
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+ const env=buildWorld(scene,renderer)
+ const keys=new Set(),ndc=new T.Vector3(),ray=new T.Raycaster(),floor=new T.Plane(new T.Vector3(0,1,0),0)
+ const origin=[0,11.45,0,.045], pos={x:0,z:11.45,angle:0,pitch:.045}
+ const {obstacles}=env
+ let touch=null,goal=null,travel=null,last=0,lastDraw=0,lastStep=0,bob=0,idleSince=0,near=-1,time=0
+ const mobile=()=>innerWidth<700
+ function resize(){
+  camera.aspect=innerWidth/innerHeight
+  camera.fov=camera.aspect<1?73:camera.aspect>2?53:58;camera.updateProjectionMatrix()
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(1650000/(innerWidth*innerHeight))))
+  renderer.setSize(innerWidth,innerHeight,false);lastDraw=-100000
+ }
+ const clipping=(x,z)=>Math.abs(x)>10.15||Math.abs(z)>12.16||obstacles.some(a=>Math.abs(x-a.x)<a.w+.21&&Math.abs(z-a.z)<a.d+.21)
+ function move(dx,dz){
+  const [x,z]=[pos.x,pos.z];if(!clipping(x+dx,z))pos.x+=dx;if(!clipping(pos.x,z+dz))pos.z+=dz
+  return x!==pos.x||z!==pos.z
+ }
+ function project(){
+  camera.position.set(pos.x,1.83+(lowMotion()?0:bob),pos.z)
+  camera.rotation.set(pos.pitch,-pos.angle,0,'YXZ');camera.updateMatrixWorld()
+  let best=100;near=-1;const occupied=[]
+  const list=stops.map((s,i)=>{
+   ndc.fromArray(s.pos);const d=ndc.distanceTo(camera.position);if(i===3)ndc.y+=.91*T.MathUtils.clamp((8-d)/3,0,1);ndc.project(camera)
+   return {i,d,left:(ndc.x+1)*innerWidth*.5,top:(1-ndc.y)*innerHeight*.5,depth:ndc.z}
+  }).sort((a,b)=>a.d-b.d)
+  for(let {i,d,left,top,depth} of list){
+   const btn=pins[i],canSee=depth<1&&depth>0&&left>29&&left<innerWidth-29&&top>104&&top<innerHeight-67&&d<23
+   if(!canSee || occupied.some(a=>Math.abs(a[0]-left)<(mobile()?93:126)&&Math.abs(a[1]-top)<85)){btn.hidden=true;continue}
+   occupied.push([left,top])
+   btn.hidden=false;btn.style.left=left+'px';btn.style.top=top+'px'
+   btn.classList.toggle('close',d<4.5);btn.classList.toggle('edge',left<80||left>innerWidth-80)
+   const rank=d+Math.abs(left/innerWidth-.5)*13
+   if(rank<best){best=rank;near=i}
+  }
+  mapUpdate(pos)
+ }
+ function go(id,autoOpen=true){
+  let to=origin
+  if(id>=0){let s=stops[id];to=[...s.view,s.yaw,id===3?.14:-.026]}
+  const diff=to[2]-pos.angle;let turn=Math.atan2(Math.sin(diff),Math.cos(diff))
+  const dist=Math.hypot(pos.x-to[0],pos.z-to[1])
+  cancelMotion()
+  travel={id,autoOpen,to,from:{...pos},turn,t:performance.now(),ms:lowMotion()?1:Math.min(1280,460+dist*51),jump:dist>5.7}
+  if(travel.jump&&!lowMotion())document.body.classList.add('crossing')
+ }
+ function cancelMotion(){keys.clear();travel=null;goal=null;document.body.classList.remove('crossing')}
+ function update(dt,now){
+  if(travel){
+   const v=travel,p=Math.min(1,(now-v.t)/v.ms),q=p*p*(3-2*p)
+   pos.x=v.from.x+(v.to[0]-v.from.x)*q;pos.z=v.from.z+(v.to[1]-v.from.z)*q
+   pos.angle=v.from.angle+v.turn*q;pos.pitch=v.from.pitch+(v.to[3]-v.from.pitch)*q
+   if(p>.72)document.body.classList.remove('crossing')
+   if(p===1){pos.angle=v.to[2];travel=null;if(v.autoOpen&&v.id>=0)visit(v.id)}
+   return true
+  }
+  const has=k=>keys.has(k)?1:0
+  let f=has('KeyW')+has('ArrowUp')-has('KeyS')-has('ArrowDown'),s=has('KeyD')-has('KeyA')
+  pos.angle+=(has('ArrowRight')-has('ArrowLeft'))*1.78*dt
+  let dx=0,dz=0,spd=(has('ShiftLeft')?5.6:3.1)*dt
+  if(f||s){
+   goal=null;let m=Math.hypot(f,s)
+   dx=(f*Math.sin(pos.angle)+s*Math.cos(pos.angle))*spd/m;dz=(-f*Math.cos(pos.angle)+s*Math.sin(pos.angle))*spd/m
+  }else if(goal){
+   let d=Math.hypot(goal.x-pos.x,goal.z-pos.z)
+   if(d<.12)goal=null
+   else{dx=(goal.x-pos.x)*Math.min(spd/d,1);dz=(goal.z-pos.z)*Math.min(spd/d,1)}
+  }
+  const walked=move(dx,dz)
+  if(!walked&&goal)goal=null
+  if(walked&&now-lastStep>420){lastStep=now;playCue('step')}
+  bob=T.MathUtils.lerp(bob,walked?.024*Math.sin(now*.014):0,.37)
+  return !!(walked||touch||keys.size||Math.abs(bob)>.002)
+ }
+ function frame(now){
+  requestAnimationFrame(frame)
+  const dt=Math.min(.07,(now-last)/1000);last=now
+  if(!visible()||document.hidden)return
+  const moving=update(dt,now)
+  if(moving)idleSince=now
+  if(!moving&&now-idleSince>280&&now-lastDraw<(lowMotion()?1600:74))return
+  if(now-lastDraw<15)return
+  lastDraw=now
+  if(!lowMotion())time+=dt
+  project();env.tick(time);renderer.render(scene,camera)
+ }
+ const motion=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowRight','ArrowLeft','ShiftLeft']
+ window.addEventListener('keydown',e=>{
+  if(!visible()||e.ctrlKey||e.metaKey||e.altKey)return
+  if(motion.includes(e.code)){e.preventDefault();if(travel)cancelMotion();keys.add(e.code)}
+  if(e.code==='KeyE'&&!e.repeat){if(near>=0)go(near);else info('Turn toward a gold marker or open the map.')}
+  if(e.code==='Home')go(-1,false)
+ })
+ window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();touch=null})
+ canvas.addEventListener('pointerdown',e=>{
+  if(!visible()||e.button!==0||touch||travel)return
+  goal=null;touch={x:e.clientX,y:e.clientY,drag:0,id:e.pointerId}
+  canvas.setPointerCapture(e.pointerId)
+ })
+ canvas.addEventListener('pointermove',e=>{
+  if(!touch||touch.id!==e.pointerId)return
+  let dx=e.clientX-touch.x,dy=e.clientY-touch.y
+  touch.drag+=Math.hypot(dx,dy);touch.x=e.clientX;touch.y=e.clientY
+  pos.angle-=dx*(mobile()?.0053:.0036);pos.pitch=T.MathUtils.clamp(pos.pitch+dy*.0035,-1.08,1.08)
+ })
+ canvas.addEventListener('pointerup',e=>{
+  if(!touch||touch.id!==e.pointerId)return
+  if(touch.drag<6&&visible()){
+   const x=e.clientX*2/innerWidth-1,y=1-e.clientY*2/innerHeight
+   ray.setFromCamera({x,y},camera)
+   const where=ray.ray.intersectPlane(floor,new T.Vector3())
+   if(where&&where.distanceTo(camera.position)<22)goal=where
+   else info('Tap paving to walk. Drag to look around.')
+  }
+  touch=null
+ })
+ canvas.addEventListener('pointercancel',()=>touch=null)
+ document.querySelectorAll('[data-move]').forEach(el=>{
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.move);e.preventDefault()}
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>keys.delete(el.dataset.move)
+ })
+ window.addEventListener('resize',resize);resize();project();renderer.render(scene,camera);requestAnimationFrame(frame)
+ return {go,cancelMotion,setTime(n){env.setTime(n);lastDraw=-100000},pos}
+}
+
