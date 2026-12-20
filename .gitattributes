@@ -3,6 +3,7 @@
 *.css -text
 template.html -text
 *.jpg binary
+*.gif binary
 *.mp4 binary
 *.webp binary
 Nalanda-3D.html binary linguist-generated=true
