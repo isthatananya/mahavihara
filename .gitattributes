@@ -10,3 +10,6 @@ Nalanda-3D.html binary linguist-generated=true
 scripture.json linguist-generated=true
 glossary.json linguist-generated=true
 docs/Mahavihara-Research.html binary linguist-generated=true
+*.woff2 binary
+collection.json linguist-generated=true
+cbeta-headers.json linguist-generated=true
