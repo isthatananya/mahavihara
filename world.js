@@ -1,3 +1,4 @@
+import {shelfInventory} from './shelf.js'
 import {addSite} from './site.js'
 import * as T from 'three'
 import {makeTree} from './tree.js'
@@ -12,6 +13,7 @@ export const stops=[
  {pos:[4.72,1.94,1.45],view:[3.15,4.1],yaw:.42}
 ]
 export function buildWorld(scene,renderer,images) {
+ const library=shelfInventory(scene,images)
  let seed=74325
  const r=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
  const PI=Math.PI, tau=PI*2
@@ -157,11 +159,9 @@ export function buildWorld(scene,renderer,images) {
   for(let k=0;k<6;k++){
    let y=.25+k*.556
    box(x,y,z,w,.084,.59,honey);box(x,y-.04,z+.29,w,.037,.025,gold)
-   for(let j=0;j<4;j++){
-    if(r()<.17)continue
-    stack(x+(j-1.5)*(w-.25)/4,y+.048,z+.053,.92,1+Math.floor(r()*3))
-   }
   }
+  parent.updateWorldMatrix(true,false)
+  library.section(parent,x,z,w,r)
   box(x,3.17,z,w+.12,.15,.7,dark);box(x,3.27,z,w+.21,.057,.75,gold)
  }
  // Exposed brick and traces of plaster. The play space compresses the excavated plan.
@@ -262,7 +262,7 @@ export function buildWorld(scene,renderer,images) {
    for(let s of [-1,1])for(let v of [-1,1])box(s*1.03,.35,v*.33,.16,.72,.16,wood)
    box(0,.894,0,.88,.018,1,rugs[style])
    stack(-.73,.895,.04,.88,4);stack(.77,.895,-.23,.76,2)
-   bundle(0,.911,.14,.74,.24,.079,0)
+   library.desk(parent,4,0,.911,.14,.74,.102,.19)
    cyl(.95,.918,.29,.083,.104,.099,patina)
    lamp(.95,1.091,.29,.85)
    for(let i=0;i<3;i++)plank(V(-.23+i*.039,.945,-.27),V(-.36+i*.092,1.41+r()*.15,-.31),.021,gold)
@@ -272,26 +272,13 @@ export function buildWorld(scene,renderer,images) {
  }
  desk(4.72,1.45,-.55,0)
  at(-4.87,0,1.5,.5,()=>bookcase(0,0,3.5));wall(-4.87,1.5,3.12,1.72)
- // The object on the west desk is a scale-adjusted model. The cover is from the same digitization as the hand-held view.
- function photo(path,alpha=false){
-   const texture=new T.TextureLoader().load(images['assets/'+path])
-   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8
-   return flat(0xffffff,{map:texture,alphaTest:alpha?.4:0,side:T.DoubleSide})
- }
- const frontCover=photo('leaf-1464-1.webp'),goldTie=photo('tie1.webp',true)
  function face(x,y,z,w,h,m){put(new T.PlaneGeometry(w,h),m,x,y,z).rotation.x=-PI/2}
  at(0,0,9.84,0,()=>{
   box(0,.882,0,3.35,.13,1.10,wood)
   for(const j of [-1,1])for(const k of [-1,1])box(j*1.47,.44,k*.39,.13,.87,.14,dark)
   box(0,.952,0,2.01,.013,1.08,rugs[0])
   face(0,.966,0,2.01,1.12,rugs[0])
-  for(let k=0;k<17;k++)box(.004*Math.sin(k),.986+k*.011,0,1.74,.009,.264,k%3?cream:sandstone)
-  for(let y of [.974,1.18])box(0,y,0,1.82,.041,.29,dark)
-  face(0,1.202,0,1.818,.289,frontCover)
-  for(const sign of [-1,1]){
-   face(.326*sign,1.208,.02,.19,.388,goldTie)
-   for(let d of [-1,1])box(.326*sign,1.096,.146*d,.026,.221,.009,ochre)
-  }
+  library.desk(parent,0,0,.974,0,1.82,.226,.29)
   stack(-1.33,.95,-.04,.84,3)
   for(let k=0;k<3;k++)plank(V(-1.41+k*.03,.96,.28),V(-.83+.13*k,.96,.4),.014,patina)
   cyl(1.312,.974,-.23,.16,.21,.092,patina,26);cyl(1.312,1.14,-.23,.073,.119,.28,gold,20)
@@ -390,5 +377,6 @@ export function buildWorld(scene,renderer,images) {
   lights.forEach((sp,i)=>{sp.material.opacity=(.91+.08*Math.sin(i+12*t))*(evening?1:.41)})
   lamps.forEach((l,i)=>{l.intensity=(evening?13:2.6)*(1+.047*Math.sin(17*t+i))})
  }
- return {obstacles,tick,setTime}
+ library.build()
+ return {obstacles,tick,setTime,library}
 }
