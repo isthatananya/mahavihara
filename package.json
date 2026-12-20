@@ -12,6 +12,7 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
+    "build:site": "node build.cjs --site dist",
     "test": "node test-play.cjs && node test-quest.cjs && node checkstudy.cjs",
     "test:3d": "node test-shelves.cjs",
     "test:catalogue": "node test-catalogue.cjs"
