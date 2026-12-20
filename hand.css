@@ -1,7 +1,7 @@
 /* The book and its painted faces are WebGL geometry. Only controls are in this layer. */
 #inhand{position:fixed;inset:0;pointer-events:none;user-select:none;color:#ffedcb;z-index:3;text-shadow:0 2px 6px #180903}
 .holding #hud{opacity:0;visibility:hidden}
-.holding .shade{background:linear-gradient(180deg,#100904f0,#22100750 19%,transparent 32%,transparent 66%,#170b0699 77%,#0d0804fa 100%);transition:background .3s}
+.holding .shade{background:linear-gradient(180deg,#100904f0,#22100750 19%,transparent 32%,transparent 72%,#170b0699 81%,#0d0804fa 100%);transition:background .3s}
 #hud{transition:opacity .23s}
 #inhand.stowing{opacity:0;transition:opacity .32s}
 #inhand button,#inhand select,#inhand a{pointer-events:auto}
@@ -47,3 +47,54 @@
  .bind-bottom{padding-bottom:5px;gap:2px}#hand-status{display:none}#hand-clue{font-size:19px;max-width:96%}
  #inhand button,#hand-page{min-height:32px;padding:5px 10px;font-size:11px}.bind-row{margin:2px 0}
 }
+
+#slot-label{max-width:min(92vw,800px);white-space:normal;text-wrap:balance}
+.bind-id{max-width:50%}
+#hand-name{font-size:clamp(25px,2.65vw,38px);text-wrap:balance}
+.bind-actions{display:flex;gap:8px;margin-left:auto;margin-right:8px}
+#hand-info{position:absolute;top:calc(100% - 1vw);right:4vw;width:min(490px,92vw);pointer-events:auto;user-select:text;padding:22px 26px;color:#fae6bb;background:#1a100af7;border:1px solid #c89758a8;max-height:55vh;overflow:auto;font:500 16px/1.6 var(--sans);box-shadow:0 20px 90px #0009}
+#hand-info h3{color:#ffd18b;font:600 29px/1.1 var(--serif);margin:0}
+#hand-info p{margin:12px 0}
+#hand-info a,.c-links a{font:650 14px/1.9 var(--sans);text-decoration:underline;text-underline-offset:3px}
+#hand-info pre,.c-record pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 monospace}
+#hand-info summary,.c-record summary{cursor:pointer;margin-top:15px}
+.c-search{display:flex;gap:10px;margin-top:18px}
+.c-search input,.c-search select{border:1px solid #98734390;border-radius:3px;padding:13px;background:#ffefc79c;color:#3c2517;font:600 15px var(--sans);min-width:0}
+.c-search input{flex:1}
+#c-list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:18px;text-align:left;padding:14px 9px;border-top:1px solid #80552150;color:inherit;border-radius:0}
+#c-list button:hover,#c-list button:focus-visible{background:#ae711719}
+#c-list b{display:block;font:600 26px/1.16 var(--serif);margin:5px 0;color:#392411}
+#c-list small,#c-count{font:700 12px/1.6 var(--sans);letter-spacing:.045em;text-transform:uppercase;color:#885225}
+#c-list button>span{font:550 14px/1.4 var(--sans),'Folio TC';color:#523321}
+#c-list button>span:last-child{text-align:right}
+#c-list button>span:last-child small{display:block}
+.c-record img{display:block;width:100%;height:auto}.c-record figure{margin:28px 0}
+.c-record .c-original p{font:21px/1.7 'Folio TC',serif;margin:4px 0}.c-original small{font:14px var(--sans)}
+.c-links a{color:inherit}
+@media(max-width:1120px){#hud nav button{padding-inline:9px}#hud nav{gap:0}}
+@media(max-width:940px){#hud nav button{padding-inline:7px;font-size:13px}.bind-id{max-width:46%}}
+@media(max-width:760px){
+ .bind-top{flex-wrap:wrap}.bind-id{max-width:73%}
+ .bind-actions{order:3;flex-basis:100%;margin:9px 0 0;gap:4px}
+ #hand-info{top:100%;max-height:49vh}
+ #hand-name{font-size:23px;overflow-wrap:anywhere}
+ .c-search{flex-direction:column}
+ #c-list b{font-size:21px}
+ #c-list button{flex-direction:column;align-items:flex-start;gap:4px}
+ #c-list button>span:last-child{text-align:left;font-size:12px}
+ #c-list button>span:last-child small{display:inline;margin-left:8px}
+ #hud nav{max-width:100%;overflow-x:auto;justify-content:flex-start}
+}
+@media(max-height:535px){
+ .bind-actions{flex-basis:auto;order:0;margin:0 5px 0 auto}
+ .bind-id{max-width:52%}#hand-name{font-size:20px}
+ #inhand .bind-actions button{padding:4px 6px}
+}
+
+@media(max-width:600px){
+ #hud nav{width:100%;padding:2px 3px;justify-content:space-evenly}
+ #hud nav .current{display:none}
+ #hud nav button{font-size:12px;white-space:nowrap;padding:10px 3px}
+ #hud #minimap{top:105px}
+}
+@media(max-width:345px){#hud nav button{font-size:11px;padding-inline:2px}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#112b28"><title>Mahavihara · The library at Nālandā</title><style>/*STYLES*/</style></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#112b28"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23451f13'/%3E%3Cpath stroke='%23efd18c' stroke-width='2' fill='none' d='M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5M24 8V40M8 24H40M13 13L35 35M13 35L35 13'/%3E%3C/svg%3E"><title>Mahavihara · The library at Nālandā</title><style>/*STYLES*/</style></head>
 <body>
 <div id="scene"><canvas id="world" aria-label="Walkable interpretive courtyard. Use W A S D to move, arrow keys to turn, E to visit."></canvas><div class="shade"></div></div>
 <div id="hud">
@@ -6,6 +6,7 @@
  <button class="brand" data-do="home" title="Return to the entrance" aria-label="Return to the entrance"><span id="logo"></span><span>Mahavihara<small>Nālandā · West gate</small></span></button>
  <nav aria-label="Library navigation">
   <button data-do="explore" class="current">Courtyard</button>
+  <button data-do="catalogue">Shelves</button>
   <button data-do="study">Scriptures</button>
   <button data-do="library">Field notes</button>
   <button data-do="journal">Journal</button>
@@ -23,6 +24,10 @@
 <section id="inhand" aria-label="Manuscript in hand" hidden>
  <div class="bind-top">
   <div class="bind-id"><span id="hand-place"></span><strong id="hand-name"></strong><a id="hand-credit" target="_blank" rel="noopener noreferrer">Cambridge University Library ↗</a></div>
+  <div class="bind-actions">
+   <button data-hand="other" hidden></button>
+   <button data-hand="source" aria-expanded="false">Provenance</button></div>
+  <aside id="hand-info" hidden></aside>
   <button data-hand="return" title="Put back in the same place"><kbd>Esc</kbd> Put back</button>
  </div>
  <div class="bind-bottom">

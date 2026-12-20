@@ -1,3 +1,4 @@
+import {edition,shortLabel} from './editions.js'
 import * as T from 'three'
 import {makeBundle,leafPair} from './holding-model.js'
 import {playCue} from './sound.js'
@@ -8,7 +9,7 @@ const ease=t=>t*t*(3-2*t)
 const html=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const task=book=>book===4?'Nepal':'Bengal'
 const name=book=>'MS Add.'+(book===4?1643:1464)
-export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,lowMotion,index,progress,save,earned,earn}){
+export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,lowMotion,index,progress,save,earned,earn,describeSource}){
  // Keep the courtyard and manuscript in one camera and one WebGL canvas.
  // The camera's near layer gets a separate depth pass so railings cannot cut through a held leaf.
  const rig=new T.Group(),frame=new T.Group(),key=new T.DirectionalLight(0xffedce,1.75)
@@ -23,8 +24,9 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
  ray.layers.set(1)
  const atlas=[...Object.values(index.leaves)]
  const top=leafPair(),under=leafPair(),moving=leafPair()
+ const surface=leafPair(1.77,.5),turningSurface=leafPair(1.77,.5)
  const samples=new Map(),dots=[]
- for(const x of [top,under,moving])frame.add(x.pivot)
+ for(const x of [top,under,moving,surface,turningSurface])frame.add(x.pivot)
  for(let n=0;n<3;n++){
   let mark=new T.Mesh(new T.RingGeometry(.034,.038,48),
    new T.MeshBasicMaterial({color:0xffec9b,side:T.DoubleSide,depthTest:false}))
@@ -33,24 +35,56 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
  let slot=null,model=null,ids=[],page=0,loose=0,found=0,anim=null,drag=null
  let zoom=1,zoomGoal=1,pan=0,panGoal=0,rise=0,riseGoal=0
  let lean=0,tilt=0,source=null,time=0
- const current=()=>slot.book
- const size=()=>ids.length
- const photo=id=>library.photo(slot.ms,id)
- const entry=id=>index.leaves['leaf-'+slot.ms+'-'+id+'.webp']
+ let volume=null,witness=0
+ const current=()=>volume?slot.book:witness
+ const size=()=>volume?volume.list.length:ids.length
+ const photo=id=>volume?volume.texture(id-1):library.photo(witness?1643:1464,id)
+ const entry=id=>index.leaves['leaf-'+(witness?1643:1464)+'-'+id+'.webp']
  const hasGoal=()=>current()===4?found===1:found===7
- const persist=()=>save(current(),{page,loose,found})
+ const persist=()=>save(current(),{page,loose,found,lang:volume?.lang})
  const front=(n=page)=>ids[n],back=(n=page)=>ids[n-1]+1
  const timing=(kind,ms,props={})=>({kind,start:performance.now(),ms,...props})
  const busy=()=>!!(anim||drag)
  function layer(){frame.traverse(o=>o.layers.set(1))}
  function buildModel(){
   if(model)frame.remove(model.root)
-  if(!samples.has(slot.ms))samples.set(slot.ms,makeBundle(photo(1),current()))
-  model=samples.get(slot.ms)
+  const key=volume?slot.tone[2]:witness
+  if(!samples.has(key))samples.set(key,makeBundle(photo(1),current(),volume?slot.tone:null))
+  model=samples.get(key)
+  model.front.material.map=photo(1)
   frame.add(model.root);layer()
+ }
+ function menu(){
+  const labels=['Front cover',...volume.list.map(v=>v.label)]
+  select.innerHTML=labels.map((label,i)=>'<option value="'+i+'">'+html(label)+'</option>').join('')
+ }
+ function describeEdition(){
+  const {row,list,lang}=volume
+  const leaf=list[page-1]
+  const label=leaf?leaf.label:'Cover · modern design'
+  const ref=leaf?leaf.url:row.url
+  rubric.innerHTML='<a href="'+html(ref)+'" target="_blank" rel="noopener noreferrer">'+html(label)+'</a>　'+html(row.code)
+  ui.dataset.page=page;ui.dataset.loose=loose;ui.dataset.found=0
+  tool('untie').hidden=loose===3
+  tool('untie').textContent=loose?'Untie last cord':'Untie cord'
+  tool('prev').disabled=page===0
+  tool('next').disabled=loose!==3||page===size()
+  tool('next').textContent=page===size()?'End of selection':page?'Next side':'Lift cover'
+  tool('retie').hidden=loose===0
+  tool('replay').hidden=true
+  tool('other').hidden=row.kind!=='pali'
+  tool('other').textContent=lang?'Read English':'Read Pāli'
+  tool('lens').setAttribute('aria-pressed',String(zoomGoal>1))
+  select.value=page;select.disabled=loose!==3
+  $('#hand-status').textContent=page?row.link+'  ·  '+page+' / '+size():shortLabel(row)
+  lines.textContent=loose!==3?loose?'Undo the remaining knot.':'Tap the knots or pull both cords down.':
+   !page?'Lift the cover to read.':row.kind==='scan'?row.original+'  ·  '+row.material:
+   row.kind==='pali'?row.location+'  ·  '+(lang?'Pāli':'Bhikkhu Sujato'):'Taishō '+row.code.slice(2)+'  ·  '+row.translator+' attribution'
+  if(page<size())volume.texture(page+1)
  }
  function describe(){
   refresh()
+  if(volume){describeEdition();return}
   // Decode the next pair before a turn exposes it, including after a folio jump.
   for(const n of [page-2,page-1,page,page+1]){
    if(ids[n]){photo(ids[n]);photo(ids[n]+1)}
@@ -87,20 +121,37 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
   $('#hand-status').textContent=earned(current())?'Seal collected':'Seal '+(current()===4?'V':'I')
 
  }
- function pick(s){
+ function initReading(s,copy){
+  witness=copy
+  const row=s.row
+  volume=row.kind==='pair'?null:edition(row,library.images,refresh,library.cover(row))
+  const old=progress(current())||{}
+  if(volume&&old.lang)volume.switchLanguage()
+  ids=volume?[]:atlas.filter(r=>r.shelfmark===name(witness)&&r.position%2===1).map(r=>r.position).sort((a,b)=>a-b)
+  page=clamp(old.page|0,0,size());found=(old.found|0)&(witness?1:7)
+  loose=page?3:(old.loose|0)&3
+  buildModel()
+  zoom=zoomGoal=1;pan=panGoal=rise=riseGoal=lean=tilt=0
+  ui.dataset.ms=volume?row.id:(copy?1643:1464)
+  ui.dataset.work=row.id
+  ui.hidden=false
+  $('#hand-info').hidden=true
+  tool('source').setAttribute('aria-expanded','false')
+  $('#hand-name').textContent=volume?row.title:name(copy)
+  $('#hand-place').textContent=volume?row.code+'   ·   '+shortLabel(row):task(copy)+(copy?'  ·  1015 CE':'  ·  date debated')
+  $('#hand-credit').href=volume?row.url:'https://cudl.lib.cam.ac.uk/view/MS-ADD-0'+ui.dataset.ms+'/1'
+  $('#hand-credit').textContent=volume?(row.kind==='scan'?'Cambridge University Library · IIIF':row.kind==='pali'?'SuttaCentral · digital edition':'CBETA · Chinese excerpt'):'Cambridge University Library'
+  if(volume)menu()
+  else{
+   tool('other').hidden=false
+   tool('other').textContent=copy?'Bengal copy':'Nepal copy'
+   select.innerHTML=ids.map((id,i)=>'<option value="'+i+'">'+(i===0?'Front cover':i===size()-1?'Inner back board':'Folio '+html(entry(id).label))+'</option>').join('')+'<option value="'+size()+'">Back cover</option>'
+  }
+ }
+ function pick(s,copy=0){
   if(slot||!s)return
   slot=s
-  ids=atlas.filter(r=>r.shelfmark===name(s.book)&&r.position%2===1).map(r=>r.position).sort((a,b)=>a-b)
-  const old=progress(s.book)||{}
-  page=clamp(old.page|0,0,size());found=(old.found|0)&(s.book?1:7)
-  loose=page?3:(old.loose|0)&3
-  buildModel();library.remove(s)
-  zoom=zoomGoal=1;pan=panGoal=rise=riseGoal=lean=tilt=0
-  ui.dataset.ms=s.ms;ui.hidden=false
-  $('#hand-name').textContent=name(s.book)
-  $('#hand-place').textContent=task(s.book)+(s.book?'  ·  1015 CE':'  ·  date debated')
-  $('#hand-credit').href='https://cudl.lib.cam.ac.uk/view/MS-ADD-0'+s.ms+'/1'
-  select.innerHTML=ids.map((id,i)=>'<option value="'+i+'">'+(i===0?'Front cover':i===size()-1?'Inner back board':'Folio '+html(entry(id).label))+'</option>').join('')+'<option value="'+size()+'">Back cover</option>'
+  initReading(s,copy);library.remove(s)
   document.body.classList.add('holding')
   $('#hud').inert=true
   rig.visible=true
@@ -132,6 +183,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
   if(lowMotion())release()
  }
  function release(){
+  volume?.release();volume=null
   library.remove(null)
   refresh()
   slot=null;drag=anim=null
@@ -175,6 +227,23 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
   if(k==='return'){putBack();return}
   if(!slot||busy())return
   switch(k){
+   case 'source':{
+    const el=$('#hand-info')
+    el.hidden=!el.hidden
+    tool('source').setAttribute('aria-expanded',String(!el.hidden))
+    if(!el.hidden){el.innerHTML=describeSource(slot.row);el.scrollTop=0}
+    break
+   }
+   case 'other':{
+    persist()
+    if(volume){
+     const ratio=page?((page-1)/size()):0
+     volume.switchLanguage()
+     page=page?Math.min(size(),1+Math.floor(size()*ratio)):0
+     menu()
+    }else initReading(slot,witness?0:4)
+    persist();describe();playCue('page');break
+   }
    case 'untie':untie(loose&1?1:0);break
    case 'next':step(1);break
    case 'prev':step(-1);break
@@ -193,7 +262,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
  select.onchange=()=>{if(busy()||loose!==3)select.value=page;else setPage(+select.value)}
  function keys(e){
   if(!slot||e.ctrlKey||e.metaKey||e.altKey)return false
-  if(e.key==='Escape'){e.preventDefault();putBack();return true}
+  if(e.key==='Escape'){e.preventDefault();if(!$('#hand-info').hidden)control('source');else putBack();return true}
   if(e.key==='Tab'||(e.target===select&&e.code!=='KeyQ'&&e.code!=='KeyZ'&&e.code!=='KeyE'))return true
   if((e.key==='Enter'||e.code==='Space')&&e.target.closest?.('button,a'))return true
   const command={KeyE:loose!==3?'untie':'next',ArrowLeft:'prev',ArrowRight:'next',ArrowUp:'next',ArrowDown:'prev',KeyZ:'lens',Space:'next',KeyQ:'return'}[e.code]
@@ -209,41 +278,85 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
   pair.pivot.rotation.x=spin
   pair.pivot.scale.set(1,board?7:1,board?1.08:1)
  }
+ // A photograph keeps its own aspect ratio. A newly typeset side has no invented verso.
+ function poseEdition(open,from,sign,f){
+  const {lid,bottom,block,spent,backing}=model
+  const flip=sign===1?f:1-f
+  const turning=sign!==0
+  const pageIndex=sign===-1?from-1:from
+  const rest=turning?pageIndex+1:from
+  const amount=turning?flip:1
+  const ratio=i=>{
+   if(i===0)return .207
+   const field=volume.list[i-1].field
+   return field?1.77*(field[3]-field[2])/field[0]:.498
+  }
+  const height=lerp(.207,turning?lerp(ratio(pageIndex),ratio(rest),amount):ratio(rest),open)
+  const depth=height/.207
+  bottom.visible=block.visible=true
+  bottom.position.set(0,.0095,0);bottom.scale.z=depth
+  block.position.set(0,0,0);block.scale.set(1,1,depth)
+  spent.visible=backing.visible=false
+  lid.visible=!turning&&open<.02
+  top.pivot.visible=under.pivot.visible=moving.pivot.visible=false
+  surface.pivot.visible=!lid.visible
+  turningSurface.pivot.visible=turning
+  function face(pair,i,t){
+   const tex=volume.texture(i)
+   pair.paint(0,tex,i)
+   pair.faces[1].visible=false
+   const h=ratio(i)
+   pair.pivot.scale.set(1,i?1:6,h*2)
+   pair.pivot.rotation.x=-Math.PI*t*.98
+   pair.pivot.position.set(0,.107+Math.sin(Math.PI*t)*.25,-t*h*.77)
+  }
+  if(!lid.visible)face(surface,rest,0)
+  if(turning){
+   face(turningSurface,pageIndex,amount)
+   turningSurface.pivot.position.y+=.012
+   turningSurface.pivot.visible=amount<.92
+   turningSurface.pivot.scale.z*=1-ease(clamp((amount-.56)/.36,0,1))
+  }
+ }
  function pose(open,returning,from,sign,f){
   const {block,lid,bottom,cords,spent,backing}=model
-  const sep=.151*open
-  block.position.z=bottom.position.z=sep
-  const turnIndex=sign===1?from:from-1
-  const turning=sign!==0
-  const first=turning&&turnIndex===0
-  const depth=from/size()
-  block.scale.y=1-.75*depth
-  block.position.y=.019*(1-block.scale.y)
-  const deck=.019+.079*block.scale.y
-  const raised=from>0||first
-  const upperIndex=from-1-(sign===-1?1:0)
-  const lowerIndex=from+(sign===1?1:0)
-  bottom.visible=block.visible=lowerIndex<size()||open<.035
-  spent.visible=backing.visible=upperIndex>=0&&open>.35
-  spent.scale.y=.75*Math.max(0,upperIndex)/size()
-  if(upperIndex<=0)spent.visible=false
-  spent.position.set(0,.086-.099*spent.scale.y,-sep)
-  backing.position.set(0,.076-.08*spent.scale.y,-sep)
-  const lift=sign===1?f:1-f
-  lid.visible=!raised||open<.035
-  top.pivot.visible=under.pivot.visible=moving.pivot.visible=false
-  if(open>.035||turning){
-   if(upperIndex>=0){
-    place(top,ids[upperIndex],-sep,.09,Math.PI,upperIndex===0||upperIndex===size()-1)
-   }
-   if(lowerIndex<size()&&lowerIndex>0){
-    place(under,ids[lowerIndex],sep,deck+.012,0,lowerIndex===size()-1)
-   }
-   if(turning){
-    const arc=Math.sin(Math.PI*lift)
-    place(moving,ids[turnIndex],lerp(.151,-.151,lift)*(first?open:1),
-     first?.108+arc*.156:lerp(deck+.012,.09,lift)+arc*.185,-Math.PI*lift,first||turnIndex===size()-1)
-    if(first)lid.visible=false
+  surface.pivot.visible=turningSurface.pivot.visible=false
+  if(volume)poseEdition(open,from,sign,f)
+  else{
+   const sep=.151*open
+   block.position.z=bottom.position.z=sep
+   const turnIndex=sign===1?from:from-1
+   const turning=sign!==0
+   const first=turning&&turnIndex===0
+   const depth=from/size()
+   block.scale.y=1-.75*depth
+   block.position.y=.019*(1-block.scale.y)
+   const deck=.019+.079*block.scale.y
+   const raised=from>0||first
+   const upperIndex=from-1-(sign===-1?1:0)
+   const lowerIndex=from+(sign===1?1:0)
+   bottom.visible=block.visible=lowerIndex<size()||open<.035
+   spent.visible=backing.visible=upperIndex>=0&&open>.35
+   spent.scale.y=.75*Math.max(0,upperIndex)/size()
+   if(upperIndex<=0)spent.visible=false
+   spent.position.set(0,.086-.099*spent.scale.y,-sep)
+   backing.position.set(0,.076-.08*spent.scale.y,-sep)
+   const lift=sign===1?f:1-f
+   lid.visible=!raised||open<.035
+   top.pivot.visible=under.pivot.visible=moving.pivot.visible=false
+   if(open>.035||turning){
+    if(upperIndex>=0){
+     place(top,ids[upperIndex],-sep,.09,Math.PI,upperIndex===0||upperIndex===size()-1)
+    }
+    if(lowerIndex<size()&&lowerIndex>0){
+     place(under,ids[lowerIndex],sep,deck+.012,0,lowerIndex===size()-1)
+    }
+    if(turning){
+     const arc=Math.sin(Math.PI*lift)
+     place(moving,ids[turnIndex],lerp(.151,-.151,lift)*(first?open:1),
+      first?.108+arc*.156:lerp(deck+.012,.09,lift)+arc*.185,-Math.PI*lift,first||turnIndex===size()-1)
+     if(first)lid.visible=false
+    }
    }
   }
   for(let k=0;k<2;k++){
@@ -258,7 +371,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
    knot.rotation.z=side*t*.76
   }
   dots.forEach(o=>o.visible=false)
-  if(!turning&&open>.96){
+  if(!volume&&sign===0&&open>.96){
    const goal=current()?316:5
    const layer=goal===back(from)?top:goal===front(from)?under:null
    if(layer){
@@ -293,11 +406,12 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
   rise=lerp(rise,riseGoal,damping)
   const height=2*Math.tan(camera.fov*Math.PI/360)*1.33
   const width=height*camera.aspect
-  const scale=Math.min(width*(camera.aspect<1?.93:.815)/1.8,height*.97)*zoom
+  const wide=volume&&volume.row.kind==='scan'&&volume.row.images.some(i=>i.field[3]-i.field[2]>500)
+  const scale=Math.min(width*(camera.aspect<1?.93:.815)/1.8,height*(wide?.68:volume?.85:.97))*zoom
   const bias=lerp(camera.aspect<1?.046:.073,.004,(zoom-1)/1.05)
   const target=V(pan*width,height*(rise-bias),-1.33-scale*.097)
   const motion=lowMotion()?0:Math.sin(time*1.32)*.0025
-  const angle=lerp(1.11,1.295,open)+motion+tilt
+  const angle=lerp(1.11,volume?1.47:1.295,open)+motion+tilt
   const rotation=new T.Quaternion().setFromEuler(new T.Euler(angle,lean,-.009+motion*.5,'YXZ'))
   if(t<1){
    frame.position.lerpVectors(source.position,target,t)
@@ -342,7 +456,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
   return null
  }
  function inspect(h){
-  if(!h||hasGoal()||h.id!==(current()?316:5))return false
+  if(volume||!h||hasGoal()||h.id!==(current()?316:5))return false
   const u=h.u
   const bit=current()?(u>.765&&u<.9?1:0):Math.abs(u-.324)<.052?1:
    Math.abs(u-.694)<.052?2:(found&3)===3&&u>.445&&u<.578?4:0
@@ -357,6 +471,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
  }
  function down(e){
   if(!slot||busy()||e.button!==0)return
+  if(!$('#hand-info').hidden){control('source');return}
   canvas.setPointerCapture(e.pointerId)
   const h=hit(e)
   drag={start:h,id:e.pointerId,x:e.clientX,y:e.clientY,pan:panGoal,rise:riseGoal,f:0,tilt,lean}
@@ -381,7 +496,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
    tilt=clamp(d.tilt+dy*.0018,-.23,.13)
    return
   }
-  const sign=d.start.kind
+  const sign=volume&&page&&dy>7?-1:d.start.kind
   if(loose===3&&typeof sign==='number'&&page+sign>=0&&page+sign<=size()&&-sign*dy>7){
    d.sign=sign;d.f=clamp(-sign*dy/Math.min(220,innerHeight*.29),0,1)
   }else if(d.sign)d.f=0

@@ -6,7 +6,7 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion,images,reading
  const canvas=document.querySelector('#world'),pins=[...document.querySelectorAll('.beacon')]
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.065,102)
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
- const env=buildWorld(scene,renderer,images)
+ const env=buildWorld(scene,renderer,images,reading.collection)
  const library=env.library
  const refresh=()=>{lastDraw=-1e5}
  library.onChange(refresh)
@@ -34,20 +34,20 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion,images,reading
   hover.hidden=!s
   document.body.classList.toggle('at-shelf',!!s)
   canvas.style.cursor=s?'pointer':''
-  if(s)hover.textContent=(s.book?'Nepal':'Bengal')+'  ·  MS Add.'+s.ms+'   /   Pick up'
+  if(s)hover.textContent=s.row.title+'  ·  '+s.row.code+'   /   Pick up'
  }
  function shelved(x,y){
   ray.setFromCamera({x:x*2/innerWidth-1,y:1-y*2/innerHeight},camera)
   return library.pick(ray.ray)
  }
- function take(s){
+ function take(s,witness=0){
   cancelMotion();focus(null)
-  hand.pick(s)
+  hand.pick(s,witness)
   lastDraw=-1e5
  }
  function takeBook(book){
-  const where=book===0?library.deskBook:library.nearest(book,camera.position)
-  if(where)take(where)
+  const where=typeof book==='number'?library.deskBook:library.lookup(book)
+  if(where)take(where,book===4?4:0)
  }
  function look(dx,dy){
   pos.angle-=dx*(mobile()?.0053:.0036)
@@ -188,5 +188,5 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion,images,reading
   el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>keys.delete(el.dataset.move)
  })
  window.addEventListener('resize',resize);resize();project();renderer.render(scene,camera);requestAnimationFrame(frame)
- return {go,cancelMotion,takeBook,get holding(){return hand.active},setTime(n){env.setTime(n);lastDraw=-100000},pos}
+ return {go,cancelMotion,takeBook,slots:library.slots,get holding(){return hand.active},setTime(n){env.setTime(n);lastDraw=-100000},pos}
 }
