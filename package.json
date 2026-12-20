@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/noto-serif-tibetan": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  },
+  "name": "nalanda-the-last-copy",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test-quest.cjs && node checkstudy.cjs"
+  }
+}

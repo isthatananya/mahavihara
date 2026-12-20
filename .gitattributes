@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# The offline build includes the original style sheets and template byte for byte.
+*.css -text
+template.html -text
+*.jpg binary
+*.webp binary
+Nalanda-3D.html binary linguist-generated=true
+scripture.json linguist-generated=true
+glossary.json linguist-generated=true
