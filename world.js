@@ -1,16 +1,17 @@
+import {addSite} from './site.js'
 import * as T from 'three'
 import {makeTree} from './tree.js'
 import {makeStupa} from './stupa.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 export const stops=[
- {pos:[-4.72,1.94,1.45],view:[-3.15,4.1],yaw:-.42},
- {pos:[-7.48,1.96,10.1],view:[-4.75,11.72],yaw:-1.1},
- {pos:[7.48,2.25,10.1],view:[4.8,11.72],yaw:1.1},
- {pos:[0,.50,-4.94],view:[0,-.94],yaw:0},
+ {pos:[0,1.21,9.84],view:[0,11.45],yaw:0},
+ {pos:[-6.15,1.37,7.15],view:[-4.3,9.02],yaw:-.79},
+ {pos:[6.36,1.44,7.25],view:[4.37,9.02],yaw:.8},
+ {pos:[0,1.17,-4.94],view:[0,-.94],yaw:0},
  {pos:[4.72,1.94,1.45],view:[3.15,4.1],yaw:.42}
 ]
-export function buildWorld(scene,renderer) {
+export function buildWorld(scene,renderer,images) {
  let seed=74325
  const r=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
  const PI=Math.PI, tau=PI*2
@@ -26,11 +27,11 @@ export function buildWorld(scene,renderer) {
  }
  function masonry(type){
   return tex(768,768,(g,w,h)=>{
-   const stone=type=='stone', roof=type=='roof', a=stone?192:roof?42:128,b=stone?128:roof?96:32
-   g.fillStyle=stone?'#7e6b55':'#542a1a';g.fillRect(0,0,w,h)
+   const stone=type=='stone', roof=type=='roof', a=stone?115:roof?42:128,b=stone?53:roof?96:32
+   g.fillStyle=stone?'#7c4633':'#482f24';g.fillRect(0,0,w,h)
    for(let y=0;y<h;y+=b)for(let x=(!roof&&y/b%2?-a/2:0);x<w;x+=a){
-    let l=r()*12+(stone?57:roof?27:42)
-    g.fillStyle='hsl('+(stone?31+r()*5:10+r()*9)+','+(stone?25:roof?55:58)+'%,'+l+'%)'
+    let l=r()*12+(stone?40:roof?27:34)
+    g.fillStyle='hsl('+(stone?15+r()*6:10+r()*9)+','+(stone?42:roof?47:54)+'%,'+l+'%)'
     g.fillRect(x+1,y+1,a-2,b-2)
     let gr=g.createLinearGradient(x,y,roof?x+a:x,roof?y:y+b)
     gr.addColorStop(0,roof?'#19080099':'#ffdfba5c');gr.addColorStop(roof?.47:.08,roof?'#ffd48555':'#ffffff00')
@@ -73,10 +74,10 @@ export function buildWorld(scene,renderer) {
   },23)
  }
  const flat=(color,opts={})=>new T.MeshLambertMaterial({color,...opts})
- const brick=flat(0xffffff,{map:masonry('brick')}), paving=flat(0xf4dfcc,{map:masonry('stone')}), roof=flat(0xecb68b,{map:masonry('roof')})
- const woods=[flat(0xc98256,{map:grain}),flat(0x824b35,{map:grain}),flat(0xffca8e,{map:grain})]
- const [wood,dark,honey]=woods, sandstone=flat(0xd89963), light=flat(0xe8b377),cream=flat(0xe1c099), rust=flat(0x9b4624), trim=flat(0x65271a),deep=flat(0x30160f), teal=flat(0x174445), moss=flat(0x6c772f)
- const gold=new T.MeshStandardMaterial({color:0xe6a43d,metalness:.27,roughness:.42,emissive:0x2f1705})
+ const brick=flat(0xeedbc7,{map:masonry('brick')}), paving=flat(0xe9dbcc,{map:masonry('stone')}), roof=flat(0xecb68b,{map:masonry('roof')})
+ const woods=[flat(0xc98256,{map:grain}),flat(0x753b24,{map:grain}),flat(0xffca8e,{map:grain})]
+ const [wood,dark,honey]=woods, sandstone=flat(0xc18760), light=flat(0xcb995d),cream=flat(0xe1c099), rust=flat(0x8d432d), trim=flat(0x65271a),deep=flat(0x30160f), teal=flat(0x2c4641), moss=flat(0x6c772f)
+ const gold=new T.MeshStandardMaterial({color:0xb5884d,metalness:.4,roughness:.66,emissive:0x130800})
  const patina=flat(0x85602e), ochre=flat(0xcb791c),red=flat(0x9e2019)
  const rugs=[flat(0xffffff,{map:cloth('#a12419'),side:T.DoubleSide}),flat(0xffebb7,{map:cloth('#c7750c'),side:T.DoubleSide}),flat(0xffffff,{map:cloth('#1a5150'),side:T.DoubleSide})]
  const bricks=new T.Group(),unit=new T.BoxGeometry(), cache={}, obstacles=[]
@@ -109,7 +110,7 @@ export function buildWorld(scene,renderer) {
   o.rotation.x=-PI/2;o.position.set(x,y,z);scene.add(o)
  }
  const blurMap=tex(128,128,(g,w,h)=>{let f=g.createRadialGradient(64,64,0,64,64,64);f.addColorStop(0,'#fff');f.addColorStop(.55,'#ffffff91');f.addColorStop(1,'#ffffff00');g.fillStyle=f;g.fillRect(0,0,w,h)})
- const fire=new T.MeshBasicMaterial({color:0xfff5bf}),amber=new T.MeshBasicMaterial({color:0xffb12d})
+ const fire=new T.MeshBasicMaterial({color:0xffecb1}),amber=new T.MeshBasicMaterial({color:0xffb12d})
  const flames=[],glowTex=tex(128,128,g=>{let a=g.createRadialGradient(64,64,0,64,64,64);a.addColorStop(0,'#fffceb');a.addColorStop(.13,'#ffc656ae');a.addColorStop(.43,'#ff770537');a.addColorStop(1,'#ff560000');g.fillStyle=a;g.fillRect(0,0,128,128)})
  function lamp(x,y,z,s=1,hang=0){
   if(hang>0){
@@ -127,7 +128,7 @@ export function buildWorld(scene,renderer) {
   box(x,.24,z,.92*s,.48,.92*s,brick,2.1)
   for(let [y,w,t,m] of [[.09,1.04,.18,trim],[.5,1,.1,sandstone],[.595,.88,.11,wood],[.67,.8,.055,gold],[.77,.75,.15,honey],[h-.6,.69,.14,wood],[h-.48,.82,.08,gold],[h-.32,1,.23,wood],[h-.17,1.18,.11,sandstone],[h-.07,1.31,.12,dark]])box(x,y,z,w*s,t,w*s,m)
   cyl(x,h/2+.08,z,.29*s,.35*s,h-1.36,wood,8)
-  for(let y of [.91,1.04,1.11,h-1,h-.91,h-.74])cyl(x,y,z,.366*s,.366*s,.041,gold,8)
+  for(let y of [.96,h-.91])cyl(x,y,z,.366*s,.366*s,.041,gold,8)
   for(let sign of [-1,1])plank(V(x+sign*.2*s,h-1.07,z),V(x+sign*1.23*s,h-.06,z),.173*s,wood,.29*s)
  }
  function banner(x,z,top,h,w,style){
@@ -163,11 +164,10 @@ export function buildWorld(scene,renderer) {
   }
   box(x,3.17,z,w+.12,.15,.7,dark);box(x,3.27,z,w+.21,.057,.75,gold)
  }
- // Stone paving, central carpet and inlaid border
- box(0,-.127,0,25,.25,30,paving,3.65)
- for(let i of [-1,1])for(let d of [1.69,1.88,6.45,6.57]) box(i*d,.006,0,.052,.014,28,trim)
- const carpet=new T.PlaneGeometry(2.85,18);carpet.attributes.uv.array.forEach((v,i,a)=>{if(i%2)a[i]*=3.55})
- put(carpet,rugs[0],0,.016,5.3).rotation.x=-PI/2
+ // Exposed brick and traces of plaster. The play space compresses the excavated plan.
+ box(0,-.127,0,25,.25,30,paving,3.09)
+ addSite({T,box,at,cyl,orb,plank,V,wall,flat,brick,paving,trim,patina,wood,dark,honey,sandstone,cream,rust,deep,darken,PI,tau})
+ const lime=flat(0xe8d3b0),clay=flat(0x814435)
  // galleries on all four sides
  function gallery(width,bays,depth,front){
   let spacing=width/bays
@@ -185,18 +185,28 @@ export function buildWorld(scene,renderer) {
    for(let n=0;n<11;n++)box(x+(n+.5)*spacing/11,4.99,0,.065,.53,.065,wood)
    box(a,5.78,-depth+.3,spacing*.68,1.99,.12,deep)
    for(let n=0;n<6;n++)box(a+spacing*(n-2.5)*.113,5.76,-depth+.39,.055,2,.1,honey)
-   if(i%2===0)banner(a,.31,6.91,2.35,.97,front?0:(i%4?1:0))
+   // Continuous masonry parapet with iron-red string course.
+   box(a,4.79,.018,spacing-.23,.84,.31,brick,2.24)
+   box(a,5.2,.018,spacing,.085,.39,sandstone)
+   box(a,6.75,.046,spacing,.31,.31,brick,2.5)
+   for(let c=0;c<9;c++)box(x+(c+.5)*spacing/9,6.45,.08,.114,.29,.28,wood)
+   if(i%3===0)banner(a+spacing*.33,.31,6.66,1.38,.48,0)
    if(i%2===1)lamp(a,3.13,.33,.88,.96)
-   if((i+1)%3===0||front) bookcase(a,-depth+.63,Math.min(spacing-.3,3.62))
+   if((i+1)%3===0) bookcase(a,-depth+.63,Math.min(spacing-.3,3.62))
    else{
     box(a,1.89,-depth+.33,spacing*.54,3.1,.14,wood)
     box(a,1.86,-depth+.43,spacing*.45,2.87,.1,dark)
     for(let n of [-1,1])box(a+n*spacing*.226,1.94,-depth+.52,.09,3.08,.11,gold)
-    banner(a,-depth+.62,3.43,2.38,1.06,i%2?2:1)
+    box(a,1.8,-depth+.51,spacing*.36,2.8,.08,deep)
+    for(let side of [-1,1])box(a+side*spacing*.31,1.66,-depth+.361,.42,.66,.17,trim)
+    box(a,.13,-depth+.81,spacing*.53,.25,1,brick,2.31)
    }
   }
-  box(0,7.59,-depth*.5,width+.68,.22,depth+1.92,roof,2.15).rotation.x=.205
-  box(0,7.09,1,width+.75,.22,.21,trim)
+  box(0,7.32,-depth*.5,width+.68,.28,depth+1.65,brick,2.45)
+  box(0,7.57,-depth*.5,width+.68,.24,depth+1.65,lime)
+  box(0,7.72,0,width+.6,.43,.44,brick,2.31)
+  box(0,7.99,0,width+.63,.13,.54,clay)
+  box(0,7.09,.84,width+.75,.22,.21,trim)
   for(let x=-width/2;x<=width/2;x+=.45)box(x,6.88,.42,.11,.15,1.31,honey)
  }
  for(let sign of [-1,1]){
@@ -217,17 +227,19 @@ export function buildWorld(scene,renderer) {
  for(let sign of [-1,1]){
   let x=sign*3.92,z=6.76
   pillar(x,z,4.75,1.18);wall(x,z,1.11,1.11);darken(x,z,3,3)
-  banner(sign*3.15,z+.11,4.6,2.32,.81,1)
-  lamp(sign*2.53,2.74,z+.05,1.1,1.86)
+
+  lamp(sign*3.17,2.96,z+.05,.92,1.69)
  }
  box(0,4.85,8.86,9.45,.22,4.92,dark)
  box(0,4.59,6.72,9.32,.33,.49,honey)
  box(0,5.16,8.85,9.91,.28,5.32,roof,2).rotation.x=-.03
- // stacks at entrance
+ // Thick gateway jambs and a ceiling of close beams.
  for(let sign of [-1,1]){
-  at(sign*4.78,0,7.83,sign*-.34,()=>bookcase(0,0,2.87))
-  wall(sign*4.78,7.83,3,.81)
+  box(sign*4.48,2.28,9.5,1.21,4.55,3.85,brick,2.12)
+  box(sign*4.48,.4,9.47,1.44,.76,3.99,brick,2.12)
+  wall(sign*4.48,9.5,1.21,3.86)
  }
+ for(let j=0;j<8;j++)box(0,4.54,6.85+j*.57,8.8,.27,.24,dark)
  // raised octagonal plinth and shrine
  const shrine=makeStupa(T);shrine.position.set(0,.37,-7.28);bricks.add(shrine)
  for(let i=0;i<3;i++)box(0,.064+.121*i,-7.28,5.61-.38*i,.126,5.61-.38*i,i==1?rust:sandstone)
@@ -236,12 +248,11 @@ export function buildWorld(scene,renderer) {
   let x=sign*2.43
   cyl(x,.31,-4.9,.32,.41,.57,brick,8);cyl(x,.68,-4.9,.24,.33,.19,gold,8);lamp(x,.89,-4.9,1.36)
  }
- // upper gatehouse
- for(let i=0;i<4;i++)box(0,7.77+.54*i,-11.79,6.05-.66*i,.7,4.31-.41*i,brick,2.5)
- for(let i=0;i<4;i++)box(0,8.11+.54*i,-11.79,6.37-.66*i,.12,4.5-.41*i,sandstone)
- for(let x of [-1.29,0,1.29]){
-  let s=x===0?1:.67
-  orb(x,9.91,-11.81,.43*s,.59*s,.43*s,gold);cyl(x,10.15+.51*s,-11.81,.015,.2*s,1.32*s,gold,14)
+ // A modeled brick shrine crown, deliberately left below a conjectural tower height.
+ for(let i=0;i<5;i++){
+  box(0,7.87+.395*i,-11.79,6.04-.48*i,.52,4.32-.41*i,brick,2.1)
+  box(0,8.13+.395*i,-11.79,6.26-.48*i,.08,4.5-.41*i,rust)
+  for(let k=-2;k<=2;k++)box(k*(1.07-i*.083),7.96+.395*i,-9.61-i*.205,.29,.38,.29,clay)
  }
  // reading tables and side archives
  function desk(x,z,angle,style,back=true){
@@ -259,16 +270,36 @@ export function buildWorld(scene,renderer) {
    if(back)banner(0,-.93,4.32,1,.75,style)
   });wall(x,z,2.74,back?2.66:1.52);darken(x,z,4.5,3.66)
  }
- for(let s of [-1,1])desk(s*4.72,1.45,-s*.55,s<0?0:2)
- desk(-7.48,10.1,1.22,1,false)
- at(7.48,0,10.1,-1.34,()=>{
-  for(let i=0;i<4;i++)box(0,.14+i*.25,0,1.6-i*.14,.25,1.2-i*.14,brick,2.2)
-  cyl(0,1.11,0,.55,.65,.23,gold,16)
-  cyl(0,1.72,0,.68,.68,.17,patina,36).rotation.x=PI*.5
-  for(let i=0;i<18;i++){let a=tau*i/18;orb(Math.sin(a)*.42,1.72+Math.cos(a)*.42,.12,.051,.17,.064,gold).rotation.z=-a}
-  orb(0,1.72,.13,.24,.24,.088,gold)
+ desk(4.72,1.45,-.55,0)
+ at(-4.87,0,1.5,.5,()=>bookcase(0,0,3.5));wall(-4.87,1.5,3.12,1.72)
+ // The object on the west desk is a scale-adjusted model. The cover is from the same digitization as the hand-held view.
+ function photo(path,alpha=false){
+   const texture=new T.TextureLoader().load(images['assets/'+path])
+   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8
+   return flat(0xffffff,{map:texture,alphaTest:alpha?.4:0,side:T.DoubleSide})
+ }
+ const frontCover=photo('leaf-1464-1.webp'),goldTie=photo('tie1.webp',true)
+ function face(x,y,z,w,h,m){put(new T.PlaneGeometry(w,h),m,x,y,z).rotation.x=-PI/2}
+ at(0,0,9.84,0,()=>{
+  box(0,.882,0,3.35,.13,1.10,wood)
+  for(const j of [-1,1])for(const k of [-1,1])box(j*1.47,.44,k*.39,.13,.87,.14,dark)
+  box(0,.952,0,2.01,.013,1.08,rugs[0])
+  face(0,.966,0,2.01,1.12,rugs[0])
+  for(let k=0;k<17;k++)box(.004*Math.sin(k),.986+k*.011,0,1.74,.009,.264,k%3?cream:sandstone)
+  for(let y of [.974,1.18])box(0,y,0,1.82,.041,.29,dark)
+  face(0,1.202,0,1.818,.289,frontCover)
+  for(const sign of [-1,1]){
+   face(.326*sign,1.208,.02,.19,.388,goldTie)
+   for(let d of [-1,1])box(.326*sign,1.096,.146*d,.026,.221,.009,ochre)
+  }
+  stack(-1.33,.95,-.04,.84,3)
+  for(let k=0;k<3;k++)plank(V(-1.41+k*.03,.96,.28),V(-.83+.13*k,.96,.4),.014,patina)
+  cyl(1.312,.974,-.23,.16,.21,.092,patina,26);cyl(1.312,1.14,-.23,.073,.119,.28,gold,20)
+  lamp(1.312,1.31,-.23,1.05)
+  cyl(1.116,1.036,.24,.111,.084,.183,patina,18)
+  for(let k=0;k<4;k++)plank(V(1.116,1.065,.24),V(1.05+k*.079,1.38+r()*.23,.213),.015,honey)
  })
- wall(7.48,10.1,1.85,1.48)
+ wall(0,9.84,3.35,1.12);darken(0,9.84,5.2,2.52)
  // sacred fig, planters and leaf clusters
  let tree=makeTree(T,77);tree.position.set(4.94,.36,-3.81);scene.add(tree)
  for(let i=0;i<3;i++)cyl(4.94,.08+.143*i,-3.81,2.09-i*.104,2.09-i*.104,.15,i===1?brick:sandstone,12)
@@ -286,13 +317,14 @@ export function buildWorld(scene,renderer) {
  }
  for(let s of [-1,1]){
   for(let k=0;k<5;k++){
+   if(k===1||k===4||s<0&&k===2)continue
    let x=s*(k%2?6.91:3.76),z=[-8,-5.9,-2.4,3.18,5.43][k]
    cyl(x,.32,z,.4,.27,.61,rust,10);cyl(x,.58,z,.46,.45,.12,sandstone,10)
    fern(x,.6,z,1.24);wall(x,z,.64,.64);darken(x,z,1.92,1.5)
   }
-  for(let k=0;k<8;k++)fern(s*(6.8+r()*.48),.01,-9+r()*16,.92)
-  for(let k=0;k<4;k++){
-   let x=2.25*s,z=5.8-3.1*k
+  for(let k=0;k<5;k++)fern(s*(7.9+r()*.12),.01,-8+r()*12,.68)
+  for(let k=0;k<1;k++){
+   let x=2.25*s,z=3.08
    cyl(x,.046,z,.32,.35,.09,trim,8);cyl(x,.18,z,.139,.249,.21,patina,12)
    cyl(x,.38,z,.076,.103,.27,gold,10)
    lamp(x,.62,z,1.04);darken(x,z,1.03,1.03)
@@ -323,22 +355,22 @@ export function buildWorld(scene,renderer) {
   vertexShader:'varying vec3 v; void main(){ v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader:`varying vec3 v;uniform float dusk;
   void main(){vec3 d=normalize(v);float h=pow(max(d.y,0.),.62);
-  vec3 c=mix(vec3(1.65,1.21,.67),vec3(.14,.53,.83),smoothstep(.08,.94,h));
+  vec3 c=mix(vec3(1.27,1.16,.96),vec3(.14,.53,.83),smoothstep(.08,.94,h));
   c=mix(c,mix(vec3(.68,.18,.082),vec3(.017,.033,.125),smoothstep(.06,.83,h)),dusk);
   float a=max(0.,dot(d,normalize(vec3(-.51,.74,-.84))));c+=vec3(1.,.75,.4)*(pow(a,14.)*.92+pow(a,500.)*4.)*(1.-dusk*.84);
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
   }`
  }));scene.add(sky)
- const sun=new T.DirectionalLight(0xffdeb0,2.32);sun.position.set(-9,15,-8);sun.castShadow=true
+ const sun=new T.DirectionalLight(0xffedc9,2.06);sun.position.set(-9,17,-9);sun.castShadow=true
  sun.shadow.camera.left=sun.shadow.camera.bottom=-18;sun.shadow.camera.right=sun.shadow.camera.top=18
  sun.shadow.camera.near=.25;sun.shadow.camera.far=56;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00024;sun.shadow.normalBias=.022
  scene.add(sun)
- const hemi=new T.HemisphereLight(0xfff4db,0xe8a57d,1.48);scene.add(hemi)
- const fill=new T.DirectionalLight(0xffe6cb,.47);fill.position.set(3.4,7.4,9);scene.add(fill)
- scene.fog=new T.FogExp2(0xffdbac,.021)
+ const hemi=new T.HemisphereLight(0xfff7f2,0xc6957d,1.06);scene.add(hemi)
+ const fill=new T.DirectionalLight(0xffecdb,.34);fill.position.set(3.4,7.4,9);scene.add(fill)
+ scene.fog=new T.FogExp2(0xe9d6b4,.021)
  const lamps=[]
- for(let [x,z] of [[-3.7,2.3],[3.7,2.3],[0,-4.44],[0,7.2]]){
+ for(let [x,z] of [[-3.7,2.3],[3.7,2.3],[0,-4.44],[1.18,9.55]]){
   let l=new T.PointLight(0xff962b,4.2,8,1.58);l.position.set(x,1.9,z);scene.add(l);lamps.push(l)
  }
  const dustPos=[]
@@ -349,15 +381,14 @@ export function buildWorld(scene,renderer) {
  let evening=false
  const lights=scene.children.filter(x=>x.isSprite)
  function setTime(n){
-  evening=n;sky.material.uniforms.dusk.value=n?1:0;sun.intensity=n?.39:2.32;sun.color.set(n?0xffb180:0xffdeb0)
-  hemi.intensity=n?.61:1.48;hemi.color.set(n?0x8398e4:0xfff4db);hemi.groundColor.set(n?0x814244:0xe8a57d)
-  fill.intensity=n?.18:.47;scene.fog.color.set(n?0x49334c:0xffdbac);dust.material.size=n?.117:.056
+  evening=n;sky.material.uniforms.dusk.value=n?1:0;sun.intensity=n?.39:2.06;sun.color.set(n?0xffb180:0xffedc9)
+  hemi.intensity=n?.61:1.06;hemi.color.set(n?0x8398e4:0xfff7f2);hemi.groundColor.set(n?0x814244:0xc6957d)
+  fill.intensity=n?.18:.34;scene.fog.color.set(n?0x49334c:0xe9d6b4);dust.material.size=n?.117:.056
  }
  function tick(t){
   dust.position.y=.46*Math.sin(.24*t);dust.position.x=Math.cos(t*.19)*.48;dust.rotation.y=.038*Math.sin(.21*t)
-  lights.forEach((sp,i)=>{sp.material.opacity=(.91+.08*Math.sin(i+12*t))*(evening?1:.76)})
-  lamps.forEach((l,i)=>{l.intensity=(evening?17:4.2)*(1+.047*Math.sin(17*t+i))})
+  lights.forEach((sp,i)=>{sp.material.opacity=(.91+.08*Math.sin(i+12*t))*(evening?1:.41)})
+  lamps.forEach((l,i)=>{l.intensity=(evening?13:2.6)*(1+.047*Math.sin(17*t+i))})
  }
  return {obstacles,tick,setTime}
 }
-

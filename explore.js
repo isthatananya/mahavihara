@@ -1,13 +1,13 @@
 import * as T from 'three'
 import {buildWorld,stops} from './world.js'
 import {playCue} from './sound.js'
-export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
+export function startWalk({visible,visit,info,mapUpdate,lowMotion,images}){
  const canvas=document.querySelector('#world'),pins=[...document.querySelectorAll('.beacon')]
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.065,102)
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
- const env=buildWorld(scene,renderer)
+ const env=buildWorld(scene,renderer,images)
  const keys=new Set(),ndc=new T.Vector3(),ray=new T.Raycaster(),floor=new T.Plane(new T.Vector3(0,1,0),0)
- const origin=[0,11.45,0,.045], pos={x:0,z:11.45,angle:0,pitch:.045}
+ const origin=[0,11.45,0,-.096], pos={x:0,z:11.45,angle:0,pitch:-.096}
  const {obstacles}=env
  let touch=null,goal=null,travel=null,last=0,lastDraw=0,lastStep=0,bob=0,idleSince=0,near=-1,time=0
  const mobile=()=>innerWidth<700
@@ -32,25 +32,26 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
   }).sort((a,b)=>a.d-b.d)
   for(let {i,d,left,top,depth} of list){
    const btn=pins[i],canSee=depth<1&&depth>0&&left>29&&left<innerWidth-29&&top>104&&top<innerHeight-67&&d<23
-   if(!canSee || occupied.some(a=>Math.abs(a[0]-left)<(mobile()?93:126)&&Math.abs(a[1]-top)<85)){btn.hidden=true;continue}
+   if(!canSee || (d>7.8 && Math.abs(pos.x)<1.8 && pos.z>10.5) || occupied.some(a=>Math.abs(a[0]-left)<(mobile()?93:126)&&Math.abs(a[1]-top)<85)){btn.hidden=true;continue}
    occupied.push([left,top])
    btn.hidden=false;btn.style.left=left+'px';btn.style.top=top+'px'
-   btn.classList.toggle('close',d<4.5);btn.classList.toggle('edge',left<80||left>innerWidth-80)
+   btn.classList.toggle('close',d<3.4);btn.classList.toggle('edge',left<80||left>innerWidth-80)
    const rank=d+Math.abs(left/innerWidth-.5)*13
    if(rank<best){best=rank;near=i}
   }
+  for (let i=0;i<pins.length;i++)pins[i].classList.toggle("aim",i===near)
   mapUpdate(pos)
  }
  function go(id,autoOpen=true){
   let to=origin
-  if(id>=0){let s=stops[id];to=[...s.view,s.yaw,id===3?.14:-.026]}
+  if(id>=0){let s=stops[id];to=[...s.view,s.yaw,id===0?-.096:id===3?.14:-.07]}
   const diff=to[2]-pos.angle;let turn=Math.atan2(Math.sin(diff),Math.cos(diff))
   const dist=Math.hypot(pos.x-to[0],pos.z-to[1])
   cancelMotion()
   travel={id,autoOpen,to,from:{...pos},turn,t:performance.now(),ms:lowMotion()?1:Math.min(1280,460+dist*51),jump:dist>5.7}
   if(travel.jump&&!lowMotion())document.body.classList.add('crossing')
  }
- function cancelMotion(){keys.clear();travel=null;goal=null;document.body.classList.remove('crossing')}
+ function cancelMotion(){keys.clear();touch=null;travel=null;goal=null;document.body.classList.remove('crossing')}
  function update(dt,now){
   if(travel){
    const v=travel,p=Math.min(1,(now-v.t)/v.ms),q=p*p*(3-2*p)
@@ -71,6 +72,13 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
    let d=Math.hypot(goal.x-pos.x,goal.z-pos.z)
    if(d<.12)goal=null
    else{dx=(goal.x-pos.x)*Math.min(spd/d,1);dz=(goal.z-pos.z)*Math.min(spd/d,1)}
+  }
+  // The first desk is directly ahead. Walk around its nearest corner when advancing.
+  if(pos.z>=10.6&&pos.z<11.6&&Math.abs(pos.x)<1.92&&dz<0&&Math.abs(dx)<-dz*1.4){
+    let side=goal?Math.sign(goal.x):0
+    if(!side||Math.abs(pos.x)>.35)side=pos.x<0?-1:1
+    dx=side*spd*.93
+    dz=Math.max(-spd*.36,Math.min(0,10.65-pos.z))
   }
   const walked=move(dx,dz)
   if(!walked&&goal)goal=null
@@ -94,7 +102,7 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
  window.addEventListener('keydown',e=>{
   if(!visible()||e.ctrlKey||e.metaKey||e.altKey)return
   if(motion.includes(e.code)){e.preventDefault();if(travel)cancelMotion();keys.add(e.code)}
-  if(e.code==='KeyE'&&!e.repeat){if(near>=0)go(near);else info('Turn toward a gold marker or open the map.')}
+  if(e.code==='KeyE'&&!e.repeat){if(near>=0)visit(near);else info('Turn toward a gold marker or open the map.')}
   if(e.code==='Home')go(-1,false)
  })
  window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();touch=null})
@@ -114,6 +122,16 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
   if(touch.drag<6&&visible()){
    const x=e.clientX*2/innerWidth-1,y=1-e.clientY*2/innerHeight
    ray.setFromCamera({x,y},camera)
+   for(const [id,s] of stops.entries()){
+    const v=new T.Vector3(...s.pos),d=camera.position.distanceTo(v)
+    const leafHit=id===0&&d<4.7&&ray.ray.intersectBox(
+      new T.Box3(new T.Vector3(-.94,.96,9.65),new T.Vector3(.94,1.24,10.03)),new T.Vector3())
+    if(leafHit||(id!==0&&d<4.7&&ray.ray.distanceToPoint(v)<.98)){
+     touch=null
+     visit(id)
+     return
+    }
+   }
    const where=ray.ray.intersectPlane(floor,new T.Vector3())
    if(where&&where.distanceTo(camera.position)<22)goal=where
    else info('Tap paving to walk. Drag to look around.')
@@ -128,4 +146,3 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion}){
  window.addEventListener('resize',resize);resize();project();renderer.render(scene,camera);requestAnimationFrame(frame)
  return {go,cancelMotion,setTime(n){env.setTime(n);lastDraw=-100000},pos}
 }
-
