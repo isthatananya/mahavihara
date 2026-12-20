@@ -5,7 +5,9 @@
 <p align="center"><strong>Enter Nālandā. Untie a manuscript. Read by lamplight.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/Nalanda-3D.html"><strong>Download the game</strong></a>
+  <a href="https://mahavihara.thinblock64.chatgpt.site"><strong>Play privately</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/Nalanda-3D.html">Download the game</a>
   &nbsp; · &nbsp;
   <a href="#the-five-seals">The five seals</a>
   &nbsp; · &nbsp;
@@ -14,11 +16,23 @@
   <a href="#build-and-test">Build and test</a>
 </p>
 
-**Start at the left shelf.** Click a red-bound bundle to pull it free, then undo both knots. Lift the wooden cover. Turn the first leaf over. On the next one, three tiny paintings break the lines of writing. Where did the cords pass through?
+**Start at the left shelf.** Look for *Pañcarakṣā* on the second tier from the bottom. Pull the bundle free, untie both knots and raise the cover. The first photograph shows three painted figures. Turn the leaf and see which colours carry through.
 
-![A red-bound manuscript comes off the left shelf. Its cords slip away, the cover lifts, and the player inspects folio 2r before returning the bundle.](docs/From-the-shelf.gif)
+![Opening the Five Protections on the left shelf, turning to 2r, and inspecting the source record](docs/From-the-shelf.gif)
 
-*Cambridge University Library, [MS Add.1464, folio 2r](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/5). The leaf turns in the 3D courtyard. Drag the scenery behind it and you can still look around.*
+*Cambridge University Library, [MS Add.1688](https://cudl.lib.cam.ac.uk/iiif/MS-ADD-01688). Bengal, eleventh century.*
+
+## A different work at every position
+
+**102 works** occupy the desks and bookcases. Press **C** or choose **Shelves** to search by title, shelfmark, place or translator. Choose **Provenance** while holding a bundle to check its connection to Nālandā. The [source guide](docs/Source-guide.md) lists every selection and its evidence.
+
+| Collection | What you can open |
+| --- | --- |
+| 11 works in 12 Cambridge manuscripts | 170 photographed sides. Compare two copies of the *Perfection of Wisdom* at the gate desk. |
+| 79 texts in Chinese | Excerpts attributed to Xuanzang or Yijing, with Taishō line references. The heading of T 1680 explicitly places the translation at Nālandā. |
+| 12 Pāli discourses | Early accounts set around the town and its roads. Switch between Pāli and Bhikkhu Sujato’s English translation. |
+
+The digital editions use modern typesetting. The setting, the author’s biography, the translator’s studies, and the origin of a physical manuscript are separate kinds of evidence.
 
 ## Play offline
 
@@ -53,13 +67,13 @@ Two manuscripts, a sinking bowl, a plan in pieces, and a line on fired clay. Col
 
 ## How to read a leaf
 
-Take an ochre bundle from the right shelf, choose **157r**, then flip it. The front (*recto*, **r**) becomes the reverse (*verso*, **v**). Look for the seated figure under a red arch. The small link **157v** below the book leads to the exact photographed side.
+Pick up the book on the entrance desk. Choose **Nepal copy**, undo the cords, select **157r**, then flip it. The front (*recto*, **r**) becomes the reverse (*verso*, **v**). Look for the seated figure under a red arch. The small link **157v** below the book leads to the exact photographed side.
 
 ![The two paintings on 157v above 164r, from Cambridge University Library MS Add.1643](docs/Nepal-157v.jpg)
 
 **Why is 164r underneath 157v?** The game includes selected leaves. Here it skips six. The label **Selected leaves** flags that gap, and the [photograph index](leaf-index.json) records the original catalogue positions, links, and crops.
 
-The shelves repeat **two manuscript selections** from Cambridge University Library. Their 50 photographs show both sides of 21 palm leaves and four boards. The Bengal and Nepal manuscripts are comparative evidence. Their presence in this game does not establish that either volume belonged to a historical Nālandā library.
+Both copies at the gate desk contain the same work. Their 50 photographs show both sides of 21 palm leaves and four boards. The Nepal manuscript depicts a Nālandā image. The Bengal manuscript offers a comparison. The evidence does not establish that either volume belonged to Nālandā’s library.
 
 ## From the image to the text
 
@@ -95,10 +109,12 @@ Use Node.js 24 and npm from the repository root.
 npm ci
 npm run build
 npm run test:3d
+npm run test:catalogue
 npm test
+python verify-sources.py --online
 ```
 
-Open the generated `Nalanda-3D.html`. No server is required. The offline Playwright checks default to Microsoft Edge on Windows. Set `EDGE_PATH` to the browser executable when needed.
+Open the generated `Nalanda-3D.html`. For static hosting, run `node build.cjs --site dist` to write an index and separate image assets. The deployed site is owner-only. The online source audit uses Python 3.10 or later and contacts the collection providers. No server is required. The offline Playwright checks default to Microsoft Edge on Windows. Set `EDGE_PATH` to the browser executable when needed.
 
 - **WebGL** checks both bookcases, cord gestures, forward and reverse turns, magnification, catalogue links and gaps, saved positions, seal collection, and touch controls at a phone-sized viewport.
 - **Fallback** checks all five tasks, quizzes, journal, saved passages, dictionary, and 45 highlighted excerpts with WebGL disabled.
@@ -110,6 +126,7 @@ Open the generated `Nalanda-3D.html`. No server is required. The offline Playwri
 | --- | --- |
 | Shelf positions, picking, and the empty space left behind | [shelf.js](shelf.js) · [explore.js](explore.js) |
 | Binding geometry, two-sided leaves, gestures, and controls | [holding-model.js](holding-model.js) · [hand.js](hand.js) · [hand.css](hand.css) |
+| Digital editions and the searchable register | [editions.js](editions.js) · [catalogue.js](catalogue.js) · [collection.json](collection.json) |
 | Reading table and three other stations | [pothi.js](pothi.js) · [clock.js](clock.js) · [survey.js](survey.js) · [brick.js](brick.js) |
 | Buildings, courtyard, trees, and shrine | [site.js](site.js) · [world.js](world.js) · [tree.js](tree.js) · [stupa.js](stupa.js) |
 | Navigation, progress, sound, and interface | [main.js](main.js) · [sound.js](sound.js) · [icons.js](icons.js) · [template.html](template.html) · [game.css](game.css) |
