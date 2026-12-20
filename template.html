@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#112b28"><title>Nālandā · The Last Copy</title><style>/*STYLES*/</style></head>
+<body>
+<div id="scene"><canvas id="world" aria-label="Walkable interpretive courtyard. Use W A S D to move, arrow keys to turn, E to visit."></canvas><div class="shade"></div></div>
+<div id="hud">
+<header>
+ <button class="brand" data-do="home" title="Return to the entrance" aria-label="Return to the entrance"><span id="logo"></span><span>Nālandā<small>The Last Copy</small></span></button>
+ <nav aria-label="Library navigation">
+  <button data-do="explore" class="current"><i data-i="compass"></i>Explore</button>
+  <button data-do="study"><i data-i="book"></i>Scriptures</button>
+  <button data-do="library"><i data-i="catalog"></i>Library</button>
+  <button data-do="journal"><i data-i="journal"></i>Journal</button>
+ </nav>
+ <div id="tools"><button data-do="time" class="tool" aria-label="Switch to dusk" title="Switch to dusk"></button><button data-do="sound" class="tool" title="Turn on sound" aria-label="Turn on sound"></button><button data-do="help" class="tool" title="Guide & settings" aria-label="Guide and settings"><i data-i="help"></i></button></div>
+</header>
+<div id="markers"></div>
+<button data-do="journal" id="quest"></button>
+<button data-do="map" id="minimap" aria-label="Open courtyard map" title="Map · M"></button>
+<div class="tips"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><span><i data-i="mouse"></i> Drag to look</span><span><kbd>E</kbd> Interact</span><span><kbd>M</kbd> Map</span></div>
+<div id="pad"><button data-move="KeyW" aria-label="Forward">↑</button><button data-move="KeyA" aria-label="Left">←</button><button data-move="KeyS" aria-label="Backwards">↓</button><button data-move="KeyD" aria-label="Right">→</button></div>
+<div id="touch-tip">Drag to look · Tap a marker to explore</div>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><section class="shell"><div class="bar"><button data-do="back" id="back" aria-label="Back"></button><h1 id="modal-title"></h1><button id="x" data-do="close" aria-label="Close and return to courtyard"></button></div><div id="inside"></div></section></dialog>
+<div id="toast" role="status"></div>
+<section id="load"><div id="loadlogo"></div><h1>Nālandā</h1><p>Opening the manuscript library</p><div class="track"><b></b></div></section>
+<noscript>Enable JavaScript to walk through the library.</noscript>
+<script type="application/json" id="data">__DATA__</script>
+<script>/*APP*/</script>
+</body></html>
