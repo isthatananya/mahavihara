@@ -1,0 +1,49 @@
+/* The book and its painted faces are WebGL geometry. Only controls are in this layer. */
+#inhand{position:fixed;inset:0;pointer-events:none;user-select:none;color:#ffedcb;z-index:3;text-shadow:0 2px 6px #180903}
+.holding #hud{opacity:0;visibility:hidden}
+.holding .shade{background:linear-gradient(180deg,#100904f0,#22100750 19%,transparent 32%,transparent 66%,#170b0699 77%,#0d0804fa 100%);transition:background .3s}
+#hud{transition:opacity .23s}
+#inhand.stowing{opacity:0;transition:opacity .32s}
+#inhand button,#inhand select,#inhand a{pointer-events:auto}
+.bind-top,.bind-bottom{position:absolute;width:100%;left:0;display:flex;align-items:center}
+.bind-top{top:0;justify-content:space-between;align-items:flex-start;padding:clamp(16px,3vw,42px) 4vw}
+.bind-id{display:flex;flex-flow:column;align-items:flex-start}
+#hand-place,#hand-status{font-size:10px;font-weight:800;letter-spacing:.21em;color:#edc37d;text-transform:uppercase}
+#hand-name{font:600 clamp(26px,3vw,39px)/1.16 var(--serif)}
+#inhand a{font:550 12px/1.6 var(--sans);letter-spacing:.03em;color:#f3dec0;text-decoration:none}
+#inhand a:hover{color:#fff3da;text-decoration:underline}
+#inhand button,#hand-page{border:1px solid #f4d29878;border-radius:3px;background:#241911cf;color:#ffefd1;font:650 13px/1.4 var(--sans);padding:11px 16px;min-height:43px;cursor:pointer}
+#hand-page{max-width:180px;color:#efd7ad}
+#hand-page option{background:#29190f}
+#inhand button:is(:hover,[aria-pressed=true]){background:#684026;color:#fff;border-color:#ffdb97}
+#inhand button[data-hand=next]:enabled,#inhand button[data-hand=untie]{color:#281a11;border-color:#e5bd78;background:#eacd95}
+#inhand button[data-hand=next]:enabled:hover,#inhand button[data-hand=untie]:hover{background:#ffdda7}
+#inhand button:disabled,#hand-page:disabled{opacity:.54;cursor:default}
+#inhand [data-hand=untie]:not([hidden])~[data-hand=next]{display:none}
+#inhand kbd{font:600 11px var(--sans);border:1px solid #e8cda26e;border-radius:2px;padding:2px 4px;margin-right:7px}
+.bind-bottom{bottom:0;flex-flow:column;gap:8px;text-align:center;padding:0 12px clamp(12px,3vh,36px)}
+#hand-clue{font:600 clamp(22px,2.4vw,34px)/1.16 var(--serif);text-wrap:balance;max-width:95%}
+.bind-row{display:flex;justify-content:center;gap:6px;align-items:center;margin:6px 0 2px}
+#hand-folio{font:550 12px/1.4 var(--sans);color:#eac994;min-height:18px}
+#hand-folio span{padding:0 8px}#hand-folio b{margin-left:14px;font-size:11px;font-weight:550}
+#slot-label{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);color:#ffdc9f;text-align:center;background:linear-gradient(90deg,#1c110000,#1c100af5 13%,#1c100af5 87%,#1c110000);padding:7px 40px;border-block:1px solid #ebcc835f;font:600 21px/1.4 var(--serif);white-space:nowrap}
+.at-shelf .beacon.aim{opacity:0;pointer-events:none!important}
+.holding #toast{top:12px;font-size:14px}
+@media(max-width:740px){
+ .bind-top{padding:20px 14px}
+ #inhand button,#hand-page{min-height:41px;font-size:12px;padding:9px}
+ #hand-page{max-width:126px}
+ #hand-clue{font-size:23px;max-width:345px}
+ .bind-bottom{gap:6px;padding:0 8px 17px}
+ .bind-row{gap:4px;flex-wrap:wrap;max-width:500px}
+ #inhand kbd{display:none}
+ #inhand a{font-size:11px}
+ #inhand #hand-status,#hand-place{font-size:9px}
+ #slot-label{bottom:140px;font-size:16px}
+ .holding #toast{top:103px}
+}
+@media(max-height:580px){
+ .bind-top{padding:9px 16px}#hand-name{font-size:23px}#inhand a,#hand-folio{font-size:10px}
+ .bind-bottom{padding-bottom:5px;gap:2px}#hand-status{display:none}#hand-clue{font-size:19px;max-width:96%}
+ #inhand button,#hand-page{min-height:32px;padding:5px 10px;font-size:11px}.bind-row{margin:2px 0}
+}

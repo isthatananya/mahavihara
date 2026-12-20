@@ -168,12 +168,28 @@ function restore(){
  host.innerHTML='<div class="pad challenge">'+tag('Śāntideva · Bodhicaryāvatāra 1.12')+'<h2>'+(done?'The verse is whole':'Restore the verse')+'</h2><p>Three words are hidden in a surviving Sanskrit edition. Use the Tibetan clues to place them.</p><div class="verse">'+verse+'</div>'+(done?'<div class="earnedbox">'+icon('lotus',38)+'<div><b>'+(complete()?'Keeper of the library':'Verse restored')+'</b><p>'+trial+' attempts · Three words restored</p></div></div><p>'+e(p.english_gloss)+'</p><div class="tib" lang="bo">'+e(p.tibetan.text)+'</div><div class="row">'+action('journal','See your quest')+action('context:3:1.12','Read in context','btn light')+'</div>':'<div class="clue">'+tag('Gap 0'+(fragment+1)+' / 03')+'<span class="tib" lang="bo">'+g.tib+'</span></div><p>'+g.clue+'</p><div class="row">'+g.opts.map((w,i)=>action('word:'+i,w,'btn light token '+(guess===w?(solved?'hit':'miss'):''))).join('')+'</div><div class="response" aria-live="polite">'+(solved?'<p>'+g.why+'</p>'+action('advance',fragment===2?'Reveal the verse':'Next word →'):guess?'<p>Try another word. Check how it fits the English clue.</p>':'')+'</div>')+'<div class="fine">Learning exercise · '+link(p.sanskrit.reader,'GRETIL, Vaidya edition, 1960')+' · '+link(p.sanskrit.rights_url,'CC BY-NC-SA 4.0')+'<br>Digital Sanskrit Buddhist Canon Input Project, SUB Göttingen. Three words masked for play. Tibetan by Esukhia and Barom Theksum Choling, D3871, fol. 2b, lines 2–3. The verse has a surviving reference. Its historic custody at Nālandā remains unproven.</div></div>'
 }
 function guide(){
- host.innerHTML='<div class="pad">'+tag('Walk · Read · Restore')+'<h2>Welcome to Nālandā</h2><p>This is a present-day interpretation of a medieval library. The exact location and form of the historical libraries remain uncertain. '+link('https://whc.unesco.org/uploads/nominations/1502.pdf#page=39','ASI, p. 39')+'</p><h4>Explore</h4><p>Drag to turn. Use W A S D or tap the paving to walk. Arrow keys turn or move forward and back. Select an object or press E on the highlighted object. The manuscript lies on the first desk. Loosen both ties and drag the cover upward. Turn leaves by dragging up or down, by tapping, or with the arrow buttons. M opens the map. Home returns to the entrance. Escape closes a page.</p><h4>Read</h4><p>Scriptures contains two works across five source editions. Compare 15 passage candidates, bookmark a verse, or search 9,379 Mahāvyutpatti glossary entries by word or catalogue number. Field notes opens 15 illustrated readings and a detailed viewer. Use Research for sources behind the game.</p><h4>Play</h4><p>Complete the five tasks on the map. Each earns a seal. Optional field quizzes offer another way to earn the same seal. Finish five seals and restore a verse to complete your journal. Progress is saved in this browser where local storage is available.</p><div class="row">'+action('motion','Reduced motion · '+(saveState.reduced?'On':'Off'),'btn light')+action('home','Return to entrance','btn light')+action('map','Open map')+'</div><div class="heading">'+action('credits','Sources & licences','textbtn')+action('reset','Reset progress','textbtn')+'</div></div>'
+ host.innerHTML='<div class="pad">'+tag('Walk · Read · Restore')+'<h2>Welcome to Nālandā</h2><p>This is a present-day interpretation of a medieval library. The exact location and form of the historical libraries remain uncertain. '+link('https://whc.unesco.org/uploads/nominations/1502.pdf#page=39','ASI, p. 39')+'</p><h4>Explore</h4><p>Drag to turn. Use W A S D or tap the paving to walk. Arrow keys turn or move forward and back. Select an object or press E on the highlighted object. Take a red or ochre bundle directly from a shelf or the entrance desk. Multiple copies let you reach the same two manuscripts from around the court. Undo the two knots and lift the cover. Drag the scenery around the held book to look about. Press Z to zoom, drag the leaf to pan and use Escape to put it back. Each manuscript remembers your place. On devices without WebGL the books open on a separate reading table. Turn leaves by dragging up or down, by tapping, or with the arrow buttons. M opens the map. Home returns to the entrance. Escape closes a page.</p><h4>Read</h4><p>Scriptures contains two works across five source editions. Compare 15 passage candidates, bookmark a verse, or search 9,379 Mahāvyutpatti glossary entries by word or catalogue number. Field notes opens 15 illustrated readings and a detailed viewer. Use Research for sources behind the game.</p><h4>Play</h4><p>Complete the five tasks on the map. Each earns a seal. Optional field quizzes offer another way to earn the same seal. Finish five seals and restore a verse to complete your journal. Progress is saved in this browser where local storage is available.</p><div class="row">'+action('motion','Reduced motion · '+(saveState.reduced?'On':'Off'),'btn light')+action('home','Return to entrance','btn light')+action('map','Open map')+'</div><div class="heading">'+action('credits','Sources & licences','textbtn')+action('reset','Reset progress','textbtn')+'</div></div>'
 }
 function credits(){
  host.innerHTML='<div class="pad credits">'+tag('Private study · Attribution')+'<h2>Evidence & permissions</h2><p>The game faces east at a west entrance. The well, stair, drain, north chambers and east platform draw on the '+link('https://whc.unesco.org/uploads/nominations/1502.pdf#page=301','Site 1 survey')+'. See Research for the changing floor levels. Distances, the roofline and fitting details are interpretive. The game draws on '+link('https://whc.unesco.org/uploads/nominations/1502.pdf#page=243','ASI plans')+' and the '+link('https://www.isro.gov.in/media_isro/pdf/Publications/book/Atlasfinal28pril_2023spread.pdf#page=19','ISRO atlas')+'. The courtyard, shelving, foliage, shrine and quests are design choices. The game emblem is a new drawing based on the wheel flanked by deer described in the '+link('https://ignca.gov.in/Asi_data/14484.pdf#page=46','ASI guide, p. 37')+'. The five prizes are fictional. Production, teaching and later transmission are distinct from ancient library ownership.</p><p>Keep this collection for noncommercial study. Check each contributor’s rights before sharing. The texts have separate notices, accessible in Read editions. The historical Mahāvyutpatti glossary credits the Glossaries Team at Dharma Drum Buddhist College. See the Glossary tab for its usage notes. Extracted readings and exercises based on GRETIL and MITRA use '+link('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0')+' terms. The viewer and corpus licence notices for MITRA differ. Confirm intended uses with the project.</p><h3>Source editions</h3>'+data.versions.map(v=>'<p>'+link(v.url,v.edition)+'<br>'+e(v.credit)+'</p>').join('')+'<h3>Manuscripts and inscription</h3><p>Cambridge University Library · '+link('https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/1','MS Add.1464')+' and '+link('https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/1','MS Add.1643')+'. The 50 selected sides are cropped and masked from digital photographs under CC BY-NC 4.0. Cambridge metadata is CC BY-NC 4.0 for Add.1464 and CC BY-NC 3.0 for Add.1643. No missing leaf has been generated. '+link('https://www.mdpi.com/2077-1444/16/7/900','Jinah Kim, table A1')+'. Brick photographs and publication details appear at the shrine.</p><h3>Image credits</h3>'+shelves.flatMap(s=>s.books).map(b=>'<p>'+link(b.imageSource,b.title)+'<br>'+e(b.credit)+'</p>').join('')+'<p>Images have been resized and some cropped for display. '+['by/4.0','by/3.0','by/2.0','by-sa/4.0','by-nc/4.0'].map(a=>link('https://creativecommons.org/licenses/'+a+'/','CC '+a.toUpperCase())).join(' · ')+'</p><h3>Technology and type</h3>'+Object.entries(notices).map(([title,txt])=>'<details><summary>'+e(title)+'</summary><pre>'+e(txt)+'</pre></details>').join('')+'</div>'
 }
-function visit(i){screen('activity',[i])}
+function visit(i){
+ if(walk&&(i===0||i===4)){
+  if(modal.open)close()
+  walk.takeBook(i)
+ }else screen('activity',[i])
+}
+const reading={
+ index:data.index,
+ progress:i=>saveState.bundles[i],
+ save:(i,value)=>{saveState.bundles[i]=value;save()},
+ earned:i=>saveState.seals.includes(i),
+ earn(i){
+  const known=saveState.seals.includes(i)
+  addTo('seals',i);playCue(complete()?'final':'seal')
+  notify(known?'Seal already collected':count()===5?'All five seals earned. Return the book and open Journal.':'Seal earned · '+count()+' of 5')
+ }
+}
 function route(key,btn){
  const [a,p,q]=key.split(':'),i=+p,j=+q
  switch(a){
@@ -209,7 +225,7 @@ document.addEventListener('click',ev=>{
 modal.addEventListener('cancel',ev=>{ev.preventDefault();close()})
 modal.addEventListener('click',ev=>{if(ev.target===modal)close()})
 window.addEventListener('keydown',ev=>{
- if(ev.repeat||modal.open||ev.ctrlKey||ev.metaKey||ev.altKey)return
+ if(ev.repeat||modal.open||walk?.holding||ev.ctrlKey||ev.metaKey||ev.altKey)return
  if(ev.code==='KeyE'&&!walk)visit(0)
  if(ev.code==='KeyM')screen('map')
  if(ev.code==='KeyJ')screen('journal')
@@ -226,7 +242,7 @@ function fallback(){
 update()
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
  try{
-  walk=startWalk({images,visible:()=>!modal.open,visit,info:notify,mapUpdate,lowMotion:()=>saveState.reduced})
+  walk=startWalk({images,reading,visible:()=>!modal.open,visit,info:notify,mapUpdate,lowMotion:()=>saveState.reduced})
   walk.setTime(saveState.evening)
  }catch(err){console.error(err);fallback()}
  $('#load').classList.add('ready')

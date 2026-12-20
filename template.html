@@ -13,12 +13,33 @@
  <div id="tools"><button data-do="time" class="tool" aria-label="Switch to dusk" title="Switch to dusk"></button><button data-do="sound" class="tool" title="Turn on sound" aria-label="Turn on sound"></button><button data-do="help" class="tool" title="Guide & settings" aria-label="Guide and settings"><i data-i="help"></i></button></div>
 </header>
 <div id="markers"></div>
+<div id="slot-label" hidden></div>
 <button data-do="journal" id="quest"></button>
 <button data-do="map" id="minimap" aria-label="Open courtyard map" title="Map · M"></button>
-<div class="tips"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><span><i data-i="mouse"></i> Drag to look</span><span><kbd>E</kbd> Use</span><span><kbd>M</kbd> Map</span></div>
+<div class="tips"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><span><i data-i="mouse"></i> Drag to look</span><span>Click a shelf or press <kbd>E</kbd></span><span><kbd>M</kbd> Map</span></div>
 <div id="pad"><button data-move="KeyW" aria-label="Forward">↑</button><button data-move="KeyA" aria-label="Left">←</button><button data-move="KeyS" aria-label="Backwards">↓</button><button data-move="KeyD" aria-label="Right">→</button></div>
-<div id="touch-tip">Drag to look · Tap the manuscript</div>
+<div id="touch-tip">Tap any shelf bundle · Drag to look</div>
 </div>
+<section id="inhand" aria-label="Manuscript in hand" hidden>
+ <div class="bind-top">
+  <div class="bind-id"><span id="hand-place"></span><strong id="hand-name"></strong><a id="hand-credit" target="_blank" rel="noopener noreferrer">Cambridge University Library ↗</a></div>
+  <button data-hand="return" title="Put back in the same place"><kbd>Esc</kbd> Put back</button>
+ </div>
+ <div class="bind-bottom">
+  <div id="hand-status"></div>
+  <div id="hand-clue" role="status"></div>
+  <div class="bind-row">
+   <button data-hand="lens" title="Magnify · Z" aria-pressed="false">Zoom</button>
+   <button data-hand="prev" title="Turn to the previous leaf" aria-label="Previous leaf">←</button>
+   <select id="hand-page" aria-label="Jump to a selected leaf"></select>
+   <button data-hand="untie">Untie cord</button>
+   <button data-hand="next">Lift cover ↑</button>
+   <button data-hand="retie" title="Close the cover and tie both cords">Retie</button>
+   <button data-hand="replay" hidden>Replay</button>
+  </div>
+  <div id="hand-folio"></div>
+ </div>
+</section>
 <dialog id="modal" aria-labelledby="modal-title"><section class="shell"><div class="bar"><button data-do="back" id="back" aria-label="Back"></button><h1 id="modal-title"></h1><button id="x" data-do="close" aria-label="Close and return to courtyard"></button></div><div id="inside"></div></section></dialog>
 <div id="toast" role="status"></div>
 <section id="load"><div id="loadlogo"></div><h1>Mahavihara</h1><p>Opening the manuscript library</p><div class="track"><b></b></div></section>

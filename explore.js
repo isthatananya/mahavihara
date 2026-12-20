@@ -1,11 +1,17 @@
+import {manuscriptHand} from './hand.js'
 import * as T from 'three'
 import {buildWorld,stops} from './world.js'
 import {playCue} from './sound.js'
-export function startWalk({visible,visit,info,mapUpdate,lowMotion,images}){
+export function startWalk({visible,visit,info,mapUpdate,lowMotion,images,reading}){
  const canvas=document.querySelector('#world'),pins=[...document.querySelectorAll('.beacon')]
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.065,102)
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
  const env=buildWorld(scene,renderer,images)
+ const library=env.library
+ const refresh=()=>{lastDraw=-1e5}
+ library.onChange(refresh)
+ const hand=manuscriptHand({refresh,scene,camera,renderer,library,canvas,lowMotion,...reading})
+ const hover=document.querySelector('#slot-label')
  const keys=new Set(),ndc=new T.Vector3(),ray=new T.Raycaster(),floor=new T.Plane(new T.Vector3(0,1,0),0)
  const origin=[0,11.45,0,-.096], pos={x:0,z:11.45,angle:0,pitch:-.096}
  const {obstacles}=env
@@ -22,9 +28,36 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion,images}){
   const [x,z]=[pos.x,pos.z];if(!clipping(x+dx,z))pos.x+=dx;if(!clipping(pos.x,z+dz))pos.z+=dz
   return x!==pos.x||z!==pos.z
  }
+ function focus(s){
+  if(library.hovered===s)return
+  library.focus(s);lastDraw=-1e5
+  hover.hidden=!s
+  document.body.classList.toggle('at-shelf',!!s)
+  canvas.style.cursor=s?'pointer':''
+  if(s)hover.textContent=(s.book?'Nepal':'Bengal')+'  ·  MS Add.'+s.ms+'   /   Pick up'
+ }
+ function shelved(x,y){
+  ray.setFromCamera({x:x*2/innerWidth-1,y:1-y*2/innerHeight},camera)
+  return library.pick(ray.ray)
+ }
+ function take(s){
+  cancelMotion();focus(null)
+  hand.pick(s)
+  lastDraw=-1e5
+ }
+ function takeBook(book){
+  const where=book===0?library.deskBook:library.nearest(book,camera.position)
+  if(where)take(where)
+ }
+ function look(dx,dy){
+  pos.angle-=dx*(mobile()?.0053:.0036)
+  pos.pitch=T.MathUtils.clamp(pos.pitch+dy*.0035,-1.08,1.08)
+  lastDraw=-1e5
+ }
  function project(){
   camera.position.set(pos.x,1.83+(lowMotion()?0:bob),pos.z)
   camera.rotation.set(pos.pitch,-pos.angle,0,'YXZ');camera.updateMatrixWorld()
+  if(hand.active)return
   let best=100;near=-1;const occupied=[]
   const list=stops.map((s,i)=>{
    ndc.fromArray(s.pos);const d=ndc.distanceTo(camera.position);if(i===3)ndc.y+=.91*T.MathUtils.clamp((8-d)/3,0,1);ndc.project(camera)
@@ -51,7 +84,7 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion,images}){
   travel={id,autoOpen,to,from:{...pos},turn,t:performance.now(),ms:lowMotion()?1:Math.min(1280,460+dist*51),jump:dist>5.7}
   if(travel.jump&&!lowMotion())document.body.classList.add('crossing')
  }
- function cancelMotion(){keys.clear();touch=null;travel=null;goal=null;document.body.classList.remove('crossing')}
+ function cancelMotion(){focus(null);keys.clear();touch=null;travel=null;goal=null;document.body.classList.remove('crossing')}
  function update(dt,now){
   if(travel){
    const v=travel,p=Math.min(1,(now-v.t)/v.ms),q=p*p*(3-2*p)
@@ -90,59 +123,70 @@ export function startWalk({visible,visit,info,mapUpdate,lowMotion,images}){
   requestAnimationFrame(frame)
   const dt=Math.min(.07,(now-last)/1000);last=now
   if(!visible()||document.hidden)return
-  const moving=update(dt,now)
+  const moving=hand.active?hand.moving:update(dt,now)
   if(moving)idleSince=now
   if(!moving&&now-idleSince>280&&now-lastDraw<(lowMotion()?1600:74))return
   if(now-lastDraw<15)return
   lastDraw=now
   if(!lowMotion())time+=dt
-  project();env.tick(time);renderer.render(scene,camera)
+  project();env.tick(time);hand.tick(now,dt);renderer.render(scene,camera);hand.draw()
  }
  const motion=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowRight','ArrowLeft','ShiftLeft']
  window.addEventListener('keydown',e=>{
   if(!visible()||e.ctrlKey||e.metaKey||e.altKey)return
-  if(motion.includes(e.code)){e.preventDefault();if(travel)cancelMotion();keys.add(e.code)}
-  if(e.code==='KeyE'&&!e.repeat){if(near>=0)visit(near);else info('Turn toward a gold marker or open the map.')}
+  if(hand.keys(e))return
+  if(motion.includes(e.code)){focus(null);e.preventDefault();if(travel)cancelMotion();keys.add(e.code)}
+  if(e.code==='KeyE'&&!e.repeat){const s=library.hovered||shelved(innerWidth/2,innerHeight/2);if(s)take(s);else if(near>=0)visit(near);else info('Turn toward a gold marker or open the map.')}
   if(e.code==='Home')go(-1,false)
  })
  window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();touch=null})
  canvas.addEventListener('pointerdown',e=>{
   if(!visible()||e.button!==0||touch||travel)return
+  if(hand.active){hand.down(e);return}
   goal=null;touch={x:e.clientX,y:e.clientY,drag:0,id:e.pointerId}
   canvas.setPointerCapture(e.pointerId)
  })
+ let pointerFrame=0
  canvas.addEventListener('pointermove',e=>{
-  if(!touch||touch.id!==e.pointerId)return
-  let dx=e.clientX-touch.x,dy=e.clientY-touch.y
+  if(!visible())return
+  if(hand.active){hand.move(e,look);return}
+  if(!touch){
+   if(e.pointerType==='mouse'&&!travel&&!keys.size){
+    cancelAnimationFrame(pointerFrame)
+    pointerFrame=requestAnimationFrame(()=>{
+     if(!hand.active&&!touch&&visible()&&!travel&&!keys.size)focus(shelved(e.clientX,e.clientY))
+    })
+   }
+   return
+  }
+  if(touch.id!==e.pointerId)return
+  focus(null)
+  const dx=e.clientX-touch.x,dy=e.clientY-touch.y
   touch.drag+=Math.hypot(dx,dy);touch.x=e.clientX;touch.y=e.clientY
-  pos.angle-=dx*(mobile()?.0053:.0036);pos.pitch=T.MathUtils.clamp(pos.pitch+dy*.0035,-1.08,1.08)
+  look(dx,dy)
  })
+ canvas.addEventListener('pointerleave',()=>{cancelAnimationFrame(pointerFrame);focus(null)})
  canvas.addEventListener('pointerup',e=>{
+  if(hand.active){hand.up(e);return}
   if(!touch||touch.id!==e.pointerId)return
-  if(touch.drag<6&&visible()){
-   const x=e.clientX*2/innerWidth-1,y=1-e.clientY*2/innerHeight
-   ray.setFromCamera({x,y},camera)
+  const tap=touch.drag<6;touch=null
+  if(tap&&visible()){
+   const selected=shelved(e.clientX,e.clientY)
+   if(selected){take(selected);return}
    for(const [id,s] of stops.entries()){
     const v=new T.Vector3(...s.pos),d=camera.position.distanceTo(v)
-    const leafHit=id===0&&d<4.7&&ray.ray.intersectBox(
-      new T.Box3(new T.Vector3(-.94,.96,9.65),new T.Vector3(.94,1.24,10.03)),new T.Vector3())
-    if(leafHit||(id!==0&&d<4.7&&ray.ray.distanceToPoint(v)<.98)){
-     touch=null
-     visit(id)
-     return
-    }
+    if(d<4.7&&ray.ray.distanceToPoint(v)<(id===0?.25:.98)){visit(id);return}
    }
    const where=ray.ray.intersectPlane(floor,new T.Vector3())
    if(where&&where.distanceTo(camera.position)<22)goal=where
    else info('Tap paving to walk. Drag to look around.')
   }
-  touch=null
  })
- canvas.addEventListener('pointercancel',()=>touch=null)
+ canvas.addEventListener('pointercancel',e=>{touch=null;hand.up(e,true)})
  document.querySelectorAll('[data-move]').forEach(el=>{
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys.add(el.dataset.move);e.preventDefault()}
   el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>keys.delete(el.dataset.move)
  })
  window.addEventListener('resize',resize);resize();project();renderer.render(scene,camera);requestAnimationFrame(frame)
- return {go,cancelMotion,setTime(n){env.setTime(n);lastDraw=-100000},pos}
+ return {go,cancelMotion,takeBook,get holding(){return hand.active},setTime(n){env.setTime(n);lastDraw=-100000},pos}
 }
