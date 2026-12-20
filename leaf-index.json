@@ -1,0 +1,656 @@
+{
+  "credit": "Cambridge University Library",
+  "rights": "Images CC BY-NC 4.0. Metadata CC BY-NC 4.0 for Add.1464 and CC BY-NC 3.0 for Add.1643. Cropped from 2000-pixel digital photographs, with background masked for display and WebP compression. Original page links supplied. Selections only.",
+  "leaves": {
+    "leaf-1464-1.webp": {
+      "position": 1,
+      "label": "cover",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/1",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00001.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        70,
+        194,
+        1871,
+        399
+      ]
+    },
+    "leaf-1464-10.webp": {
+      "position": 10,
+      "label": "4v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/10",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00010.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        104,
+        73,
+        1868,
+        259
+      ]
+    },
+    "leaf-1464-11.webp": {
+      "position": 11,
+      "label": "5r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/11",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00011.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        86,
+        76,
+        1882,
+        265
+      ]
+    },
+    "leaf-1464-12.webp": {
+      "position": 12,
+      "label": "5v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/12",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00012.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        127,
+        72,
+        1890,
+        259
+      ]
+    },
+    "leaf-1464-2.webp": {
+      "position": 2,
+      "label": "cover (inside)",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/2",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00002.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        79,
+        171,
+        1873,
+        375
+      ]
+    },
+    "leaf-1464-3.webp": {
+      "position": 3,
+      "label": "1r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/3",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00003.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        106,
+        90,
+        1854,
+        265
+      ]
+    },
+    "leaf-1464-4.webp": {
+      "position": 4,
+      "label": "1v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/4",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00004.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        97,
+        81,
+        1837,
+        262
+      ]
+    },
+    "leaf-1464-453.webp": {
+      "position": 453,
+      "label": "226r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/453",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00453.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        100,
+        95,
+        1811,
+        269
+      ]
+    },
+    "leaf-1464-454.webp": {
+      "position": 454,
+      "label": "226v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/454",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00454.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        117,
+        53,
+        1830,
+        219
+      ]
+    },
+    "leaf-1464-455.webp": {
+      "position": 455,
+      "label": "227r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/455",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00455.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        130,
+        84,
+        1821,
+        244
+      ]
+    },
+    "leaf-1464-456.webp": {
+      "position": 456,
+      "label": "227v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/456",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00456.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        124,
+        48,
+        1817,
+        199
+      ]
+    },
+    "leaf-1464-457.webp": {
+      "position": 457,
+      "label": "back cover (inside)",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/457",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00457.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        65,
+        148,
+        1862,
+        350
+      ]
+    },
+    "leaf-1464-458.webp": {
+      "position": 458,
+      "label": "back cover",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/458",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00458.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        89,
+        167,
+        1901,
+        363
+      ]
+    },
+    "leaf-1464-5.webp": {
+      "position": 5,
+      "label": "2r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/5",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00005.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        122,
+        92,
+        1857,
+        283
+      ]
+    },
+    "leaf-1464-6.webp": {
+      "position": 6,
+      "label": "2v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/6",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00006.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        145,
+        75,
+        1856,
+        256
+      ]
+    },
+    "leaf-1464-7.webp": {
+      "position": 7,
+      "label": "3r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/7",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00007.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        85,
+        64,
+        1853,
+        251
+      ]
+    },
+    "leaf-1464-8.webp": {
+      "position": 8,
+      "label": "3v",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/8",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00008.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        129,
+        58,
+        1864,
+        241
+      ]
+    },
+    "leaf-1464-9.webp": {
+      "position": 9,
+      "label": "4r",
+      "shelfmark": "MS Add.1464",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/9",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01464-000-00009.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        79,
+        73,
+        1873,
+        259
+      ]
+    },
+    "leaf-1643-1.webp": {
+      "position": 1,
+      "label": "cover",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/1",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00001.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        26,
+        56,
+        1906,
+        261
+      ]
+    },
+    "leaf-1643-10.webp": {
+      "position": 10,
+      "label": "4v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/10",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00010.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        69,
+        50,
+        1870,
+        239
+      ]
+    },
+    "leaf-1643-11.webp": {
+      "position": 11,
+      "label": "5r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/11",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00011.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        98,
+        55,
+        1902,
+        231
+      ]
+    },
+    "leaf-1643-12.webp": {
+      "position": 12,
+      "label": "5v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/12",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00012.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        79,
+        55,
+        1884,
+        252
+      ]
+    },
+    "leaf-1643-2.webp": {
+      "position": 2,
+      "label": "cover (inside)",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/2",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00002.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        68,
+        70,
+        1836,
+        260
+      ]
+    },
+    "leaf-1643-247.webp": {
+      "position": 247,
+      "label": "123r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/247",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00247.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        28,
+        54,
+        1872,
+        239
+      ]
+    },
+    "leaf-1643-248.webp": {
+      "position": 248,
+      "label": "123v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/248",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00248.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        50,
+        54,
+        1895,
+        243
+      ]
+    },
+    "leaf-1643-267.webp": {
+      "position": 267,
+      "label": "133r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/267",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00267.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        69,
+        52,
+        1905,
+        246
+      ]
+    },
+    "leaf-1643-268.webp": {
+      "position": 268,
+      "label": "133v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/268",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00268.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        64,
+        50,
+        1902,
+        234
+      ]
+    },
+    "leaf-1643-279.webp": {
+      "position": 279,
+      "label": "139r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/279",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00279.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        55,
+        55,
+        1898,
+        230
+      ]
+    },
+    "leaf-1643-280.webp": {
+      "position": 280,
+      "label": "139v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/280",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00280.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        46,
+        56,
+        1894,
+        231
+      ]
+    },
+    "leaf-1643-295.webp": {
+      "position": 295,
+      "label": "147r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/295",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00295.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        62,
+        56,
+        1893,
+        243
+      ]
+    },
+    "leaf-1643-296.webp": {
+      "position": 296,
+      "label": "147v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/296",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00296.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        57,
+        56,
+        1893,
+        244
+      ]
+    },
+    "leaf-1643-3.webp": {
+      "position": 3,
+      "label": "1r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/3",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00003.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        89,
+        54,
+        1887,
+        239
+      ]
+    },
+    "leaf-1643-303.webp": {
+      "position": 303,
+      "label": "151r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/303",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00303.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        33,
+        57,
+        1871,
+        248
+      ]
+    },
+    "leaf-1643-304.webp": {
+      "position": 304,
+      "label": "151v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/304",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00304.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        38,
+        54,
+        1880,
+        242
+      ]
+    },
+    "leaf-1643-315.webp": {
+      "position": 315,
+      "label": "157r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/315",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00315.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        54,
+        52,
+        1890,
+        217
+      ]
+    },
+    "leaf-1643-316.webp": {
+      "position": 316,
+      "label": "157v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/316",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00316.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        70,
+        53,
+        1909,
+        240
+      ]
+    },
+    "leaf-1643-329.webp": {
+      "position": 329,
+      "label": "164r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/329",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00329.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        123,
+        97,
+        1956,
+        295
+      ]
+    },
+    "leaf-1643-330.webp": {
+      "position": 330,
+      "label": "164v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/330",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00330.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        34,
+        54,
+        1872,
+        223
+      ]
+    },
+    "leaf-1643-4.webp": {
+      "position": 4,
+      "label": "1v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/4",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00004.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        70,
+        52,
+        1866,
+        239
+      ]
+    },
+    "leaf-1643-445.webp": {
+      "position": 445,
+      "label": "222r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/445",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00445.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        100,
+        64,
+        1897,
+        241
+      ]
+    },
+    "leaf-1643-446.webp": {
+      "position": 446,
+      "label": "222v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/446",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00446.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        99,
+        60,
+        1898,
+        235
+      ]
+    },
+    "leaf-1643-447.webp": {
+      "position": 447,
+      "label": "223r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/447",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00447.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        139,
+        63,
+        1901,
+        239
+      ]
+    },
+    "leaf-1643-448.webp": {
+      "position": 448,
+      "label": "223v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/448",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00448.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        139,
+        77,
+        1900,
+        249
+      ]
+    },
+    "leaf-1643-449.webp": {
+      "position": 449,
+      "label": "back cover (inside)",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/449",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00449.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        39,
+        58,
+        1883,
+        244
+      ]
+    },
+    "leaf-1643-450.webp": {
+      "position": 450,
+      "label": "back cover",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/450",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00450.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        51,
+        59,
+        1897,
+        268
+      ]
+    },
+    "leaf-1643-5.webp": {
+      "position": 5,
+      "label": "2r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/5",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00005.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        107,
+        57,
+        1886,
+        248
+      ]
+    },
+    "leaf-1643-6.webp": {
+      "position": 6,
+      "label": "2v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/6",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00006.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        75,
+        49,
+        1855,
+        218
+      ]
+    },
+    "leaf-1643-7.webp": {
+      "position": 7,
+      "label": "3r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/7",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00007.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        106,
+        83,
+        1900,
+        264
+      ]
+    },
+    "leaf-1643-8.webp": {
+      "position": 8,
+      "label": "3v",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/8",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00008.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        54,
+        57,
+        1848,
+        234
+      ]
+    },
+    "leaf-1643-9.webp": {
+      "position": 9,
+      "label": "4r",
+      "shelfmark": "MS Add.1643",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/9",
+      "source": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01643-000-00009.jp2/full/2600,/0/default.jpg",
+      "crop": [
+        93,
+        51,
+        1892,
+        227
+      ]
+    }
+  }
+}
