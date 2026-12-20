@@ -55,46 +55,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "Scan 3",
-          "file": "1478-3.jpg",
-          "sha256": "d0a997898550975e86b42545edbcb60ca34519e9e9a838f7512e502a4f7f2a48",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
-          "number": 4,
-          "label": "Scan 4",
-          "file": "1478-4.jpg",
-          "sha256": "3a127813ab67ead4a5729cf876569e6e7dd774f2dbbf31411743cf870e88d824",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00004.jp2/full/1600,/0/default.jpg"
-        },
-        {
-          "number": 5,
-          "label": "Scan 5",
-          "file": "1478-5.jpg",
-          "sha256": "d0c7e8b6049997ff118033ba49a6837c8031e8d9ff3396e25db50459743efc5b",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00005.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 6,
           "label": "Scan 6",
           "file": "1478-6.jpg",
           "sha256": "bd574a0065481bd04f51883bbaa5259b705e7ed3529fbe33ff02990055583989",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            464,
+            92,
+            340
+          ]
         },
         {
           "number": 7,
           "label": "Scan 7",
           "file": "1478-7.jpg",
           "sha256": "700bf22c399ff44f6dadff6ae025f34df127ee6e4f9acffb79dd7b13a4a8f2de",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            464,
+            101,
+            350
+          ]
         },
         {
           "number": 8,
           "label": "Scan 8",
           "file": "1478-8.jpg",
           "sha256": "6389c3bb102646cf72b49c5ebe38e4cedb44b7184a31e699508fc0be7d0537f9",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            473,
+            102,
+            351
+          ]
+        },
+        {
+          "number": 9,
+          "label": "Scan 9",
+          "file": "1478-9.jpg",
+          "sha256": "400a92febcdc65ebc1b088c80d5f24e6704a4d40a88a0d93355e48409c492065",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            113,
+            367
+          ]
+        },
+        {
+          "number": 10,
+          "label": "Scan 10",
+          "file": "1478-10.jpg",
+          "sha256": "d8795adecd55f91f4ca32f8f462b0d01d5735af83f76814338a561bba6be9e08",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            102,
+            353
+          ]
+        },
+        {
+          "number": 11,
+          "label": "Scan 11",
+          "file": "1478-11.jpg",
+          "sha256": "493daa15b847aaf40481e210597ebd381a5c977a78b25dfef29ed50e0e550cf1",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            106,
+            352
+          ]
+        },
+        {
+          "number": 12,
+          "label": "Scan 12",
+          "file": "1478-12.jpg",
+          "sha256": "810772957991489d03fb3c166bb0f6b092fa7fe76b511cbabde1105008879792",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            109,
+            357
+          ]
+        },
+        {
+          "number": 13,
+          "label": "Scan 13",
+          "file": "1478-13.jpg",
+          "sha256": "45bfce119daaa2bd46cd56633775e2eda6680c5f2b0bcc53b751320adb70f9c5",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            81,
+            333
+          ]
+        },
+        {
+          "number": 14,
+          "label": "Scan 14",
+          "file": "1478-14.jpg",
+          "sha256": "2f5b00ea098390a0be2c96db11e26ab0722376ed95a12b34e937a6d139bd28f1",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            95,
+            351
+          ]
+        },
+        {
+          "number": 15,
+          "label": "Scan 15",
+          "file": "1478-15.jpg",
+          "sha256": "aba9e6e42ff667dbb7dacdd6f78ce082985326cad6bafb054ee24068bd7ef87b",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            103,
+            353
+          ]
+        },
+        {
+          "number": 16,
+          "label": "Scan 16",
+          "file": "1478-16.jpg",
+          "sha256": "1d95f47f6da68bc91ae8396088fdd391b6a3934d49c6126e9cfbd851d6da9992",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00016.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            104,
+            355
+          ]
+        },
+        {
+          "number": 17,
+          "label": "Scan 17",
+          "file": "1478-17.jpg",
+          "sha256": "66d6421ed42d586104de36ec55e284beefce88510b4b81fa275826a3c31c78ea",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01478-000-00017.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            480,
+            107,
+            358
+          ]
         }
       ]
     },
@@ -118,42 +232,156 @@
           "label": "25r",
           "file": "1702-51.jpg",
           "sha256": "5b12a74c40776d48d2a49896e144625ef39b2954f0db9813b7a73ccdc219bba2",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00051.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00051.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            72,
+            294
+          ]
         },
         {
           "number": 52,
           "label": "25v",
           "file": "1702-52.jpg",
           "sha256": "17b6318e9e5e6adcd4c2b50dae98b502af53b726ebc32420a31fc457eb379648",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00052.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00052.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            85,
+            307
+          ]
         },
         {
           "number": 53,
           "label": "26r",
           "file": "1702-53.jpg",
           "sha256": "575ff014380eecd9de66ff2eb877dd5114f5e5cf89c307e70e75f1b50e933c3d",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00053.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00053.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            94,
+            314
+          ]
         },
         {
           "number": 54,
           "label": "26v",
           "file": "1702-54.jpg",
           "sha256": "9b9ad41ec29f0c6fcbab97885374c8882d2a5eca9aa935531867650437534528",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00054.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00054.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            82,
+            301
+          ]
         },
         {
           "number": 55,
           "label": "27r",
           "file": "1702-55.jpg",
           "sha256": "4369fc6dc82224309a6d3d0f85271d03b652500a460b43f07fb7b644838a0eed",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00055.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00055.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            85,
+            301
+          ]
         },
         {
           "number": 56,
           "label": "27v",
           "file": "1702-56.jpg",
           "sha256": "475245084ac52d083ec9f98406e4228b2f0b7e39a759115082c607574b9275f4",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00056.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00056.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            93,
+            307
+          ]
+        },
+        {
+          "number": 57,
+          "label": "28r",
+          "file": "1702-57.jpg",
+          "sha256": "b8ae791a1975f352beec8cbdfff7a62e90043d42cb2410204c1507146df0f482",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00057.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            81,
+            306
+          ]
+        },
+        {
+          "number": 58,
+          "label": "28v",
+          "file": "1702-58.jpg",
+          "sha256": "ec43225fed5f0072b7ebe13ea57fa40160393439459fc27dbcb7fc8173671214",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00058.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            81,
+            303
+          ]
+        },
+        {
+          "number": 59,
+          "label": "29r",
+          "file": "1702-59.jpg",
+          "sha256": "a8a64046aee733a574b8424329f68b2f23f53d6c3a19ff93f0de60e7ecc751fb",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00059.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            87,
+            313
+          ]
+        },
+        {
+          "number": 60,
+          "label": "29v",
+          "file": "1702-60.jpg",
+          "sha256": "fa605d8a644541e2889bb88b37e877387823fa7f1e88cb1672cf330345c3aa1b",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00060.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            86,
+            311
+          ]
+        },
+        {
+          "number": 61,
+          "label": "30r",
+          "file": "1702-61.jpg",
+          "sha256": "30842dcf93813b40e91b26f69f0e16eab156ebda545b12a6502d98970b9749cc",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00061.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            82,
+            290
+          ]
+        },
+        {
+          "number": 62,
+          "label": "30v",
+          "file": "1702-62.jpg",
+          "sha256": "ca110eb5e794ebc8d36ff7bdef211a3772b0dc8c2f05880ef797ac0b1e6d26b5",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01702-000-00062.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            415,
+            93,
+            299
+          ]
         }
       ]
     },
@@ -174,46 +402,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "Scan 3",
-          "file": "1682-3.jpg",
-          "sha256": "b183c79818a07cef5e972952a7b16f31b3ef1c3023c2fc782f9634dba2004ba2",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 4,
           "label": "Scan 4",
           "file": "1682-4.jpg",
           "sha256": "8033b40115576060c15af393b84372b3381703c6751183d82c044578f9fc33b8",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            340,
+            78,
+            227
+          ]
         },
         {
           "number": 5,
           "label": "Scan 5",
           "file": "1682-5.jpg",
           "sha256": "55b37f3ed80f50a4c0ce9b12d163493a12aa90de99a1de9cad728d284c360f78",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            358,
+            68,
+            220
+          ]
         },
         {
           "number": 6,
           "label": "Scan 6",
           "file": "1682-6.jpg",
           "sha256": "04045dc350f3bd8c4de9045715692db798de1f2a4e214d3f4373bcb0cc272014",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            358,
+            74,
+            224
+          ]
         },
         {
           "number": 7,
           "label": "Scan 7",
           "file": "1682-7.jpg",
           "sha256": "33d0f8a65201d5ad304583807d81c06bc0a9623bfc417ec1f1615d6c1f4a6cf1",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            372,
+            61,
+            223
+          ]
         },
         {
           "number": 8,
           "label": "Scan 8",
           "file": "1682-8.jpg",
           "sha256": "2d9f014337c9636b94083a9e36d933ae4292dd7e2a9671787907d65e3f680590",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            372,
+            56,
+            216
+          ]
+        },
+        {
+          "number": 9,
+          "label": "Scan 9",
+          "file": "1682-9.jpg",
+          "sha256": "df44047d43e3407bc7958dedc24e737373b7a90286dc534e8f80ae019d3924a8",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            398,
+            64,
+            233
+          ]
+        },
+        {
+          "number": 10,
+          "label": "Scan 10",
+          "file": "1682-10.jpg",
+          "sha256": "2d4741ba65987e0676e5c37554085dbf6d973c220660222d84ead75ad3fdb1db",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            398,
+            61,
+            235
+          ]
+        },
+        {
+          "number": 11,
+          "label": "Scan 11",
+          "file": "1682-11.jpg",
+          "sha256": "6cb1a1271a04a9b42d2b669abf60d4e837f62a388dd5c874189539d96fa287c8",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            391,
+            78,
+            251
+          ]
+        },
+        {
+          "number": 12,
+          "label": "Scan 12",
+          "file": "1682-12.jpg",
+          "sha256": "3a9fc266954021e85ee33d39c9523779a3e1cbf64687d1f7bdb1c0e7c81b6de6",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            391,
+            82,
+            244
+          ]
+        },
+        {
+          "number": 13,
+          "label": "Scan 13",
+          "file": "1682-13.jpg",
+          "sha256": "2de03c1cd693716348697e5f36bd6034521dc9bcd88a589b8dc30a9253581bc8",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            445,
+            99,
+            277
+          ]
+        },
+        {
+          "number": 14,
+          "label": "Scan 14",
+          "file": "1682-14.jpg",
+          "sha256": "f49b76f2fd6075a4bf66ec8070202d3be596581857d3b0b8ca825d21c7085c0e",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            445,
+            107,
+            271
+          ]
+        },
+        {
+          "number": 15,
+          "label": "Scan 15",
+          "file": "1682-15.jpg",
+          "sha256": "ecb737e1105409cec0433303eb336bd2adcbb1ea22128dfeb2a4bb87a2350d2a",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01682-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            340,
+            50,
+            216
+          ]
         }
       ]
     },
@@ -234,46 +576,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "1r",
-          "file": "1688-3.jpg",
-          "sha256": "037342b36125a9b954110378f64384c4dca2b5317f995c93980a143cf173779b",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 4,
           "label": "1v",
           "file": "1688-4.jpg",
           "sha256": "ab08a325f0ff39177d0b18ba6c6f5a419ff07607d1ff4a6a942f28056f9b727d",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            303,
+            66,
+            245
+          ]
         },
         {
           "number": 5,
           "label": "2r",
           "file": "1688-5.jpg",
           "sha256": "2682d5798b0e5ffd51c65ddaa8951571384573580aa24114f2259c6a086042ba",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            270,
+            34,
+            222
+          ]
         },
         {
           "number": 6,
           "label": "2v",
           "file": "1688-6.jpg",
           "sha256": "c09d3e983d89bff9b8c26dd38f6f3e351100d03f9e2fadd14b977bc703385f5e",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            58,
+            238
+          ]
         },
         {
           "number": 7,
           "label": "3r",
           "file": "1688-7.jpg",
           "sha256": "58e3f1b3dbdd8dcbd7df0074ad49701394e53a0c65270bab92db0c6dc9b47b75",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            58,
+            238
+          ]
         },
         {
           "number": 8,
           "label": "3v",
           "file": "1688-8.jpg",
           "sha256": "f3aa184403ffdee9e20118a65715f086f40ab770f6567b39d83e64d52fde052b",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            54,
+            230
+          ]
+        },
+        {
+          "number": 9,
+          "label": "4r",
+          "file": "1688-9.jpg",
+          "sha256": "34d214cb0481683ed6585fad6b1ba0e89a75a982313a2b0a628cbb21d42869a3",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            50,
+            232
+          ]
+        },
+        {
+          "number": 10,
+          "label": "4v",
+          "file": "1688-10.jpg",
+          "sha256": "e4f866797125dbecd7c9719aa64476aa6bb007dd1b98427263435b8ed7c9ef37",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            54,
+            240
+          ]
+        },
+        {
+          "number": 11,
+          "label": "5r",
+          "file": "1688-11.jpg",
+          "sha256": "6c9340011b1caad0bc8000c77aeffebc21f5a31dd6f7ed766775993f4e467249",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            63,
+            249
+          ]
+        },
+        {
+          "number": 12,
+          "label": "5v",
+          "file": "1688-12.jpg",
+          "sha256": "8c61629833bd4230aaabaeb03f91129eeeed1e8f8f3b81207dab7a916f1625f0",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            54,
+            246
+          ]
+        },
+        {
+          "number": 13,
+          "label": "6r",
+          "file": "1688-13.jpg",
+          "sha256": "4221963ecc43bb7843083c8e6698f0dd7cf883b4e2caf99eda34e7e21acd6cfd",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            60,
+            244
+          ]
+        },
+        {
+          "number": 14,
+          "label": "6v",
+          "file": "1688-14.jpg",
+          "sha256": "7fff70cb98fe584455a21bfc5d64f2edb30b970d1bf66b07f62dd01180561238",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            58,
+            243
+          ]
+        },
+        {
+          "number": 15,
+          "label": "7r",
+          "file": "1688-15.jpg",
+          "sha256": "97da6dde76882992ff2947412b8264613eaa58ab305f28ad37cb7a0a8cd7e3ae",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01688-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            281,
+            57,
+            243
+          ]
         }
       ]
     },
@@ -293,46 +749,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "1r",
-          "file": "1161-3.jpg",
-          "sha256": "d2da08d90712469d07d6e914a82217f517b35fbcb11a96d1e10b509a6e3b2327",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 4,
           "label": "1v",
           "file": "1161-4.jpg",
           "sha256": "b748ad73a236df5771d975b477314f039114d465a417b99ca7ce4c9664bce6e3",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            190,
+            482
+          ]
         },
         {
           "number": 5,
           "label": "2r",
           "file": "1161-5.jpg",
           "sha256": "766a482710d2d671d8aed97b3d97c6888a8f84553278f905055f97dde0be255f",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            176,
+            446
+          ]
         },
         {
           "number": 6,
           "label": "2v",
           "file": "1161-6.jpg",
           "sha256": "b93fb8296ba2f3f6fbab37e5c742c133dfd306d435a42f7ec3c4ae5bc3f8fcd8",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            190,
+            459
+          ]
         },
         {
           "number": 7,
           "label": "3r",
           "file": "1161-7.jpg",
           "sha256": "78c7bada2c3cadada1b521754537fb5257d5f3363ad66e1b593448f6a0eaeeec",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            174,
+            445
+          ]
         },
         {
           "number": 8,
           "label": "3v",
           "file": "1161-8.jpg",
           "sha256": "bbe54afbf025a66683c0aef1be082a7568753fcb26dc2e38dd310dac7dd986ba",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            185,
+            455
+          ]
+        },
+        {
+          "number": 9,
+          "label": "4r",
+          "file": "1161-9.jpg",
+          "sha256": "3f22a50feaf758dcfc271c63e76b4d61bd888e033470b1890571319065aa3c26",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            180,
+            459
+          ]
+        },
+        {
+          "number": 10,
+          "label": "4v",
+          "file": "1161-10.jpg",
+          "sha256": "96b02eba7f2d6619969459ef8ef6b59f85f70e9073fc6a742d69d44ae6b76f8e",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            179,
+            455
+          ]
+        },
+        {
+          "number": 11,
+          "label": "5r",
+          "file": "1161-11.jpg",
+          "sha256": "6d2b86ff63fafb5eedd1cc26c1c0e18fb2363654563d13aefe81fee6a3f29aaf",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            183,
+            461
+          ]
+        },
+        {
+          "number": 12,
+          "label": "5v",
+          "file": "1161-12.jpg",
+          "sha256": "2d99808b057aca6d8906c0f2b0fc7aac9849bc2231010a77b269b113e0d3e5dc",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            184,
+            462
+          ]
+        },
+        {
+          "number": 13,
+          "label": "6r",
+          "file": "1161-13.jpg",
+          "sha256": "fb7509b087fd1a4a50828c1e6ecfe77316a0bae22070605225e2a4e69a66b7d3",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            177,
+            451
+          ]
+        },
+        {
+          "number": 14,
+          "label": "6v",
+          "file": "1161-14.jpg",
+          "sha256": "193b09b541a77c6b844f6dd2c996ef5fccb5efb784ff619696391004467c1113",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            183,
+            460
+          ]
+        },
+        {
+          "number": 15,
+          "label": "7r",
+          "file": "1161-15.jpg",
+          "sha256": "605931c9c678219530fb2a5b7215affb28d584c40c474e667b1e77daedbda382",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01161-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            870,
+            183,
+            446
+          ]
         }
       ]
     },
@@ -352,46 +922,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "Scan 3",
-          "file": "1041-3.jpg",
-          "sha256": "1f10d4ad1ec84e3932a60dcb837de20f9ce50d8d097953368aa6d37735e393b7",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 4,
           "label": "Scan 4",
           "file": "1041-4.jpg",
           "sha256": "079bfa007670a9a2e34fbb887c5fc4b9642b0e007bff82286d7d8ddaf42aec8b",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            110,
+            478
+          ]
         },
         {
           "number": 5,
           "label": "Scan 5",
           "file": "1041-5.jpg",
           "sha256": "db868324079a1bbdb2567f83423e04ba3a0e4693de329688e2ad7296707ab041",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            122,
+            500
+          ]
         },
         {
           "number": 6,
           "label": "Scan 6",
           "file": "1041-6.jpg",
           "sha256": "fd95d9a6f5905bfe66443eb693c94d1c9911e9f0bf584508d45724e8bd8452e9",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            109,
+            485
+          ]
         },
         {
           "number": 7,
           "label": "Scan 7",
           "file": "1041-7.jpg",
           "sha256": "ad14cfe18fe9aff3394e8c2df72b680d9d346283e343c9511e88929797ecb7f8",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            120,
+            492
+          ]
         },
         {
           "number": 8,
           "label": "Scan 8",
           "file": "1041-8.jpg",
           "sha256": "53977183e63c200bb71407ad77aa9a458bd7689d41b25890fc13f9ec7d480239",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            102,
+            473
+          ]
+        },
+        {
+          "number": 9,
+          "label": "Scan 9",
+          "file": "1041-9.jpg",
+          "sha256": "cac25deead283c79e93617fa3a2691566181caa1a74ccdd1f9de8bb8876c234e",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            108,
+            489
+          ]
+        },
+        {
+          "number": 10,
+          "label": "Scan 10",
+          "file": "1041-10.jpg",
+          "sha256": "6590a24abb4c84fac13c8e750119785eb7d70c16cbdf030b1a9650555072ef02",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            106,
+            481
+          ]
+        },
+        {
+          "number": 11,
+          "label": "Scan 11",
+          "file": "1041-11.jpg",
+          "sha256": "3bf8889d9111af4c2d650828268736c9d9257d681f5e32870d73eb847554d567",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            119,
+            495
+          ]
+        },
+        {
+          "number": 12,
+          "label": "Scan 12",
+          "file": "1041-12.jpg",
+          "sha256": "fcf879f3d2a3811e83322039914f0850b05c73f54221daa34153506f15528259",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            115,
+            489
+          ]
+        },
+        {
+          "number": 13,
+          "label": "Scan 13",
+          "file": "1041-13.jpg",
+          "sha256": "18d7026fbe6d30a8a4fcbd0108f8bafcff713fcc72ba7a3158632281f3bb8f35",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            108,
+            482
+          ]
+        },
+        {
+          "number": 14,
+          "label": "Scan 14",
+          "file": "1041-14.jpg",
+          "sha256": "ac2d3a694d753a64a00774af5b3158febacba0df76a30e085a13bd1f58f7eac3",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            108,
+            491
+          ]
+        },
+        {
+          "number": 15,
+          "label": "Scan 15",
+          "file": "1041-15.jpg",
+          "sha256": "7fbdb314e7110645f70ebf586ff0c7ae9b96a7629ff8e9121ea52c09659fb49b",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01041-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            698,
+            108,
+            491
+          ]
         }
       ]
     },
@@ -415,42 +1099,156 @@
           "label": "2r",
           "file": "1703-3.jpg",
           "sha256": "fd48fdf548eb7036f0dd1d162f80ad5e977c6ac275ef411b87ce79e535ae94cd",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00003.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00003.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            116,
+            370
+          ]
         },
         {
           "number": 4,
           "label": "2v",
           "file": "1703-4.jpg",
           "sha256": "c5ddcd008d525b74efe63d3e3b0b88d0087f2ac0835bdccfb38225d8b19ed28d",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            104,
+            363
+          ]
         },
         {
           "number": 5,
           "label": "3r",
           "file": "1703-5.jpg",
           "sha256": "781a7ca7c4c702df7ca1eca98de31ab9e9c685328f682fd7d4a6bcd0464a0820",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            116,
+            379
+          ]
         },
         {
           "number": 6,
           "label": "3v",
           "file": "1703-6.jpg",
           "sha256": "9d8e09b2c621171d2d2e51a0f9810a63ac74adb4067c75daa9ce5cd14358c368",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            109,
+            379
+          ]
         },
         {
           "number": 7,
           "label": "4r",
           "file": "1703-7.jpg",
           "sha256": "64ac1b027cb91dae61f420320f229d26af29fff907338e95e7063f1592985656",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            106,
+            357
+          ]
         },
         {
           "number": 8,
           "label": "4v",
           "file": "1703-8.jpg",
           "sha256": "a974367e63b7d851f28d76e6040ab994d3ffec749606a84cb18d1be8a4889ac8",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            98,
+            354
+          ]
+        },
+        {
+          "number": 9,
+          "label": "5r",
+          "file": "1703-9.jpg",
+          "sha256": "e7b3aed6e489e1f709622d99472dc51513449d49fe020e3839b065875ec3bedb",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            107,
+            373
+          ]
+        },
+        {
+          "number": 10,
+          "label": "5v",
+          "file": "1703-10.jpg",
+          "sha256": "fde940c00affc67453b0902a6a6bb40b66e6ea9a17136896d3a85322ad05ea2f",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            107,
+            373
+          ]
+        },
+        {
+          "number": 11,
+          "label": "6r",
+          "file": "1703-11.jpg",
+          "sha256": "6d608c2a9fd2aa8fdc66e34546a3aff527f31b845507b9dbc333ef8ab541a96a",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            106,
+            353
+          ]
+        },
+        {
+          "number": 12,
+          "label": "6v",
+          "file": "1703-12.jpg",
+          "sha256": "626e296443b572fb98b1bc6b2e5e784aa7e5842e183e4324cca3d6b2500a22c3",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            96,
+            341
+          ]
+        },
+        {
+          "number": 13,
+          "label": "7r",
+          "file": "1703-13.jpg",
+          "sha256": "791bdc68dcff9625705c8653e5812423ccc2b5712db943576144707d79676f1d",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            119,
+            367
+          ]
+        },
+        {
+          "number": 14,
+          "label": "7v",
+          "file": "1703-14.jpg",
+          "sha256": "6c4734c3e985f3b5d4eea0c149cd12b0e5da9d58a67048de126c8dd4c5fdb354",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01703-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            489,
+            103,
+            358
+          ]
         }
       ]
     },
@@ -470,46 +1268,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "Scan 3",
-          "file": "1653-3.jpg",
-          "sha256": "f2e77b07764d1a612c3e9a9a038df780546d5965617024ac7413e8465f74f937",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 4,
           "label": "Scan 4",
           "file": "1653-4.jpg",
           "sha256": "43fc7f7b4a8c96714539bacb3a290ec3434f10d1780c04424e153219e446baf6",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            65,
+            274
+          ]
         },
         {
           "number": 5,
           "label": "Scan 5",
           "file": "1653-5.jpg",
           "sha256": "a999bf213015d14f22d6b1945e321f5cf9ac5ec87e700012b58554b1249567c4",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            100,
+            306
+          ]
         },
         {
           "number": 6,
           "label": "Scan 6",
           "file": "1653-6.jpg",
           "sha256": "5ac4698d24f77e34bb7f39eb0a9d72407ab28cb74e973153de113b1a258704ea",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            75,
+            283
+          ]
         },
         {
           "number": 7,
           "label": "Scan 7",
           "file": "1653-7.jpg",
           "sha256": "f9de2100d343c76cd7f26cbf082db849d6d2d5d4faf7a126d8fed1345a72748f",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            85,
+            288
+          ]
         },
         {
           "number": 8,
           "label": "Scan 8",
           "file": "1653-8.jpg",
           "sha256": "8cf4caf89eeaff246396f4263d266accd1e0ca3945bdd8a8cc1cb638ceb037d2",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            86,
+            295
+          ]
+        },
+        {
+          "number": 9,
+          "label": "Scan 9",
+          "file": "1653-9.jpg",
+          "sha256": "b62cfab8c81a6ce7f17c5c2f89f6f9748395be0534b7634f879dc403c8c4bc18",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            86,
+            298
+          ]
+        },
+        {
+          "number": 10,
+          "label": "Scan 10",
+          "file": "1653-10.jpg",
+          "sha256": "be4d481749bbdfe1f4a4a9b21ee334018002c8edd2cdab79685026f7cbc6747e",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            66,
+            279
+          ]
+        },
+        {
+          "number": 11,
+          "label": "Scan 11",
+          "file": "1653-11.jpg",
+          "sha256": "74bcac37d7c517e328c21fa351ca73d87bd1589fb498d36547eb5b5b0677d3c4",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            86,
+            295
+          ]
+        },
+        {
+          "number": 12,
+          "label": "Scan 12",
+          "file": "1653-12.jpg",
+          "sha256": "43197da6ccfa76ec471c8d0e823a6031a14567bba041b0ffe1199bc0e383c15a",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            102,
+            311
+          ]
+        },
+        {
+          "number": 13,
+          "label": "Scan 13",
+          "file": "1653-13.jpg",
+          "sha256": "80b4aaf76011e9dff84cae4093180757315d857ded3fcf1f88a771f6cc5529fa",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            84,
+            284
+          ]
+        },
+        {
+          "number": 14,
+          "label": "Scan 14",
+          "file": "1653-14.jpg",
+          "sha256": "9f9c35d456304d6c28a49c2d6b2a28258891520c9167a8c39498571d6b7124cc",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            90,
+            293
+          ]
+        },
+        {
+          "number": 15,
+          "label": "Scan 15",
+          "file": "1653-15.jpg",
+          "sha256": "c5696d90ca5fe78c3bda55151f72161c844fae0bb0fd468421175c0e4341232a",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01653-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            484,
+            86,
+            299
+          ]
         }
       ]
     },
@@ -533,42 +1445,156 @@
           "label": "43r",
           "file": "1686-3.jpg",
           "sha256": "6f03c4ca99801e939051fd7a26fd094c9058c3c0ba1a1f8acf6178c4dfb2d701",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00003.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00003.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            634
+          ]
         },
         {
           "number": 4,
           "label": "43v",
           "file": "1686-4.jpg",
           "sha256": "05b5ff61b987a5ff8bd8293af454ba4cbca2312214ff418129e209be265ff43a",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            606
+          ]
         },
         {
           "number": 5,
           "label": "44r",
           "file": "1686-5.jpg",
           "sha256": "ad5bb826da5775ab2c921a2cfcc9a1c1729215df56ecf069ac58e8a479a509a5",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            610
+          ]
         },
         {
           "number": 6,
           "label": "44v",
           "file": "1686-6.jpg",
           "sha256": "1c3119738b624d2d9bf202e904e4f87817620a33dc6182463fdaa633848c85cb",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            596
+          ]
         },
         {
           "number": 7,
           "label": "45r",
           "file": "1686-7.jpg",
           "sha256": "043a960217fdf9231ae8f7a85f43ea995d74a770ea1df985f83599a7e13ab4f2",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            630
+          ]
         },
         {
           "number": 8,
           "label": "45v",
           "file": "1686-8.jpg",
           "sha256": "bceb8c0696006d4246dee4ebc7b048287ce5d32566513d9bf074a6afaa3ee07b",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            624
+          ]
+        },
+        {
+          "number": 9,
+          "label": "46r",
+          "file": "1686-9.jpg",
+          "sha256": "708e79b156afd19d50ecc09b34b34e7b417e66716a418300d76a35a2f2311682",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            616
+          ]
+        },
+        {
+          "number": 10,
+          "label": "46v",
+          "file": "1686-10.jpg",
+          "sha256": "1f72d2d14a59fc1021b654f4e9d13ef9720d0b1196d20951ea51851d0695337f",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            601
+          ]
+        },
+        {
+          "number": 11,
+          "label": "47r",
+          "file": "1686-11.jpg",
+          "sha256": "ef808e4e87958eca87840e4d8fcfb678944a78196e3c68ff6441aef2b0b35a87",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            618
+          ]
+        },
+        {
+          "number": 12,
+          "label": "47v",
+          "file": "1686-12.jpg",
+          "sha256": "79c7a2c83095fe91380351a1abee28a6486f64e4041aa2ecb2416d9afc1f6f23",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            607
+          ]
+        },
+        {
+          "number": 13,
+          "label": "48r",
+          "file": "1686-13.jpg",
+          "sha256": "d005fb51845c8bdccedd523b127f923107eec355e348e72089f2c705eaa2dce9",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            660
+          ]
+        },
+        {
+          "number": 14,
+          "label": "48v",
+          "file": "1686-14.jpg",
+          "sha256": "2b5a329ce6376a3e9c7fb378ff9ca68ffbbb3bbad282791308438d9584a37fd9",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01686-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            932,
+            43,
+            654
+          ]
         }
       ]
     },
@@ -589,46 +1615,160 @@
       "licence": "Provided by Cambridge University Library. Cambridge University Library  Images made available for download are licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License (CC BY-NC 4.0)   This metadata is licensed under a Creative Commons Attribution-NonCommercial 4.0 Unported License.",
       "images": [
         {
-          "number": 3,
-          "label": "1r",
-          "file": "1471-3.jpg",
-          "sha256": "04b73ff3f5a48b3bc692b435ce763728e7ab969b387d6ff9ed2eb2d81f2440b6",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00003.jp2/full/1600,/0/default.jpg"
-        },
-        {
           "number": 4,
           "label": "1v",
           "file": "1471-4.jpg",
           "sha256": "c5191fd6e85806cd4540fbd001521010d5a3e87f9efae20f74833f64a54a9f2c",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00004.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00004.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            106,
+            587
+          ]
         },
         {
           "number": 5,
           "label": "2r",
           "file": "1471-5.jpg",
           "sha256": "af550e03f1ec857928a715646de29184bfb453d4fc94c16ef5dd83d3ccd842b8",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00005.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00005.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            105,
+            582
+          ]
         },
         {
           "number": 6,
           "label": "2v",
           "file": "1471-6.jpg",
           "sha256": "8128fffc0b66a5d4ac43645d7c8c6f5c8e143f9bd4ce5241901a67274b79b189",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00006.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00006.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            119,
+            591
+          ]
         },
         {
           "number": 7,
           "label": "3r",
           "file": "1471-7.jpg",
           "sha256": "6ca4a38c2461978b0f753d0def90a6ecb25b3528ad0e8f683ccc81481d599fa1",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00007.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00007.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            110,
+            585
+          ]
         },
         {
           "number": 8,
           "label": "3v",
           "file": "1471-8.jpg",
           "sha256": "b4b1d67f051e080e3be73c089a77acb41d74594d9e3fc0063ff003ba41197118",
-          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00008.jp2/full/1600,/0/default.jpg"
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00008.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            112,
+            587
+          ]
+        },
+        {
+          "number": 9,
+          "label": "4r",
+          "file": "1471-9.jpg",
+          "sha256": "e2ce2b389b7c435c8f65b2543e28a3af19dfca70814a7d3e3e8b3a656b0cc791",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00009.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            86,
+            579
+          ]
+        },
+        {
+          "number": 10,
+          "label": "4v",
+          "file": "1471-10.jpg",
+          "sha256": "1fd2f52c5e3db8af6861d4eaa0bd3c086fdd785b05e75e431d2c08077a334d0e",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00010.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            93,
+            578
+          ]
+        },
+        {
+          "number": 11,
+          "label": "5r",
+          "file": "1471-11.jpg",
+          "sha256": "36bcf1bbcaab7c50d4796c7c8c53b037e61a0adb84f4f1d4d7e1e62ec21e791e",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00011.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            105,
+            583
+          ]
+        },
+        {
+          "number": 12,
+          "label": "5v",
+          "file": "1471-12.jpg",
+          "sha256": "8ecbe2e042e0c57262a841a9c2ab4a4553583a6d5e082fe1f6ea87875d5888f3",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00012.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            102,
+            590
+          ]
+        },
+        {
+          "number": 13,
+          "label": "6r",
+          "file": "1471-13.jpg",
+          "sha256": "108c6b8853523ce98dce0baa9636b4882089c4e3c3a64775c4a159981ee92c23",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00013.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            119,
+            607
+          ]
+        },
+        {
+          "number": 14,
+          "label": "6v",
+          "file": "1471-14.jpg",
+          "sha256": "017f9516868a320afa619400a159df870c4485df36309300136388cf0b2dc3ef",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00014.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            103,
+            591
+          ]
+        },
+        {
+          "number": 15,
+          "label": "7r",
+          "file": "1471-15.jpg",
+          "sha256": "842de7541c996894222a247ef36d73a5ea2160981164abaa20d712c9d21e7550",
+          "url": "https://images.lib.cam.ac.uk/iiif/MS-ADD-01471-000-00015.jp2/full/1600,/0/default.jpg",
+          "field": [
+            1600,
+            729,
+            106,
+            588
+          ]
         }
       ]
     },

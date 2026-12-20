@@ -51,6 +51,20 @@ def extract(data):
  lines=[[a,t.strip()] for a,t in lines.items() if t.strip()]
  return head,lines
 
+def bibliography():
+    # Immutable TEI snapshots are exact. External reference pages may change on later visits.
+    for tag,source in collection['references'].items():
+        if tag=='cb':continue
+        page=fetch(source['url'])
+        if tag in ('peacock','source'):
+            assert digest(page)==source['sha256']
+        elif digest(page)!=source['sha256']:
+            print('Review changed source bytes for',tag,source['url'])
+        if tag=='source':
+            assert '法師在寺聽《瑜伽》三遍' in re.sub(r'<[^>]+>|\s','',page.decode())
+        if tag=='peacock':assert '義淨譯' in page.decode()
+    print('Checked',len(collection['references']),'catalogue and context references')
+
 def check(row):
     key=row['id']
     if row['kind']=='scan':
@@ -121,4 +135,5 @@ if __name__=='__main__':
     if online:
         catalogue=fetch(refs['cb']['url'],refs['cb']['sha256']).decode('utf-8-sig')
     with ThreadPoolExecutor(3) as pool:list(pool.map(verify,records))
+    if online:bibliography()
     print('PASS',len(records),'unique works. Verified', 'against provider records and pinned editions.' if online else 'with local metadata and scan digests.')
