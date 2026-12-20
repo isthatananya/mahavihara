@@ -1,79 +1,129 @@
-# Mahavihara
+<p align="center">
+  <img src="docs/Mahavihara.jpg" width="100%" alt="Mahavihara — The manuscript library of Nālandā. A lamplit courtyard seen through the west gate.">
+</p>
 
-Untie a manuscript, sound the morning watch and explore an interpretation of Nālandā in a walkable 3D library.
+<p align="center"><strong>Enter Nālandā. Untie a manuscript. Read by lamplight.</strong></p>
 
-![The library courtyard](docs/Nalanda-Preview.jpg)
+<p align="center">
+  <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/Nalanda-3D.html"><strong>Download the game</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#the-five-seals">The five seals</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/docs/Mahavihara-Research.html">Download the research atlas</a>
+  &nbsp; · &nbsp;
+  <a href="#build-and-test">Build and test</a>
+</p>
+
+**Start at the left shelf.** Click a red-bound bundle to pull it free, then undo both knots. Lift the wooden cover. Turn the first leaf over. On the next one, three tiny paintings break the lines of writing. Where did the cords pass through?
+
+![A red-bound manuscript comes off the left shelf. Its cords slip away, the cover lifts, and the player inspects folio 2r before returning the bundle.](docs/From-the-shelf.gif)
+
+*Cambridge University Library, [MS Add.1464, folio 2r](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/5). The leaf turns in the 3D courtyard. Drag the scenery behind it and you can still look around.*
 
 ## Play offline
 
-Download [Nalanda-3D.html](./Nalanda-3D.html) using GitHub’s **Download raw file** button, or open it from your local checkout in a recent desktop version of Edge or Chrome. No installation is needed to play. Use hardware acceleration for the walkable WebGL scene. A still view with interactive archive markers is included for devices without WebGL. External collection links require an internet connection.
+Save [Nalanda-3D.html](Nalanda-3D.html) and open it in a recent desktop version of Edge or Chrome. On GitHub, choose **Download raw file** if the file preview appears. The game, photographs, fonts, and scripture reader travel in that one file. Only external source links need a connection.
+
+| In the [courtyard](docs/Nalanda-Preview.jpg) | With a manuscript in hand |
+| --- | --- |
+| Walk with **W A S D** or tap the paving. Drag to look. | Pull the knots down or tap each one. Lift the board upward. |
+| Click or tap a bundle. **E** picks up a highlighted book. | Drag the lower leaf up to turn it. Pull the upper leaf down to go back. |
+| **M** opens the map. **Home** returns to the gate. | **E** undoes a cord or advances. **← →** turn leaves. Use the selector to jump. |
+| **R** opens Scriptures. **L** opens Field notes. | **Z** magnifies the writing. Drag to pan. The folio links open Cambridge’s photographs. |
+| **J** opens your journal and the final verse. | **Esc** or **Q** returns the bundle to its shelf. **Retie** closes it at the front cover. |
+
+Each manuscript remembers your place. Keep the same browser and file location to retain progress where local storage is available. Enable hardware acceleration for WebGL 2. Devices without it use a [reading table](docs/Mahavihara-Manuscript.jpg) with the same clues and bookmarks.
 
 ## The five seals
 
-[Watch the first task](docs/Opening-a-manuscript.mp4) or start at the book on the table. Press **E** or select the manuscript. Pull down on each cord, then lift the wooden board by dragging up. A tap works too. Lift a lower leaf to turn it over, or pull the upper leaf back down. Turn on the lens to inspect the ink. Use the selector to jump between the included leaves.
+Two manuscripts, a sinking bowl, a plan in pieces, and a line on fired clay. Collect all five seals to restore a verse in your journal. Field quizzes offer another route to the same seals.
 
-![The reverse of 157 and front of 164 from the Nepal selection](docs/Mahavihara-Manuscript.jpg)
+| Seal | What to look for | Follow the evidence |
+| :---: | --- | --- |
+| I | The holes and central painting on 2r, Bengal | [Cambridge Add.1464](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/5) |
+| II | The moment to sound the drum and conch | [Yijing, translated by Takakusu, ch. 30](https://www.rarebooksocietyofindia.org/book_archive/196174216674_10154058887746675.pdf#page=215) |
+| III | Four missing pieces of Monastery 1 | [Archaeological Survey of India, Site 1](https://whc.unesco.org/uploads/nominations/1502.pdf#page=301) |
+| IV | Brick B and a gap in a parallel Chinese text | [Epigraphia Indica XXI, plate](https://commons.wikimedia.org/wiki/File:Epigraphia_Indica_Vol_21.pdf?page=262) |
+| V | A painting linked to Nālandā on 157v, Nepal | [Cambridge Add.1643](https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/316) · [Jinah Kim, table A1](https://www.mdpi.com/2077-1444/16/7/900) |
 
-| Station | What to do | Historical basis |
-| --- | --- | --- |
-| The first bundle | Open a book and identify the holes and central painting on 2r | [Cambridge University Library, Add.1464](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/5) |
-| Water clock | Float the copper bowl and mark a watch with a drum and conch | [Yijing, translated by Takakusu, chapter 30](https://www.rarebooksocietyofindia.org/book_archive/196174216674_10154058887746675.pdf#page=215) |
-| The excavation plan | Fit four pieces to a drawing of Monastery 1 | [ASI sheet 01, Site 1](https://whc.unesco.org/uploads/nominations/1502.pdf#page=301) |
-| The inscribed brick | Examine Brick B and fill a gap in a parallel Chinese text | [Epigraphia Indica XXI, printed plate](https://commons.wikimedia.org/wiki/File:Epigraphia_Indica_Vol_21.pdf?page=262) |
-| A portrait of Nālandā | Find a painting on the reverse of leaf 157 | [Cambridge Add.1643](https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/316) and [Jinah Kim, table A1](https://www.mdpi.com/2077-1444/16/7/900) |
+<p align="center">
+  <img src="docs/Water-clock.jpg" alt="The water clock and its instruments" width="49%">
+  <img src="docs/Monastery-plan.jpg" alt="Placing a section of the excavation plan" width="49%">
+</p>
 
-Walk with W A S D or tap the paving. Drag to look. Press **M** for a direct choice of tasks. **J** opens the journal and the final verse, **L** opens the illustrated field notes, and **R** opens Scriptures. Optional quizzes offer an alternative way to earn the same seals. Progress and bookmarks stay in this browser when local storage is available. Use the same file path when returning.
+## How to read a leaf
 
-![The water clock](docs/Water-clock.jpg)
+Take an ochre bundle from the right shelf, choose **157r**, then flip it. The front (*recto*, **r**) becomes the reverse (*verso*, **v**). Look for the seated figure under a red arch. The small link **157v** below the book leads to the exact photographed side.
 
-## Research and scripture study
+![The two paintings on 157v above 164r, from Cambridge University Library MS Add.1643](docs/Nepal-157v.jpg)
 
-Open the [research atlas](docs/Mahavihara-Research.html) locally to search 135 records, save sources and explore four case studies. The 40 entries in the game focus on individual findings and recent efforts. Some entries link to different plates or chapters of the same publication. The atlas is a snapshot taken in December 2026. Project proposals, work in progress and published results have distinct labels.
+**Why is 164r underneath 157v?** The game includes selected leaves. Here it skips six. The label **Selected leaves** flags that gap, and the [photograph index](leaf-index.json) records the original catalogue positions, links, and crops.
 
-- Compare passages shows 15 sets of excerpts from the Aṣṭasāhasrikā Prajñāpāramitā in Sanskrit, Tibetan and Chinese. Use Read in context to check each excerpt against the source text.
-- Read editions covers the three editions above plus Śāntideva’s Bodhicaryāvatāra in Sanskrit and Tibetan. Records are different units depending on the edition, including lines, verses and paragraphs. The reader omits the critical apparatus. Consult the linked sources for editorial details. A GRETIL XML line identifies a digital file location.
-- Verse 1.12 uses a surviving Sanskrit reference for a word puzzle. No AI service is involved.
-- Glossary searches 9,379 entries from the DDBC digital Mahāvyutpatti. An entry alone cannot determine the sense of a word in any given passage.
+The shelves repeat **two manuscript selections** from Cambridge University Library. Their 50 photographs show both sides of 21 palm leaves and four boards. The Bengal and Nepal manuscripts are comparative evidence. Their presence in this game does not establish that either volume belonged to a historical Nālandā library.
 
-![A passage in three editions with links to the surrounding text](docs/Nalanda-Scriptures.jpg)
+## From the image to the text
 
-## Scope and permissions
+Press **R** to compare 15 passages from the *Aṣṭasāhasrikā Prajñāpāramitā* in Sanskrit, Tibetan, and Chinese. Choose **Read in context** to see the surrounding text. The reader also includes Śāntideva’s *Bodhicaryāvatāra* in Sanskrit and Tibetan, a puzzle based on verse 1.12, and 9,379 entries from the DDBC digital *Mahāvyutpatti*.
 
-The game looks east from a west entrance. The plan includes the well, north chambers, staircase and drain associated with Monastery 1. The game compresses their spacing and interprets different phases together. The elevation, lamps, furniture, wooden structures, decorative details and placement of books are design choices. The clock compresses time. The seal prizes and placement puzzles are fictional.
+![A passage shown in three editions with links into each source text](docs/Nalanda-Scriptures.jpg)
 
-![The site-plan game](docs/Monastery-plan.jpg)
+The **Research** tab connects 40 findings to the game. The separate [offline atlas](docs/Mahavihara-Research.html) contains 135 records and four case studies as of December 2026. It distinguishes proposals, ongoing work, and published results. Some records cover different plates or chapters of the same publication.
 
-The manuscript table uses 50 photographs across 21 selected palm leaves and four cover boards. The two sets are discontinuous. Adjacent images in a selection can be separated by many leaves in the original. Find the exact catalogue position, URL and crop of each side in [leaf-index.json](leaf-index.json). The image mask removes the dark photographic background. The game simulates binding and handling. Its models are not conservation instructions.
+<details>
+<summary><strong>Historical scope and editorial choices</strong></summary>
 
-The modeled courtyard is an interpretation. Neither the selection of texts nor the layout establishes what a particular historical building contained. Cambridge MS Add.1464 from Bengal and Add.1643 from Nepal provide comparative evidence. The latter contains an image tied to Nālandā. The viewer distinguishes the opening hymn from the sūtra on folio 2. Checking normalized text locations confirms the presence of the excerpts. Translation equivalence and historical attribution need independent scholarly review.
+The courtyard looks east from a west entrance. The well, north chambers, staircase, and drain draw on the plan of Monastery 1. The model compresses distances and combines evidence from different building phases. Roofs, lamps, furniture, and shelves are interpretations. The clock runs faster for play. The seals and handling puzzles are fictional.
 
-This copy is intended for private, noncommercial research. Review the individual rights and attributions in Guide & settings, Credits & permissions, the reading cards and the reader before any public distribution or commercial use. Source text and imagery retain their own conditions. The licenses folder covers Three.js and the bundled fonts. Cambridge University Library supplied the photographed leaves and covers under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The catalogue metadata for Add.1464 uses CC BY-NC 4.0 and Add.1643 uses [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/). The script on the brick, its published reading and the separate Chinese translation have distinct citations in the game. The accompanying research pack contains the file inventory and original source references.
+The photographs show actual manuscript surfaces. The binding, thickness, and movement are simulated for play. The viewer distinguishes the opening hymn from the sūtra on leaf 2. Edition records may be lines, verses, or paragraphs. A GRETIL XML line identifies a location in a digital file. The reader omits the critical apparatus. Passage matches are starting points for comparison. Establishing translation equivalence and historical attribution requires scholarly review.
 
-## Build from this directory
+</details>
 
-Node.js 24 and npm were used for the build. Run the following commands from the root of your checkout. The first command installs dependencies from the npm registry.
+<details>
+<summary><strong>Image credits, permissions, and reuse</strong></summary>
 
-    npm ci
-    npm run build
+This copy is for private, noncommercial research. Cambridge University Library photographs of [Add.1464](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/1) and [Add.1643](https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/1) are used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The images were cropped, masked against their photographic background, and compressed for display. The catalogue metadata uses CC BY-NC 4.0 for Add.1464 and [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) for Add.1643.
 
-Open the resulting Nalanda-3D.html. To run the included automated checks, run npm test after building. These checks use Microsoft Edge on Windows in offline mode with WebGL disabled. Set EDGE_PATH to the browser executable if needed. They verify the fallback, the five object tasks, the reading quizzes, saved progress, dictionary and all 45 excerpt highlights. Inspect the rendered courtyard separately in a WebGL browser.
+Consult **Guide & settings → Sources & licences**, the reading cards, and each source edition for individual terms before redistributing or using material commercially. The brick image, published reading, and Chinese parallel have separate citations. [Licenses](licenses/) covers Three.js and the bundled fonts. The optional research pack contains the file inventory and original references.
 
-## Edit
+</details>
 
-- pothi.js handles opening, tying, turning, magnifying and examining the two books. clock.js, survey.js and brick.js implement the other stations.
-- research.json holds the in-game source register. The full atlas is a separate offline document in docs.
-- site.js, world.js, tree.js, stupa.js and explore.js control geometry, appearance and movement.
-- main.js, sound.js, icons.js, game.css and template.html define the game, journal and controls.
-- content.js and assets contain the reading cards, quizzes, attributions and images.
-- study.js and study.css provide the multilingual reader. folio.js and folio.css handle the leaf viewer.
-- scripture.json and glossary.json contain the text data and credits. The build uses both files as supplied.
+## Build and test
 
-### Optional text regeneration
+Use Node.js 24 and npm from the repository root.
 
-The optional research pack is separate from this repository. With the companion Nalanda research pack extracted, pass the directory containing Data and Texts to both Python 3 scripts. For a folder named Nalanda beside this project, run the following commands.
+```sh
+npm ci
+npm run build
+npm run test:3d
+npm test
+```
 
-    python scripture.py "../Nalanda"
-    python glossary.py "../Nalanda"
-    npm run build
+Open the generated `Nalanda-3D.html`. No server is required. The offline Playwright checks default to Microsoft Edge on Windows. Set `EDGE_PATH` to the browser executable when needed.
 
-The scripts check source hashes and selected text references. Regeneration replaces the two generated JSON files. Source identifiers and the selected comparison notes depend on this specific research pack.
+- **WebGL** checks both bookcases, cord gestures, forward and reverse turns, magnification, catalogue links and gaps, saved positions, seal collection, and touch controls at a phone-sized viewport.
+- **Fallback** checks all five tasks, quizzes, journal, saved passages, dictionary, and 45 highlighted excerpts with WebGL disabled.
+
+<details>
+<summary><strong>Where to make changes</strong></summary>
+
+| Area | Files |
+| --- | --- |
+| Shelf positions, picking, and the empty space left behind | [shelf.js](shelf.js) · [explore.js](explore.js) |
+| Binding geometry, two-sided leaves, gestures, and controls | [holding-model.js](holding-model.js) · [hand.js](hand.js) · [hand.css](hand.css) |
+| Reading table and three other stations | [pothi.js](pothi.js) · [clock.js](clock.js) · [survey.js](survey.js) · [brick.js](brick.js) |
+| Buildings, courtyard, trees, and shrine | [site.js](site.js) · [world.js](world.js) · [tree.js](tree.js) · [stupa.js](stupa.js) |
+| Navigation, progress, sound, and interface | [main.js](main.js) · [sound.js](sound.js) · [icons.js](icons.js) · [template.html](template.html) · [game.css](game.css) |
+| Reading cards, images, quizzes, and sources | [content.js](content.js) · [assets](assets/) · [research.json](research.json) |
+| Scripture reader and detailed folio viewer | [study.js](study.js) · [study.css](study.css) · [folio.js](folio.js) · [folio.css](folio.css) |
+
+The build uses the checked-in `scripture.json` and `glossary.json`. For optional regeneration, extract the companion research pack separately. Pass the directory containing `Data` and `Texts` to both Python 3 scripts.
+
+```sh
+python scripture.py "../Nalanda"
+python glossary.py "../Nalanda"
+npm run build
+```
+
+The scripts check source hashes and selected references before replacing the generated JSON files. Source identifiers and comparison notes depend on that specific pack.
+
+</details>
