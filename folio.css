@@ -1,0 +1,42 @@
+.folio{width:100%;height:100%;max-height:min(calc(82vh - 66px),734px);overflow:auto;overscroll-behavior:contain;background:#f6efdd;color:#233a36;font:14px/1.5 var(--sans,sans-serif);text-align:left;scrollbar-color:#a48b5b #f6efdd;container-type:inline-size}
+.folio *{box-sizing:border-box}
+.folio .f-sheet{padding:clamp(16px,3cqw,32px)}
+.folio .f-title,.folio .f-top,.folio .f-actions,.folio .f-actions>div,.folio .f-guides{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.folio .f-title{margin-bottom:16px;flex-wrap:wrap;gap:5px}
+.folio .f-tag,.folio .f-side{font:600 11px/1.4 var(--caps,serif);text-transform:uppercase;letter-spacing:.14em;color:#87542d}
+.folio .f-title h2{margin:4px 0 0;color:#243531;font:600 clamp(25px,4cqw,38px)/1.02 var(--serif,Georgia);letter-spacing:-.019em}
+.folio .f-size{font-size:12px;color:#705d46}
+.folio .f-studio{background:radial-gradient(ellipse at 50% 48%,#275852,#142f2f 60%,#0d2323);color:#e7e9d9;border-radius:11px;box-shadow:inset 0 0 0 1px #0b262465;overflow:hidden}
+.folio .f-side{color:#e7c482;white-space:pre}
+.folio .f-top,.folio .f-actions{margin:0 16px}
+.folio .f-top{padding-top:13px}
+.folio .f-desk{height:clamp(144px,25vh,292px);width:100%;position:relative;overflow:hidden;perspective:1700px;touch-action:none;user-select:none;cursor:grab}
+.folio .f-desk:active{cursor:grabbing}
+.folio .f-pan{cursor:move}
+.folio .f-axis{position:absolute;width:91.5%;left:4.25%;height:0;top:50%;transform-style:preserve-3d}
+.folio .f-card{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:534/54;margin-top:-5.05618%;transform-style:preserve-3d}
+.folio .f-card,.folio .f-axis{transition:transform .57s cubic-bezier(.21,.74,.19,1)}
+.folio .f-fast .f-card,.folio .f-fast .f-axis{transition:none}
+.folio .f-card canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;backface-visibility:hidden;filter:drop-shadow(0 6px 5px #030e0ab3)}
+.folio .f-card canvas+canvas{transform:rotateX(180deg)}
+.folio .f-dot{position:absolute;left:50%;bottom:3px;transform:translateX(-50%) rotate(45deg);width:8px;height:8px;background:#ebce88;box-shadow:0 0 8px #253935}
+.folio button{border:1px solid transparent;color:inherit;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;min-width:35px;border-radius:6px;padding:6px 10px;font:600 12px/1.35 var(--sans,sans-serif);transition:background .15s,color .15s}
+.folio button:disabled{opacity:.35;cursor:default}
+.folio button:focus-visible,.folio .f-desk:focus-visible{outline:2px solid #cd953e;outline-offset:-2px}
+.folio .f-top button{color:#f0d49a;border-color:#c9ad6d69;padding-inline:14px}
+.folio .f-actions>div{background:#0c262495;border-radius:7px;gap:2px}
+.folio .f-actions button[aria-pressed=true],.folio .f-studio button:not(:disabled):hover{background:#eac988;color:#1b322e}
+.folio .f-zoom{font-variant-numeric:tabular-nums;min-width:39px;text-align:center;font-size:12px}
+.folio button[data-f=out],.folio button[data-f=in]{font-size:19px;font-weight:400;line-height:1}
+.folio .f-help{font-size:11px;text-align:center;color:#bdcebd;padding:8px 10px 13px;white-space:pre}
+.folio .f-guides{margin-top:16px;justify-content:stretch}
+.folio .f-guides button{flex:1 1 0;border:1px solid #d0be98;min-height:42px;background:#fbf7ea}
+.folio .f-guides b{color:#92662b;font:600 11px var(--caps,Georgia)}
+.folio .f-guides button:hover,.folio .f-guides button[aria-pressed=true]{background:#23504a;color:#fff8e5;border-color:#23504a}
+.folio .f-guides button:hover b,.folio .f-guides button[aria-pressed=true] b{color:#edd09b}
+.folio .f-caption{margin:12px 0 15px;line-height:1.55;font-size:14px}
+.folio .f-source{border-top:1px solid #dacbad;padding-top:12px;color:#665d4a;font-size:11.5px;line-height:1.65}
+.folio .f-source a{color:#355b4f;text-decoration:underline;text-underline-offset:2px}
+@container(max-width:550px){.folio .f-guides{align-items:stretch;gap:5px}.folio .f-guides button{flex-direction:column;font-size:11px;gap:1px}.folio .f-actions,.folio .f-top{margin-inline:9px}.folio .f-actions button{padding-inline:6px;min-width:29px}.folio .f-actions button svg{width:14px}.folio .f-actions>div{gap:0}.folio .f-actions{gap:3px}.folio .f-caption{font-size:13px}.folio .f-sheet{padding:12px}.folio .f-zoom{min-width:33px}}
+@container(max-width:325px){.folio .f-actions button[aria-pressed] svg{display:none}.folio .f-help{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.folio .f-card,.folio .f-axis{transition:none}}
