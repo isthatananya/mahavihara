@@ -5,7 +5,7 @@
 <p align="center"><strong>Enter Nālandā. Untie a manuscript. Read by lamplight.</strong></p>
 
 <p align="center">
-  <a href="https://mahavihara.thinblock64.chatgpt.site"><strong>Play privately</strong></a>
+  <a href="https://mahavihara.vercel.app/"><strong>Play Mahavihara</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/Nalanda-3D.html">Download the game</a>
   &nbsp; · &nbsp;
@@ -95,7 +95,7 @@ The photographs show actual manuscript surfaces. The binding, thickness, and mov
 <details>
 <summary><strong>Image credits, permissions, and reuse</strong></summary>
 
-This copy is for private, noncommercial research. Cambridge University Library photographs of [Add.1464](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/1) and [Add.1643](https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/1) are used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The images were cropped, masked against their photographic background, and compressed for display. The catalogue metadata uses CC BY-NC 4.0 for Add.1464 and [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) for Add.1643.
+The [public game](https://mahavihara.vercel.app/) is for noncommercial study. The source repository remains private. Cambridge University Library photographs of [Add.1464](https://cudl.lib.cam.ac.uk/view/MS-ADD-01464/1) and [Add.1643](https://cudl.lib.cam.ac.uk/view/MS-ADD-01643/1) are used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The images were cropped, masked against their photographic background, and compressed for display. The catalogue metadata uses CC BY-NC 4.0 for Add.1464 and [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) for Add.1643.
 
 Consult **Guide & settings → Sources & licences**, the reading cards, and each source edition for individual terms before redistributing or using material commercially. The brick image, published reading, and Chinese parallel have separate citations. [Licenses](licenses/) covers Three.js and the bundled fonts. The optional research pack contains the file inventory and original references.
 
@@ -114,10 +114,23 @@ npm test
 python verify-sources.py --online
 ```
 
-Open the generated `Nalanda-3D.html`. For static hosting, run `node build.cjs --site dist` to write an index and separate image assets. The deployed site is owner-only. The online source audit uses Python 3.10 or later and contacts the collection providers. No server is required. The offline Playwright checks default to Microsoft Edge on Windows. Set `EDGE_PATH` to the browser executable when needed.
+Open the generated `Nalanda-3D.html` locally. No server is required. The online source audit uses Python 3.10 or later and contacts the collection providers. The offline Playwright checks default to Microsoft Edge on Windows. Set `EDGE_PATH` to the browser executable when needed.
 
 - **WebGL** checks both bookcases, cord gestures, forward and reverse turns, magnification, catalogue links and gaps, saved positions, seal collection, and touch controls at a phone-sized viewport.
 - **Fallback** checks all five tasks, quizzes, journal, saved passages, dictionary, and 45 highlighted excerpts with WebGL disabled.
+
+### Public deployment
+
+[mahavihara.vercel.app](https://mahavihara.vercel.app/) serves the public game. The Vercel project is named `mahavihara`. Run `npm run build:site` to generate `dist/` with the HTML, manuscript images and font. The initial publication used a static upload of that directory. A push to this repository alone does not publish a new version.
+
+To update the live site, link the generated directory to the existing Vercel project on the first deployment from a fresh checkout. Deploy from that directory and verify the catalogue using a fresh browser session.
+
+```sh
+npm run build:site
+vercel link --cwd dist --project mahavihara
+vercel deploy --cwd dist --prod
+node test-catalogue.cjs https://mahavihara.vercel.app/
+```
 
 <details>
 <summary><strong>Where to make changes</strong></summary>
