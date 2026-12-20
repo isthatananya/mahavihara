@@ -3,7 +3,9 @@
 *.css -text
 template.html -text
 *.jpg binary
+*.mp4 binary
 *.webp binary
 Nalanda-3D.html binary linguist-generated=true
 scripture.json linguist-generated=true
 glossary.json linguist-generated=true
+docs/Mahavihara-Research.html binary linguist-generated=true
