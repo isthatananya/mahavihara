@@ -9,7 +9,7 @@ const ease=t=>t*t*(3-2*t)
 const html=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const task=book=>book===4?'Nepal':'Bengal'
 const name=book=>'MS Add.'+(book===4?1643:1464)
-export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,lowMotion,index,progress,save,earned,earn,describeSource}){
+export function manuscriptHand({mystery,refresh,scene,camera,renderer,library,canvas,lowMotion,index,progress,save,earned,earn,describeSource}){
  // Keep the courtyard and manuscript in one camera and one WebGL canvas.
  // The camera's near layer gets a separate depth pass so railings cannot cut through a held leaf.
  const rig=new T.Group(),frame=new T.Group(),key=new T.DirectionalLight(0xffedce,1.75)
@@ -84,6 +84,7 @@ export function manuscriptHand({refresh,scene,camera,renderer,library,canvas,low
  }
  function describe(){
   refresh()
+  mystery.leaf(slot.row.id,current(),page,busy)
   if(volume){describeEdition();return}
   // Decode the next pair before a turn exposes it, including after a folio jump.
   for(const n of [page-2,page-1,page,page+1]){

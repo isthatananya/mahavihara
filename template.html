@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Explore a 3D interpretation of Nālandā, open 102 works, examine photographed manuscripts and collect five seals."><meta name="theme-color" content="#112b28"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23451f13'/%3E%3Cpath stroke='%23efd18c' stroke-width='2' fill='none' d='M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5M24 8V40M8 24H40M13 13L35 35M13 35L35 13'/%3E%3C/svg%3E"><title>Mahavihara · The library at Nālandā</title><style>/*STYLES*/</style></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Explore a 3D interpretation of Nālandā, open 102 works, examine photographed manuscripts collect five seals and solve a fictional mystery to save the library."><meta name="theme-color" content="#112b28"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23451f13'/%3E%3Cpath stroke='%23efd18c' stroke-width='2' fill='none' d='M24 5A19 19 0 1 0 24 43A19 19 0 1 0 24 5M24 8V40M8 24H40M13 13L35 35M13 35L35 13'/%3E%3C/svg%3E"><title>Mahavihara · The library at Nālandā</title><style>/*STYLES*/</style></head>
 <body>
 <div id="scene"><canvas id="world" aria-label="Walkable interpretive courtyard. Use W A S D to move, arrow keys to turn, E to visit."></canvas><div class="shade"></div></div>
 <div id="hud">
@@ -14,6 +14,8 @@
  <div id="tools"><button data-do="time" class="tool" aria-label="Switch to dusk" title="Switch to dusk"></button><button data-do="sound" class="tool" title="Turn on sound" aria-label="Turn on sound"></button><button data-do="help" class="tool" title="Guide & settings" aria-label="Guide and settings"><i data-i="help"></i></button></div>
 </header>
 <div id="markers"></div>
+<div id="case-pins"></div>
+<button id="case-launch" title="Detective story · F"></button>
 <div id="slot-label" hidden></div>
 <button data-do="journal" id="quest"></button>
 <button data-do="map" id="minimap" aria-label="Open courtyard map" title="Map · M"></button>
@@ -31,6 +33,7 @@
   <button data-hand="return" title="Put back in the same place"><kbd>Esc</kbd> Put back</button>
  </div>
  <div class="bind-bottom">
+  <button id="recover" hidden></button>
   <div id="hand-status"></div>
   <div id="hand-clue" role="status"></div>
   <div class="bind-row">
@@ -45,6 +48,7 @@
   <div id="hand-folio"></div>
  </div>
 </section>
+<dialog id="case-dialog" aria-labelledby="case-title"></dialog>
 <dialog id="modal" aria-labelledby="modal-title"><section class="shell"><div class="bar"><button data-do="back" id="back" aria-label="Back"></button><h1 id="modal-title"></h1><button id="x" data-do="close" aria-label="Close and return to courtyard"></button></div><div id="inside"></div></section></dialog>
 <div id="toast" role="status"></div>
 <section id="load"><div id="loadlogo"></div><h1>Mahavihara</h1><p>Opening the manuscript library</p><div class="track"><b></b></div></section>

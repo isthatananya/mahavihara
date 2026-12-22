@@ -36,7 +36,7 @@ data.glossary=JSON.parse(read('glossary.json'))
 data.index=JSON.parse(read('leaf-index.json'))
 data.research=JSON.parse(read('research.json'))
 const js=esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['main.js'],bundle:true,write:false,format:'iife',minify:true,charset:'utf8',target:'es2020',legalComments:'inline'}).outputFiles[0].text
-const html=read('template.html').replace('/*STYLES*/',()=>fonts+['game','study','folio','play','clock','survey','brick','pothi','hand'].map(a=>read(a+'.css')).join('\n')).replace('__DATA__',()=>JSON.stringify({images,data,notices}).replace(/</g,'\\u003c')).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script'))
+const html=read('template.html').replace('/*STYLES*/',()=>fonts+['game','study','folio','play','clock','survey','brick','pothi','hand','mystery'].map(a=>read(a+'.css')).join('\n')).replace('__DATA__',()=>JSON.stringify({images,data,notices}).replace(/</g,'\\u003c')).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script'))
 const dest=hosted?path.join(root,'index.html'):path.resolve(process.argv[2]||'Nalanda-3D.html')
 fs.writeFileSync(dest,html)
 console.log('Built',dest,fs.statSync(dest).size,'bytes')

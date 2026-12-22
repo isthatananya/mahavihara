@@ -154,7 +154,7 @@ export function shelfInventory(scene,images,collection){
  // Broadphase against oriented slots. Check the static world only up to the nearest book.
  const occlusion=new T.Raycaster()
  let solid
- function pick(sight,reach=15){
+ function pick(sight,reach=15,blocked){
   let best=null
   for(const s of slots){
    if(s===removed||s.position.distanceToSquared(sight.origin)>(reach+1)**2)continue
@@ -164,7 +164,7 @@ export function shelfInventory(scene,images,collection){
    const d=ray.origin.distanceTo(p)
    if(d<reach){reach=d;best=s}
   }
-  if(!best)return null
+  if(!best||blocked?.(reach))return null
   if(!solid)solid=scene.children.filter(o=>o.isMesh&&o.castShadow&&!o.isInstancedMesh)
   occlusion.ray.copy(sight);occlusion.far=Math.max(.001,reach-.045)
   return occlusion.intersectObjects(solid,false).length?null:best
