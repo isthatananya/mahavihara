@@ -2,14 +2,14 @@
 export const people=[
  {name:'Jaya',role:'Keeper of the archive',at:[-1.46,6.43],line:'Every bundle that leaves this court passes through my hands. Or so I thought.'},
  {name:'Vīra',role:'Gatekeeper',at:[2.47,8.42],line:'I can keep the gate shut. But give me a reason before the porters force it.'},
- {name:'Soma',role:'Keeper of the watch',at:[-5.72,4.6],line:'Water drops. A bowl sinks. A watch ends. Tonight even a few beats matter.'},
- {name:'Tārā',role:'Scribe',at:[3.05,-.27],line:'If a bundle goes missing, I can tell you the shape of the gap it left.'},
+ {name:'Soma',role:'Keeper of the watch',at:[-5.72,3.9],line:'Water drops. A bowl sinks. A watch ends. Tonight even a few beats matter.'},
+ {name:'Tārā',role:'Scribe',at:[2.51,-.45],line:'If a bundle goes missing, I can tell you the shape of the gap it left.'},
  {name:'Nīla',role:'Courier',at:[-2.44,-2.85],line:'I travel light. Give me a clear road and I can carry a message past the cordon.'}
 ]
 
 export const chapters=[
  {
-  title:'A broken seal', place:'West gate', site:'Evacuation writ', at:[0,1.18,9.84],
+  title:'A broken seal', place:'West gate', site:'Evacuation writ', at:[-2.53,10.5],
   opening:'Someone slipped a writ under my door. It orders every book onto the carts outside. I never gave that order.',
   ask:[['Who can seal a writ?', 'I alone keep the lotus seal. A fall chipped the bottom rim yesterday. Look for the bite below the flower.', 'Chipped die'],
        ['Who delivered it?', 'A porter with red dust up to his knees. Half the court looks like that in this weather.', 'Dusty porter']],
@@ -22,7 +22,7 @@ export const chapters=[
   lead:['ms1688',2,'MS Add.1688','2r','The Five Protections. Look just past the first photographed side.']
  },
  {
-  title:'The stolen watch', place:'Water court', site:'Watch tally', at:[-6.15,1.47,7.15],
+  title:'The stolen watch', place:'Water court', site:'Watch tally', at:[-4.26,4.5],
   opening:'The lookout has our gong signals. I scattered his men, but he left a scrap by the water clock.',
   ask:[['Did you see a lantern?', 'A lamp was burning on the steps. The night porters leave one there every watch.', 'Step lamp'],
        ['How do I read watch marks?', 'A round mark means a short beat. A stroke means a long one. Repeat the marks from the left to call the inner guard.', 'Beat key']],
@@ -34,7 +34,7 @@ export const chapters=[
   lead:['t1680',1,'T 1680','first page','Open the verses of praise at the beginning of the Chinese selection.']
  },
  {
-  title:'A gap in the stacks', place:'West stacks', site:'Abandoned stack', at:[-4.87,2.23,1.5],
+  title:'A gap in the stacks', place:'West stacks', site:'Abandoned stack', at:[-2.7,1.26],
   opening:'The men stripped the tags from the books. Our porters have only a moment to clear the threatened rack.',
   ask:[['How are racks identified?', 'Count the blue bands on one bundle for the row. Count all the bundles for the bay. Row first, then bay.', 'Binding code'],
        ['What opens the side door?', 'A bronze key. The lock broke two seasons ago. We use a beam now.', 'Broken lock']],
@@ -46,7 +46,7 @@ export const chapters=[
   lead:['dn1',1,'DN 1','first page','Follow the road between Rājagaha and Nāḷandā in the opening of The Divine Net.']
  },
  {
-  title:'The last passage', place:'Survey desk', site:'Courier’s map', at:[6.36,1.46,7.25],
+  title:'The last passage', place:'Survey desk', site:'Courier’s map', at:[5.44,5.3],
   opening:'Someone has been marking exits for the raiders. We must move the books to the inner vault before they seal us in.',
   ask:[['Can we use a cart?', 'No. One wheel split when the cart struck a step. The porters will carry the loads.', 'Split wheel'],
        ['Which roads are clear?', 'The water has risen above the ford. Soldiers hold the barred passage. A path that skirts the shrine might still be open.', 'Blocked roads']],
@@ -58,7 +58,7 @@ export const chapters=[
   lead:['ms1702',2,'MS Add.1702','25v','Find the reverse of leaf 25 of the Bodhisattvabhūmi.']
  },
  {
-  title:'The countermand', place:'Brick shrine', site:'Signal slate', at:[0,1.3,-4.94],
+  title:'The countermand', place:'Brick shrine', site:'Signal slate', at:[0,-3.72],
   opening:'The plunderers still have a copy of the writ. At the shrine I found the order in which we must send our answers.',
   ask:[['Where is the token?', 'The slate at the shrine. Read it left to right. Name the false seal’s flaw, the very last beat and the safe path, each when its symbol appears.', 'Token key'],
        ['Who lights the signal?', 'I do. Both lamps must stay lit until the runners are home.', 'Twin lamps']],
