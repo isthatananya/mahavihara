@@ -122,6 +122,11 @@ export function enableAudio(on){
 export function playCue(name){
   if(!enabled||!ac||document.hidden)return;
   const t=ac.currentTime+.005;
+  if(name==='longBeat'||name==='shortBeat'){
+    const duration=name==='longBeat'?1.35:.24;
+    chime(t,238,.095,duration);
+    note(room,t,115,.065,.17,.005,72);
+  }
   if(name==='open')chime(t,440,.069,1.4);
   if(name==='page'){
     rustle(t,900,2700,.086,.165,-.22);

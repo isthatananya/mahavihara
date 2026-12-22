@@ -51,6 +51,7 @@ export function createMystery({data,images,walk}){
  }
  function hud(){
   document.body.classList.toggle('on-case',active())
+  document.body.classList.toggle('threatened',!!s&&(active()||lost(s))&&s.damage>=50)
   launch.innerHTML=mark+'<span>'+tag(active()?stageLabel(s.stage)+' · Casebook':s?'Case report':'Play detective story')+
    '<strong>'+(active()?getGoal().name:'The False Order')+'</strong>'+(active()?meters():'')+'</span><kbd>F</kbd>'
  }
@@ -158,9 +159,10 @@ export function createMystery({data,images,walk}){
  }
  function report(){
   const fallen=lost(s),n=score(),high=n>=100
+  dialog.dataset.outcome=fallen?'defeat':high?'highest':'saved'
   draw('report','The False Order  ·  '+(fallen?'Defeat':high?'Highest rank':'Victory'),
     fallen?'The library falls':high?'Keeper of a hundred':'The gates hold',
-    '<p class="c-lead">'+(fallen?'Damage passed 70%. The west beam gives way and the raiders pour in. The works you carried out survive.':
+    '<div class="c-seal">'+mark+'</div><p class="c-lead">'+(fallen?'Damage passed 70%. The west beam gives way and the raiders pour in. The works you carried out survive.':
     'The runners reach every gate. The porters tear up the false order and the plunderers retreat, leaving the library standing.')+'</p>'+meters()+
     '<p>'+s.found.length+' recovered by hand · '+(n-s.found.length)+' carried by the porters. '+(best?'Best victory  ·  '+best+' saved.':'')+'</p>'+
     (!high?'<p>Reach 100 by solving every order without losing a load and recovering at least three missing works.</p>':'')+
@@ -246,7 +248,9 @@ export function createMystery({data,images,walk}){
     return result==='accepted'?puzzle():proof('<p class="c-warn">+5% damage. This pair doesn’t prove it. Bring one relevant observation and one witness statement.</p>')
    }
    case 'puzzle':chosen=[];return puzzle()
-   case 'digit':chosen.push(n);return puzzle()
+   case 'digit':
+    if(s.stage===1)playCue(n===1?'shortBeat':'longBeat')
+    chosen.push(n);return puzzle()
    case 'undo':chosen.pop();return puzzle()
    case 'act':{
     const before=s.losses[s.stage],hint=chapter().miss,result=apply('act',chosen)
@@ -265,7 +269,7 @@ export function createMystery({data,images,walk}){
  hud()
  return {
   get open(){return dialog.open},get talking(){return dialog.open&&dialog.classList.contains('talking')},book,leaf,travel,
-  get running(){return active()},get target(){return getGoal().id},
+  get running(){return active()},get damage(){return s?.damage||0},get target(){return getGoal().id},
   get site(){return active()?chapter():null},
   erase(){s=null;best=0;try{localStorage.removeItem(key)}catch{}hud()}
  }

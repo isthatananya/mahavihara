@@ -32,11 +32,31 @@ function lectern(group,refresh){
   mat.map=cache.get(i);mat.needsUpdate=true
  }
 }
+// Sparks rise above the outer walls as the structure suffers damage.
+// Their motion follows the same clock as the lamps, including reduced motion.
+function driftingEmbers(group){
+ const count=220,xyz=new Float32Array(3*count),geo=new T.BufferGeometry()
+ const attr=new T.BufferAttribute(xyz,3).setUsage(T.DynamicDrawUsage)
+ geo.setAttribute('position',attr)
+ const sparks=new T.Points(geo,new T.PointsMaterial({size:.031,color:0xff7021,
+  transparent:true,opacity:.86,blending:T.AdditiveBlending,depthWrite:false}))
+ sparks.frustumCulled=false;group.add(sparks)
+ return (t,damage)=>{
+  const visible=Math.min(count,damage*3)
+  geo.setDrawRange(0,visible)
+  for(let i=0;i<visible;i++){
+   const h=(i*.73+t*(.33+(i%5)*.079))%6
+   attr.setXYZ(i,(i%2?1:-1)*(3+(i*31%77)/16)+.41*Math.sin(i+h),
+    h+.2,-10+(i*7%92)/5+.51*Math.sin(t+i*31))
+  }
+  attr.needsUpdate=!!visible
+ }
+}
 export function encounters(scene,camera,mystery,refresh){
  const group=new T.Group(),point=new T.Vector3(),spot=new T.Group()
  const pins=document.querySelector('#case-pins')
  const actors=[],labels=[]
- let page=null,last=-1,closest=-1
+ let page=null,embers,last=-1,closest=-1
  function init(){
   people.forEach((p,i)=>{
    const actor=makeCharacter(i)
@@ -44,7 +64,7 @@ export function encounters(scene,camera,mystery,refresh){
    actors.push(actor);group.add(actor.root)
   })
   group.add(spot);scene.add(group)
-  page=lectern(spot,refresh)
+  page=lectern(spot,refresh);embers=driftingEmbers(group)
   for(let i=0;i<6;i++){
    const b=document.createElement('button')
    b.onclick=()=>mystery.travel(i);b.hidden=true
@@ -60,6 +80,7 @@ export function encounters(scene,camera,mystery,refresh){
   if(i>=0&&i!==last){
    last=i;page(i);spot.position.set(mystery.site.at[0],0,mystery.site.at[1])
   }
+  embers(t,mystery.damage)
   for(const a of actors)a.update(t)
  }
  function project(occupied){
