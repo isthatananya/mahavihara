@@ -9,6 +9,8 @@
   &nbsp; · &nbsp;
   <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/Nalanda-3D.html">Download the game</a>
   &nbsp; · &nbsp;
+  <a href="#the-false-order">Detective story</a>
+  &nbsp; · &nbsp;
   <a href="#the-five-seals">The five seals</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/isthatananya/mahavihara/raw/refs/heads/main/docs/Mahavihara-Research.html">Download the research atlas</a>
@@ -16,7 +18,29 @@
   <a href="#build-and-test">Build and test</a>
 </p>
 
-**Start at the left shelf.** Look for *Pañcarakṣā* on the second tier from the bottom. Pull the bundle free, untie both knots and raise the cover. The first photograph shows three painted figures. Turn the leaf and see which colours carry through.
+## The False Order
+
+**Press F or select the broken seal in the courtyard.** Carts wait outside the west gate with orders to empty the library. The seal belongs to Jaya, keeper of the archive. He says he never signed the order. Who can you convince before the gates open?
+
+![Questioning Jaya in the courtyard with the shrine behind him](docs/The-False-Order.jpg)
+
+Across five chapters, question the keeper, gatekeeper, watchkeeper, scribe and courier. Walk up to a witness or click a name. Inspect the drawings on the lecterns and present two clues to the person who can act. Use the casebook to revisit a witness, check the evidence or track a missing text.
+
+| Decision | Consequence |
+| --- | --- |
+| Explore, ask questions, read, or reconsider a choice | No damage. There is no countdown. |
+| Submit an unsupported pair of clues | 5 percentage points of damage |
+| Give a wrong order | 10 percentage points of damage and up to 3 texts seized from this load |
+| Pass 70% damage | The library falls. At exactly 70% you can still win. |
+| Send the countermand after all five chapters | The plunder is stopped. **100 or more texts saved** earns the highest rank. |
+
+Porters can carry 97 of the 102 works. To reach 100, recover at least three yourself. In **Missing texts**, follow a lead to its bundle, untie both cords and turn to the requested side. Choose **Recover text** before sending the countermand. Open the **Rescue register** to see the individual titles. Replaying the story keeps the best victory and your reading progress.
+
+*This is an alternate-history mystery. The characters, evidence, signals and evacuation are fictional. The rescue register uses the digital collection and makes no claim to reproduce a historical inventory.*
+
+## Start at the left shelf
+
+Look for *Pañcarakṣā* on the second tier from the bottom. Pull the bundle free, untie both knots and raise the cover. The first photograph shows three painted figures. Turn the leaf and see which colours carry through.
 
 ![Opening the Five Protections on the left shelf, turning to 2r, and inspecting the source record](docs/From-the-shelf.gif)
 
@@ -110,12 +134,14 @@ npm ci
 npm run build
 npm run test:3d
 npm run test:catalogue
+npm run test:case
 npm test
 python verify-sources.py --online
 ```
 
 Open the generated `Nalanda-3D.html` locally. No server is required. The online source audit uses Python 3.10 or later and contacts the collection providers. The offline Playwright checks default to Microsoft Edge on Windows. Set `EDGE_PATH` to the browser executable when needed.
 
+- **The False Order** checks all five investigations, the 70% boundary, a 100-text victory, all 102 works, the five individual recoveries, reload, replay and the phone layout.
 - **WebGL** checks both bookcases, cord gestures, forward and reverse turns, magnification, catalogue links and gaps, saved positions, seal collection, and touch controls at a phone-sized viewport.
 - **Fallback** checks all five tasks, quizzes, journal, saved passages, dictionary, and 45 highlighted excerpts with WebGL disabled.
 
@@ -130,6 +156,7 @@ npm run build:site
 vercel link --cwd dist --project mahavihara
 vercel deploy --cwd dist --prod
 node test-catalogue.cjs https://mahavihara.vercel.app/
+node test-case.cjs https://mahavihara.vercel.app/
 ```
 
 <details>
@@ -137,6 +164,8 @@ node test-catalogue.cjs https://mahavihara.vercel.app/
 
 | Area | Files |
 | --- | --- |
+| Story, damage rules and rescue register | [casebook.js](casebook.js) · [mystery.js](mystery.js) · [mystery.css](mystery.css) |
+| Witnesses, lecterns and drawings | [characters.js](characters.js) · [encounters.js](encounters.js) · [evidence.js](evidence.js) |
 | Shelf positions, picking, and the empty space left behind | [shelf.js](shelf.js) · [explore.js](explore.js) |
 | Binding geometry, two-sided leaves, gestures, and controls | [holding-model.js](holding-model.js) · [hand.js](hand.js) · [hand.css](hand.css) |
 | Digital editions and the searchable register | [editions.js](editions.js) · [catalogue.js](catalogue.js) · [collection.json](collection.json) |
